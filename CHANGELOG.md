@@ -5,6 +5,16 @@ All notable changes to `local_oksigeniaaty` are listed here. The format follows
 
 ## [Unreleased]
 
+### Changed (0.6.19-dev)
+
+- What people see names no company: the menu entries are «QR de la app del centro» and «Enviar la app», the site
+  checks speak of the app's list of sites and of whoever runs the server, the settings of the family page say Family,
+  and the icon's label is the product's name.
+- The sheet the app loads (`styles_app.php`) and the script it runs at start go to the phone without comments: no
+  licence header or notes in what each phone receives. The files in the plugin keep them.
+- Spanish: «enviar» instead of «mandar» in every string of the plugin's own (the app's link, the PIN, «Enviar la app»),
+  and the two strings of the doubts as the common kit has them now.
+
 ### Fixed (0.6.18-dev)
 
 - The account the app made for an adult of Oksigenia Family stays while another record of the family records still has

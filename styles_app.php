@@ -42,6 +42,9 @@ if (trim($clientcss) !== '') {
     $css .= "\n\n/* Client app CSS (Boost Union mobilescss or plugin extracss). */\n" . $clientcss;
 }
 
+// Without comments: the phone needs only the rules.
+$css = (string) preg_replace('~/\*.*?\*/~s', '', $css);
+
 header('Content-Type: text/css; charset=utf-8');
 header('Cache-Control: public, max-age=31536000, immutable');
 echo $css;

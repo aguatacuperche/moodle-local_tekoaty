@@ -32,7 +32,7 @@ const that = this;
 const browserPaths = typeof atyBrowserPaths !== 'undefined' && Array.isArray(atyBrowserPaths) ? atyBrowserPaths : [];
 
 // The app hands the address relative to the site, from its root: «/local/oksigeniaeguahe/detalles.php?w=3».
-const oksigeniaPage = /^\/(?:local|blocks|mod|report|message\/output|mod\/assign\/submission)\/oksigenia[a-z0-9_]*(?:[/?#]|$)/;
+const toolPage = /^\/(?:local|blocks|mod|report|message\/output|mod\/assign\/submission)\/oksigenia[a-z0-9_]*(?:[/?#]|$)/;
 const notHere = /^\/local\/oksigeniaaty\/(?:open|launch|token|bar|family|forgotpin)\.php/;
 const mailButton = /^\/local\/oksigeniaaty\/go\.php/;
 
@@ -68,12 +68,12 @@ class AtyOksigeniaPageLinks extends that.CoreContentLinksHandlerBase {
     constructor() {
         super();
         this.name = 'local_oksigeniaaty_pages';
-        this.pattern = oksigeniaPage;
+        this.pattern = toolPage;
         this.priority = -1;
     }
 
     handles(url) {
-        return oksigeniaPage.test(url) && !notHere.test(url);
+        return toolPage.test(url) && !notHere.test(url);
     }
 
     getActions(siteIds, url, params) {

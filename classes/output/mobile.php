@@ -354,7 +354,7 @@ class mobile {
 
         return [
             'templates' => [],
-            'javascript' => $script === '' ? '' : 'var atyBrowserPaths = ' . $paths . ";\n" . $script,
+            'javascript' => $script === '' ? '' : 'var atyBrowserPaths = ' . $paths . ";\n" . self::bare_js($script),
             'otherdata' => [],
             'disabled' => true,
         ];
@@ -1635,5 +1635,16 @@ JS;
         $cm = $instances[$event->instance] ?? null;
 
         return $cm && $cm->uservisible ? $cm->get_formatted_name() : null;
+    }
+
+    /**
+     * A script as the phone gets it: without the comments that start a line (the licence header and the notes).
+     *
+     * @param string $js The script as it is in the plugin.
+     * @return string
+     */
+    private static function bare_js(string $js): string {
+        $js = (string) preg_replace('~^[ \t]*/\*.*?\*/[ \t]*\R?~ms', '', $js);
+        return (string) preg_replace('~^[ \t]*//.*\R?~m', '', $js);
     }
 }
