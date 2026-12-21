@@ -104,7 +104,7 @@ jobs:
           install -m 700 -d "$HOME/.ssh"
           printf '%s\n' "$DEPLOY_KEY" > "$HOME/.ssh/deps" && chmod 600 "$HOME/.ssh/deps"
           export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/deps -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
-          moodle-plugin-ci add-plugin --clone git@github.com:OksigeniaSL/moodle-local_tekofamily.git
+          moodle-plugin-ci add-plugin --clone git@github.com:aguatacuperche/moodle-local_tekofamily.git
 
       - name: Install Moodle (${{ matrix.moodle-branch }})
         run: |
@@ -256,7 +256,7 @@ jobs:
           install -m 700 -d "$HOME/.ssh"
           printf '%s\n' "$DEPLOY_KEY" > "$HOME/.ssh/deps" && chmod 600 "$HOME/.ssh/deps"
           export GIT_SSH_COMMAND="ssh -i $HOME/.ssh/deps -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
-          moodle-plugin-ci add-plugin --clone git@github.com:OksigeniaSL/moodle-local_tekofamily.git
+          moodle-plugin-ci add-plugin --clone git@github.com:aguatacuperche/moodle-local_tekofamily.git
 
       - name: Install Moodle (MOODLE_503_STABLE, MariaDB)
         run: |
