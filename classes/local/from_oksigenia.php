@@ -23,7 +23,8 @@ namespace local_tekoaty\local;
  * Moodle has just made the new plugin's tables, empty, and calls db/install.php before it registers the plugin's
  * capabilities, web service functions, tasks and message providers. So here:
  *
- * - each old table takes the place of its empty new one, renamed, with the same ids;
+ * - the rows of each old table are copied into its new one, with the same ids. The old tables stay as they were, so the
+ *   old plugin's code, if it is still on disk, does not break before it is uninstalled (that drops them);
  * - the settings, the site's message defaults, the files, the user preferences, the tasks (with a schedule of their
  *   own, or waiting to run), the user keys of the plugin's links, the notifications already received and the plugin's
  *   web service functions and services (with their tokens) pass to the new name;
@@ -82,7 +83,8 @@ final class from_oksigenia {
     }
 
     /**
-     * Each old table takes the place of its new one, still empty: dropped, and the old one renamed to its name.
+     * The rows of each old table, into its new one (just made, empty), with the same ids; then the new table's sequence
+     * goes on from the last id. Only the columns both tables have: the new table is the old one's last version.
      *
      * @param string $old The old component.
      * @param string $new The new component.
@@ -100,17 +102,17 @@ final class from_oksigenia {
         foreach ($file->getStructure()->getTables() as $table) {
             $newname = $table->getName();
             $oldname = $old . substr($newname, strlen($new));
-            if (strpos($newname, $new) !== 0 || !$dbman->table_exists($oldname)) {
+            if (strpos($newname, $new) !== 0 || !$dbman->table_exists($oldname) || !$dbman->table_exists($newname)) {
                 continue;
             }
-            if ($dbman->table_exists($newname)) {
-                // Never over data: the new table must be the one Moodle has just made.
-                if ($DB->count_records($newname) > 0) {
-                    throw new \moodle_exception('generalexceptionmessage', 'error', '', "$newname is not empty");
-                }
-                $dbman->drop_table(new \xmldb_table($newname));
+            // Never over data: the new table must be the one Moodle has just made.
+            if ($DB->count_records($newname) > 0) {
+                throw new \moodle_exception('generalexceptionmessage', 'error', '', "$newname is not empty");
             }
-            $dbman->rename_table(new \xmldb_table($oldname), $newname);
+            $columns = array_intersect(array_keys($DB->get_columns($newname)), array_keys($DB->get_columns($oldname)));
+            $list = implode(', ', $columns);
+            $DB->execute("INSERT INTO {{$newname}} ($list) SELECT $list FROM {{$oldname}}");
+            $dbman->reset_sequence(new \xmldb_table($newname));
             $count++;
         }
 
