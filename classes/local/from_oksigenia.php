@@ -70,6 +70,7 @@ final class from_oksigenia {
         $moved['tables'] = self::tables($old, $new, $installxml);
         $moved['settings'] = self::settings($old, $new, $paths);
         $moved['paths'] = self::paths($paths);
+        $moved['app'] = self::app_settings($old, $new);
         $moved['files'] = self::files($old, $new);
         $moved['preferences'] = self::preferences($old, $new);
         $moved['tasks'] = self::tasks($old, $new);
@@ -172,6 +173,32 @@ final class from_oksigenia {
                 set_config($row->name, str_replace($from, $to, $row->value), $row->plugin);
                 $count++;
             }
+        }
+
+        return $count;
+    }
+
+    /**
+     * The app's settings that name the plugin, with its new name: the features turned off for the app
+     * (CoreUserDelegate_local_oksigeniaaty_calendar) and the app's own strings. The URL scheme, oksigeniaaty, is not a
+     * component, and stays.
+     *
+     * @param string $old The old component.
+     * @param string $new The new component.
+     * @return int How many settings changed.
+     */
+    private static function app_settings(string $old, string $new): int {
+        global $DB;
+        $count = 0;
+        $like = $DB->sql_like('value', ':value');
+        $rows = $DB->get_records_select(
+            'config_plugins',
+            "plugin = 'tool_mobile' AND $like",
+            ['value' => '%' . $DB->sql_like_escape($old) . '%']
+        );
+        foreach ($rows as $row) {
+            set_config($row->name, str_replace($old, $new, $row->value), 'tool_mobile');
+            $count++;
         }
 
         return $count;

@@ -5,6 +5,11 @@ All notable changes to `local_tekoaty` (until 21 December 2026, `local_oksigenia
 
 ## [Unreleased]
 
+### Changed (0.6.21-dev)
+
+- The install also passes to the new name the app's settings that named the old plugin (the features turned off for
+  the app, such as a menu entry of the plugin); the app's URL scheme, `oksigeniaaty`, stays.
+
 ### Changed (0.6.20-dev)
 
 - The plugin is now `local_tekoaty`, a name without any company's: until 21 December 2026 it was `local_oksigeniaaty`.
