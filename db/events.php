@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Event observers for local_oksigeniaaty.
+ * Event observers for local_tekoaty.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -29,32 +29,32 @@ $observers = [
     // keeps loading the plugin's stylesheet, which serves that CSS too.
     [
         'eventname' => '\core\event\config_log_created',
-        'callback' => '\local_oksigeniaaty\observer::config_log_created',
+        'callback' => '\local_tekoaty\observer::config_log_created',
     ],
     // A deleted account takes its PIN with it.
     [
         'eventname' => '\core\event\user_deleted',
-        'callback' => '\local_oksigeniaaty\observer::user_deleted',
+        'callback' => '\local_tekoaty\observer::user_deleted',
     ],
     // An adult who leaves a family takes with them the account the app made for them. Only heard if the family plugin is there.
     [
-        'eventname' => '\local_oksigeniafamily\event\adult_removed',
-        'callback' => '\local_oksigeniaaty\observer::family_adult_removed',
+        'eventname' => '\local_tekofamily\event\adult_removed',
+        'callback' => '\local_tekoaty\observer::family_adult_removed',
     ],
     // The account the app made for an adult carries the name they go by, which greets them everywhere.
     [
-        'eventname' => '\local_oksigeniafamily\event\adult_updated',
-        'callback' => '\local_oksigeniaaty\observer::family_adult_updated',
+        'eventname' => '\local_tekofamily\event\adult_updated',
+        'callback' => '\local_tekoaty\observer::family_adult_updated',
     ],
     // Two records of one adult became one, with the account of the app: it takes the name of the one that stays. Family
     // merges only when every plugin that hears of an adult who leaves hears of this too.
     [
-        'eventname' => '\local_oksigeniafamily\event\adult_merged',
-        'callback' => '\local_oksigeniaaty\observer::family_adult_updated',
+        'eventname' => '\local_tekofamily\event\adult_merged',
+        'callback' => '\local_tekoaty\observer::family_adult_updated',
     ],
     // A notification that reached neither the web's bell nor the app does not light the app's bell (local\bell).
     [
         'eventname' => '\core\event\notification_sent',
-        'callback' => '\local_oksigeniaaty\observer::notification_sent',
+        'callback' => '\local_tekoaty\observer::notification_sent',
     ],
 ];

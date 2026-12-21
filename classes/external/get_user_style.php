@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\external;
+namespace local_tekoaty\external;
 
 use core_external\external_api;
 use core_external\external_function_parameters;
@@ -25,7 +25,7 @@ use core_external\external_value;
  * Web service: the current user's own brand variables, which the Aty app puts on top of the site's sheet (a library
  * in a shared site, for instance). Empty when no plugin gives the user a brand: the site's look stays.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -50,9 +50,9 @@ class get_user_style extends external_api {
         $context = \context_system::instance();
         self::validate_context($context);
 
-        $brand = \local_oksigeniaaty\local\brand::for_user((int) $USER->id);
+        $brand = \local_tekoaty\local\brand::for_user((int) $USER->id);
 
-        return ['css' => $brand === null ? '' : \local_oksigeniaaty\local\appcss::usersheet($brand['colour'])];
+        return ['css' => $brand === null ? '' : \local_tekoaty\local\appcss::usersheet($brand['colour'])];
     }
 
     /**

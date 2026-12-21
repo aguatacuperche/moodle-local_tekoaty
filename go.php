@@ -21,7 +21,7 @@
  * Public and pre-login. It only ever leads to a page of this site, which asks for what it asks for. The account the link is
  * for, if it says, goes on to the app as it came; nothing here looks it up.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -30,23 +30,23 @@ define('NO_MOODLE_COOKIES', true);
 
 require(__DIR__ . '/../../config.php');
 
-$target = \local_oksigeniaaty\api::local_target(required_param('to', PARAM_RAW));
+$target = \local_tekoaty\api::local_target(required_param('to', PARAM_RAW));
 if ($target === null) {
     throw new moodle_exception('invalidurl', 'error');
 }
 
-$PAGE->set_url('/local/oksigeniaaty/go.php');
+$PAGE->set_url('/local/tekoaty/go.php');
 $PAGE->set_context(context_system::instance());
 
 if (stripos((string) \core_useragent::get_user_agent_string(), 'Android') === false) {
     redirect($target);
 }
 
-$title = s(get_string('go:title', 'local_oksigeniaaty'));
-$opening = s(get_string('open:opening', 'local_oksigeniaaty'));
-$openbtn = s(get_string('go:openbtn', 'local_oksigeniaaty'));
-$web = s(get_string('go:web', 'local_oksigeniaaty'));
-$intent = \local_oksigeniaaty\api::app_intent($target, optional_param('for', '', PARAM_ALPHANUM));
+$title = s(get_string('go:title', 'local_tekoaty'));
+$opening = s(get_string('open:opening', 'local_tekoaty'));
+$openbtn = s(get_string('go:openbtn', 'local_tekoaty'));
+$web = s(get_string('go:web', 'local_tekoaty'));
+$intent = \local_tekoaty\api::app_intent($target, optional_param('for', '', PARAM_ALPHANUM));
 $intentattr = s($intent);
 $targetattr = s($target);
 $intentjs = json_encode($intent);
@@ -61,4 +61,4 @@ $body = <<<HTML
     </script>
 HTML;
 
-\local_oksigeniaaty\local\bridgepage::output($title, $body);
+\local_tekoaty\local\bridgepage::output($title, $body);

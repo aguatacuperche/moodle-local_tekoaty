@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * The exchange of a one-time sign-in key for an Aty app token, behind token.php: what the app is answered, as an array.
@@ -24,7 +24,7 @@ namespace local_oksigeniaaty\local;
  * lived, and is consumed only once everything checks out; the token is an ordinary mobile web service token, revocable
  * from Moodle.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -48,7 +48,7 @@ class tokenexchange {
             // Not the internals: a generic message, except for an administrator, who is told to use their password, and
             // for someone whose plan does not include the app.
             $said = $e instanceof \moodle_exception && in_array($e->errorcode, self::SAID, true);
-            return ['error' => get_string($said ? $e->errorcode : 'signinfailed', 'local_oksigeniaaty')];
+            return ['error' => get_string($said ? $e->errorcode : 'signinfailed', 'local_tekoaty')];
         }
     }
 
@@ -62,20 +62,20 @@ class tokenexchange {
      */
     private static function exchange(string $keyvalue, string $pin, bool $securepost): array {
         global $CFG, $DB;
-        require_once($CFG->dirroot . '/local/oksigeniaaty/lib.php');
+        require_once($CFG->dirroot . '/local/tekoaty/lib.php');
 
         if (empty($CFG->enablewebservices) || empty($CFG->enablemobilewebservice)) {
-            throw new \moodle_exception('mobilenotenabled', 'local_oksigeniaaty');
+            throw new \moodle_exception('mobilenotenabled', 'local_tekoaty');
         }
         if (!$securepost) {
-            throw new \moodle_exception('signinfailed', 'local_oksigeniaaty');
+            throw new \moodle_exception('signinfailed', 'local_tekoaty');
         }
 
         // Peek the key before consuming it, so a missing or wrong PIN can be reported without burning the key: only the
         // final step, once everything checks out, consumes it.
         $peeked = loginkey::peek($keyvalue);
         if (!$peeked) {
-            throw new \moodle_exception('invalidkey', 'local_oksigeniaaty');
+            throw new \moodle_exception('invalidkey', 'local_tekoaty');
         }
         $userid = $peeked['userid'];
         // A reset key (emailed by forgotpin.php) clears the PIN and sets a new one, so it does not pass the PIN gate.
@@ -84,18 +84,18 @@ class tokenexchange {
         \core_user::require_active_user($user, true, true);
 
         // Never mint a passwordless app token for an administrator-level account, and say why.
-        if (local_oksigeniaaty_is_admin_account((int) $user->id)) {
-            throw new \moodle_exception('selfservicenotforadmins', 'local_oksigeniaaty');
+        if (local_tekoaty_is_admin_account((int) $user->id)) {
+            throw new \moodle_exception('selfservicenotforadmins', 'local_tekoaty');
         }
 
         // A plugin may say this person's plan does not include the app.
-        if (!local_oksigeniaaty_user_allowed((int) $user->id)) {
-            throw new \moodle_exception('appnotallowed', 'local_oksigeniaaty');
+        if (!local_tekoaty_user_allowed((int) $user->id)) {
+            throw new \moodle_exception('appnotallowed', 'local_tekoaty');
         }
 
         // Respect the site's app login type: when it forces browser login (e.g. to enforce MFA), do not bypass it.
         if ((int) get_config('tool_mobile', 'typeoflogin') > 1) {
-            throw new \moodle_exception('signinfailed', 'local_oksigeniaaty');
+            throw new \moodle_exception('signinfailed', 'local_tekoaty');
         }
 
         // PIN gate. Once a user has set a PIN it is a required second factor: the key alone no longer signs in. The key is
@@ -104,13 +104,13 @@ class tokenexchange {
         $haspin = !$isreset && pin::has_pin($userid);
         if ($haspin) {
             $pinui = [
-                'title' => get_string('pintitleenter', 'local_oksigeniaaty'),
-                'ok' => get_string('pinokenter', 'local_oksigeniaaty'),
-                'cancel' => get_string('pincancel', 'local_oksigeniaaty'),
-                'forgot' => get_string('forgotpin:link', 'local_oksigeniaaty'),
-                'biometric' => get_string('pinbiometric', 'local_oksigeniaaty'),
-                'shuffle' => get_string('pinshuffle', 'local_oksigeniaaty'),
-                'shufflehelp' => get_string('pinshufflehelp', 'local_oksigeniaaty'),
+                'title' => get_string('pintitleenter', 'local_tekoaty'),
+                'ok' => get_string('pinokenter', 'local_tekoaty'),
+                'cancel' => get_string('pincancel', 'local_tekoaty'),
+                'forgot' => get_string('forgotpin:link', 'local_tekoaty'),
+                'biometric' => get_string('pinbiometric', 'local_tekoaty'),
+                'shuffle' => get_string('pinshuffle', 'local_tekoaty'),
+                'shufflehelp' => get_string('pinshufflehelp', 'local_tekoaty'),
             ];
             if ($pin === '') {
                 return ['needspin' => true, 'pinui' => $pinui];
@@ -119,7 +119,7 @@ class tokenexchange {
                 return [
                     'needspin' => true,
                     'locked' => true,
-                    'error' => get_string('pinlocked', 'local_oksigeniaaty'),
+                    'error' => get_string('pinlocked', 'local_tekoaty'),
                     'pinui' => $pinui,
                 ];
             }
@@ -128,7 +128,7 @@ class tokenexchange {
                 return [
                     'needspin' => true,
                     'locked' => $locked,
-                    'error' => get_string($locked ? 'pinlocked' : 'pinwrong', 'local_oksigeniaaty'),
+                    'error' => get_string($locked ? 'pinlocked' : 'pinwrong', 'local_tekoaty'),
                     'pinui' => $pinui,
                 ];
             }
@@ -161,23 +161,23 @@ class tokenexchange {
         // already localised here. The user's own language travels back too, so the app can dress itself in it: open a
         // link, land in your language.
         $setupui = $haspin ? null : [
-            'title' => get_string('pintitlesetup', 'local_oksigeniaaty'),
-            'message' => get_string('pinsetup', 'local_oksigeniaaty'),
-            'ok' => get_string('pinoksetup', 'local_oksigeniaaty'),
-            'cancel' => get_string('pinskip', 'local_oksigeniaaty'),
+            'title' => get_string('pintitlesetup', 'local_tekoaty'),
+            'message' => get_string('pinsetup', 'local_tekoaty'),
+            'ok' => get_string('pinoksetup', 'local_tekoaty'),
+            'cancel' => get_string('pinskip', 'local_tekoaty'),
             // A line under the dots while the PIN is set, and the switch that shuffles the keys, said in words.
-            'hint' => get_string('pinhint', 'local_oksigeniaaty'),
-            'shuffle' => get_string('pinshuffle', 'local_oksigeniaaty'),
-            'shufflehelp' => get_string('pinshufflehelp', 'local_oksigeniaaty'),
+            'hint' => get_string('pinhint', 'local_tekoaty'),
+            'shuffle' => get_string('pinshuffle', 'local_tekoaty'),
+            'shufflehelp' => get_string('pinshufflehelp', 'local_tekoaty'),
             // The new PIN is typed twice: the second pad confirms it, and says so when they do not match.
-            'confirmtitle' => get_string('pintitleconfirm', 'local_oksigeniaaty'),
-            'confirmmessage' => get_string('pinconfirm', 'local_oksigeniaaty'),
-            'confirmok' => get_string('pinokconfirm', 'local_oksigeniaaty'),
-            'mismatch' => get_string('pinmismatch', 'local_oksigeniaaty'),
+            'confirmtitle' => get_string('pintitleconfirm', 'local_tekoaty'),
+            'confirmmessage' => get_string('pinconfirm', 'local_tekoaty'),
+            'confirmok' => get_string('pinokconfirm', 'local_tekoaty'),
+            'mismatch' => get_string('pinmismatch', 'local_tekoaty'),
             // Said by the app when the new PIN could not be saved, so nobody trusts a PIN that does not exist.
-            'notsaved' => get_string('pinnotsaved', 'local_oksigeniaaty'),
-            'biometric' => get_string('pinbiometric', 'local_oksigeniaaty'),
-            'biometricask' => get_string('pinbiometricask', 'local_oksigeniaaty'),
+            'notsaved' => get_string('pinnotsaved', 'local_tekoaty'),
+            'biometric' => get_string('pinbiometric', 'local_tekoaty'),
+            'biometricask' => get_string('pinbiometricask', 'local_tekoaty'),
         ];
 
         return [

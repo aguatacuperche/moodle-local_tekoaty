@@ -14,17 +14,17 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty;
+namespace local_tekoaty;
 
-use local_oksigeniaaty\local\loginkey;
+use local_tekoaty\local\loginkey;
 
 /**
  * Tests for the sign-in link a school sends.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \local_oksigeniaaty\api
+ * @covers \local_tekoaty\api
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(api::class)]
 final class api_test extends \advanced_testcase {
@@ -44,7 +44,7 @@ final class api_test extends \advanced_testcase {
         $link = api::issue_link((int) $reader->id, 7);
         $events = array_values(array_filter($sink->get_events(), fn($event) => $event instanceof event\link_issued));
 
-        $this->assertMatchesRegularExpression('#/local/oksigeniaaty/open\.php\?key=[0-9a-f]+$#', $link['url']);
+        $this->assertMatchesRegularExpression('#/local/tekoaty/open\.php\?key=[0-9a-f]+$#', $link['url']);
         $this->assertGreaterThan(time() + 6 * DAYSECS, $link['expires']);
         parse_str(parse_url($link['url'], PHP_URL_QUERY), $query);
         $this->assertSame((int) $reader->id, loginkey::peek($query['key'])['userid']);
@@ -88,7 +88,7 @@ final class api_test extends \advanced_testcase {
 
         $this->assertCount(1, $emails);
         $this->assertSame($reader->email, $emails[0]->to);
-        $this->assertStringContainsString('local/oksigeniaaty/open.php', $emails[0]->body);
+        $this->assertStringContainsString('local/tekoaty/open.php', $emails[0]->body);
     }
 
     /**
@@ -100,7 +100,7 @@ final class api_test extends \advanced_testcase {
 
         set_config('androidappid', 'com.example.app', 'tool_mobile');
         $user = $this->getDataGenerator()->create_user();
-        $page = $CFG->wwwroot . '/local/oksigeniaaty/index.php?a=1&b=2';
+        $page = $CFG->wwwroot . '/local/tekoaty/index.php?a=1&b=2';
         $this->assertSame($page, api::app_link($user->id, $page));
 
         $DB->insert_record('user_devices', (object) [
@@ -114,7 +114,7 @@ final class api_test extends \advanced_testcase {
             'version' => '1', 'pushid' => 'p2', 'uuid' => 'u2', 'timecreated' => time(), 'timemodified' => time(),
         ]);
         $link = api::app_link($user->id, $page);
-        $this->assertStringStartsWith($CFG->wwwroot . '/local/oksigeniaaty/go.php?to=', $link);
+        $this->assertStringStartsWith($CFG->wwwroot . '/local/tekoaty/go.php?to=', $link);
         parse_str((string) parse_url($link, PHP_URL_QUERY), $params);
         $this->assertSame($page, $params['to']);
         $this->assertSame(md5($CFG->wwwroot . $user->username), $params['for']);

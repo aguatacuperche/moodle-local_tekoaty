@@ -14,12 +14,12 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * The look of the e-mails Aty sends, in the colour and with the name of the person's centre.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -48,7 +48,7 @@ class linkmail {
             'why' => $content['why'],
         ];
 
-        return $OUTPUT->render_from_template('local_oksigeniaaty/email_link', $render);
+        return $OUTPUT->render_from_template('local_tekoaty/email_link', $render);
     }
 
     /**
@@ -134,11 +134,11 @@ class linkmail {
     private static function look(int $userid): array {
         $brand = brand::for_user($userid);
         $name = $brand !== null ? $brand['name'] : get_site()->fullname;
-        $colour = $brand !== null ? $brand['colour'] : (string) get_config('local_oksigeniaaty', 'brandcolour');
+        $colour = $brand !== null ? $brand['colour'] : (string) get_config('local_tekoaty', 'brandcolour');
         if (!preg_match('/^#[0-9a-fA-F]{6}$/', $colour)) {
             $colour = qrdesign::DEFAULTINK;
         }
-        $logo = $brand !== null ? $brand['logo'] : (string) get_config('local_oksigeniaaty', 'homelogourl');
+        $logo = $brand !== null ? $brand['logo'] : (string) get_config('local_tekoaty', 'homelogourl');
 
         return [
             'name' => format_string($name, true, ['escape' => false]),

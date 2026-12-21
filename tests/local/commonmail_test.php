@@ -14,19 +14,19 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
-use local_oksigeniaaty\api;
+use local_tekoaty\api;
 
 /**
  * The mails in the common look of the organization, by the way of Oksigenia Marandu when it is there.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @category   test
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaaty\local\commonmail
- * @covers     \local_oksigeniaaty\local\linkmail
+ * @covers     \local_tekoaty\local\commonmail
+ * @covers     \local_tekoaty\local\linkmail
  */
 final class commonmail_test extends \advanced_testcase {
     /**
@@ -91,7 +91,7 @@ final class commonmail_test extends \advanced_testcase {
         $raw = quoted_printable_decode($messages[0]->body);
         $this->assertStringContainsString('text/plain', $raw);
         $this->assertStringContainsString('text/html', $raw);
-        $this->assertSame(2, substr_count($raw, 'local/oksigeniaaty/open.php'));
+        $this->assertSame(2, substr_count($raw, 'local/tekoaty/open.php'));
         $this->assertStringContainsString('Ana', $raw);
     }
 }

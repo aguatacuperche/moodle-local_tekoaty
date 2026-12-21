@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 }}
 {{!
-    @template local_oksigeniaaty/openinapp_bar
+    @template local_tekoaty/openinapp_bar
 
     The slim bar at the foot of a page, on Android phones, that offers to open that same page in the site's app.
 
@@ -26,14 +26,14 @@
     Example context (json):
     {
         "intenturl": "intent://link=https://example.com/course/view.php?id=2#Intent;scheme=moodlemobile;end",
-        "hideurl": "https://example.com/local/oksigeniaaty/bar.php?sesskey=abc&returnurl=/course/view.php?id=2"
+        "hideurl": "https://example.com/local/tekoaty/bar.php?sesskey=abc&returnurl=/course/view.php?id=2"
     }
 }}
-<aside class="local-oksigeniaaty-bar" aria-label="{{#str}} openinapp:label, local_oksigeniaaty {{/str}}">
-    <span class="local-oksigeniaaty-bar-text">{{#str}} openinapp:text, local_oksigeniaaty {{/str}}</span>
-    <a class="btn btn-primary btn-sm" href="{{intenturl}}">{{#str}} openinapp:open, local_oksigeniaaty {{/str}}</a>
-    <a class="local-oksigeniaaty-bar-hide" href="{{hideurl}}" title="{{#str}} openinapp:hide, local_oksigeniaaty {{/str}}">
+<aside class="local-tekoaty-bar" aria-label="{{#str}} openinapp:label, local_tekoaty {{/str}}">
+    <span class="local-tekoaty-bar-text">{{#str}} openinapp:text, local_tekoaty {{/str}}</span>
+    <a class="btn btn-primary btn-sm" href="{{intenturl}}">{{#str}} openinapp:open, local_tekoaty {{/str}}</a>
+    <a class="local-tekoaty-bar-hide" href="{{hideurl}}" title="{{#str}} openinapp:hide, local_tekoaty {{/str}}">
         <span aria-hidden="true">&times;</span>
-        <span class="visually-hidden sr-only">{{#str}} openinapp:hide, local_oksigeniaaty {{/str}}</span>
+        <span class="visually-hidden sr-only">{{#str}} openinapp:hide, local_tekoaty {{/str}}</span>
     </a>
 </aside>

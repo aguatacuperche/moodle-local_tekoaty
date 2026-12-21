@@ -1,4 +1,4 @@
-# Oksigenia Aty (local_oksigeniaaty)
+# Aty (local_tekoaty)
 
 Inicio y diseño propios de cada sitio para la app móvil Oksigenia Aty.
 
@@ -12,7 +12,7 @@ Oksigenia Aty es una sola app, publicada por Oksigenia SL, para las plataformas 
 
 ## Instalación
 
-Copia el plugin en `local/oksigeniaaty` de tu Moodle y termina la actualización desde *Administración del sitio*, o instala el ZIP desde *Administración del sitio ▸ Extensiones ▸ Instalar extensiones*.
+Copia el plugin en `local/tekoaty` de tu Moodle y termina la actualización desde *Administración del sitio*, o instala el ZIP desde *Administración del sitio ▸ Extensiones ▸ Instalar extensiones*.
 
 ## Con la app Aty
 
@@ -48,7 +48,7 @@ cuenta: Google Play declara Aty para mayores de 13.
 
 Un plugin puede estar en el inicio de la app, en la oficial de Moodle y en Oksigenia Aty, con funciones en su `lib.php`:
 
-- `<component>_oksigeniaaty_home_cards(int $userid): array` añade para ese usuario una sección de filas y un mosaico, que
+- `<component>_tekoaty_home_cards(int $userid): array` añade para ese usuario una sección de filas y un mosaico, que
   abren una página del plugin en la app o una dirección. Los campos se explican en `classes/local/homecards.php`. Un
   plugin que el sitio apaga en la app (*Administración del sitio ▸ Aplicación móvil ▸ Características móviles*) tampoco
   enseña sus tarjetas. El inicio enseña como mucho dos filas de cada tarjeta y, si el plugin los manda:
@@ -59,19 +59,21 @@ Un plugin puede estar en el inicio de la app, en la oficial de Moodle y en Oksig
   - en una fila, `time` (true): la hora de su fecha importa, y sale en grande si la fila es de hoy.
 
   Sin ellos, la tarjeta sale como antes. El mosaico va entre los accesos, en «También».
-- `<component>_oksigeniaaty_browser_pages(): array` enumera las páginas del plugin que funcionan mejor en el navegador
+- `<component>_tekoaty_browser_pages(): array` enumera las páginas del plugin que funcionan mejor en el navegador
   del teléfono que dentro de la app (compartir, guardar un fichero hecho en la página, un fichero de calendario, un vídeo
   largo): rutas desde la raíz del sitio, una página o una carpeta acabada en `/`. En ellas no sale la barra de «Abrir en
   la app», y las filas, los mosaicos y los accesos del inicio que llevan a ellas las abren en el navegador del teléfono.
-- `<component>_oksigeniaaty_user_brand(int $userid): ?array` le da a un usuario su propio nombre, color, logo o imagen, y lema,
+- `<component>_tekoaty_user_brand(int $userid): ?array` le da a un usuario su propio nombre, color, logo o imagen, y lema,
   donde varios colegios o bibliotecas comparten un sitio.
 
-Y `\local_oksigeniaaty\api::issue_link($userid, $days)` y `api::send_link($userid, $days)` crean y envían un enlace de
+Hasta el 21 de diciembre de 2026 estas funciones eran `<component>_oksigeniaaty_…`, y el plugin, `local_oksigeniaaty`: mientras los plugins cambian de nombre, Aty busca las dos y llama a cada plugin una vez.
+
+Y `\local_tekoaty\api::issue_link($userid, $days)` y `api::send_link($userid, $days)` crean y envían un enlace de
 entrada a la app, de un solo uso, para un plugin que da de alta a gente que aún no tiene contraseña. Cuando el centro da
 una cuenta a otra persona, `api::account_reassigned($userid)` le quita todo lo de su dueño anterior en la app: PIN,
 llaves, sitio en una familia (si es una cuenta que hizo la app), tokens y móviles.
 
-«Mandar la app» pide `local/oksigeniaaty:issuelink`, que ningún rol tiene de serie: dásela a los roles de confianza.
+«Mandar la app» pide `local/tekoaty:issuelink`, que ningún rol tiene de serie: dásela a los roles de confianza.
 
 Con Oksigenia Tembiapo («Tu trabajo» en el área personal), quien puede mandar la app tiene una puerta a ella con cuántas
 personas la tienen, y quien administra el sitio, el QR del centro a mano.

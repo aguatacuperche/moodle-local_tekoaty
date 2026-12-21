@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * Data for the templates the app compiles.
@@ -27,7 +27,7 @@ namespace local_oksigeniaaty\local;
  * looks for expressions, so «&#123;&#123; … &#125;&#125;» runs, «&#34;» leaves a string in a bound attribute, and
  * «&#9999999999;» does not compile.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

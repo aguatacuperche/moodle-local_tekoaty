@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 }}
 {{!
-    @template local_oksigeniaaty/mobile_work
+    @template local_tekoaty/mobile_work
 
     The whole of «Your work» in the app (local\yourwork), behind the home's «See all»: what is waiting to be sorted out,
     the urgent first, fifty at most, and past them a line that says how many more and opens the dashboard of the web,
@@ -33,7 +33,7 @@
       countlabel, how many things wait behind it, as the bubble shows it and whole, level, its class, and isnew, a new
       function of the service) - The services.
     * hasdoors, none - Whether there is anything; the line for when there is not.
-    * since - When the page was made (see local_oksigeniaaty/mobile_since).
+    * since - When the page was made (see local_tekoaty/mobile_since).
 
     Example context (json):
     {
@@ -42,16 +42,16 @@
     }
 }}
 <div class="aty-home aty-trabajo">
-    {{#since}}{{> local_oksigeniaaty/mobile_since }}{{/since}}
+    {{#since}}{{> local_tekoaty/mobile_since }}{{/since}}
     {{^hasdoors}}<p class="aty-trabajo-nada">{{none}}</p>{{/hasdoors}}
     {{#hasdoors}}
     {{#hasalerts}}
     <h2 class="aty-section">{{alertsheading}}</h2>
     <div class="aty-agenda aty-grupos">
         {{#groups}}
-        <h3 class="aty-grupo aty-nivel-{{level}}">{{> local_oksigeniaaty/mobile_work_sign }}<span class="aty-grupo-nombre">{{label}}</span><span class="aty-grupo-cuenta">{{linecount}}</span></h3>
+        <h3 class="aty-grupo aty-nivel-{{level}}">{{> local_tekoaty/mobile_work_sign }}<span class="aty-grupo-nombre">{{label}}</span><span class="aty-grupo-cuenta">{{linecount}}</span></h3>
         {{#alerts}}
-        {{> local_oksigeniaaty/mobile_work_alert }}
+        {{> local_tekoaty/mobile_work_alert }}
         {{/alerts}}
         {{/groups}}
         {{#beyondlabel}}
@@ -66,14 +66,14 @@
     <div class="aty-servicios">
         {{#doors}}
         <div class="aty-servicio{{#silent}} aty-callado{{/silent}}">
-            {{> local_oksigeniaaty/mobile_work_door }}
+            {{> local_tekoaty/mobile_work_door }}
             {{#hasactions}}
             <div class="aty-atajos">
                 {{#actions}}
                 <a class="aty-atajo" core-link href="{{url}}" capture="false"{{^browser}} inApp="true"{{/browser}}>
                     {{label}}
-                    {{#isnew}}<span class="aty-nuevo">{{#str}} yourwork:new, local_oksigeniaaty {{/str}}</span>{{/isnew}}
-                    {{#hascount}}<span class="aty-globito aty-nivel-{{level}}">{{> local_oksigeniaaty/mobile_work_sign }}<span aria-hidden="true">{{countshown}}</span><span class="sr-only">{{countlabel}}</span></span>{{/hascount}}
+                    {{#isnew}}<span class="aty-nuevo">{{#str}} yourwork:new, local_tekoaty {{/str}}</span>{{/isnew}}
+                    {{#hascount}}<span class="aty-globito aty-nivel-{{level}}">{{> local_tekoaty/mobile_work_sign }}<span aria-hidden="true">{{countshown}}</span><span class="sr-only">{{countlabel}}</span></span>{{/hascount}}
                 </a>
                 {{/actions}}
             </div>

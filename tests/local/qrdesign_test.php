@@ -17,12 +17,12 @@
 /**
  * Tests for the designer QR codes.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * Tests for the designer QR codes.
@@ -30,7 +30,7 @@ namespace local_oksigeniaaty\local;
  * Whether a real reader decodes them is checked in CI: with LOCAL_OKSIGENIAATY_QR_SAMPLES set to a folder, the samples
  * test writes each SVG and its expected text there, and the workflow rasterises them and reads them with zbar.
  *
- * @covers \local_oksigeniaaty\local\qrdesign
+ * @covers \local_tekoaty\local\qrdesign
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(qrdesign::class)]
 final class qrdesign_test extends \advanced_testcase {
@@ -41,7 +41,7 @@ final class qrdesign_test extends \advanced_testcase {
     const PNG = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
 
     /** @var string A long link, like a personal sign-in link: a code with an alignment pattern in the middle. */
-    const LONG = 'https://campus.example.org/local/oksigeniaaty/open.php?key=qrsampleqrsampleqrsampleqrsample';
+    const LONG = 'https://campus.example.org/local/tekoaty/open.php?key=qrsampleqrsampleqrsampleqrsample';
 
     /**
      * Every dot of the drawing is a dark module, and every dark module outside the eyes and the logo pad has its dot.

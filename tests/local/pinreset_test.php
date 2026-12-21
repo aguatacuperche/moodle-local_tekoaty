@@ -17,17 +17,17 @@
 /**
  * Tests for «forgot my PIN»: who is asking and how the link reaches them.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * Tests for «forgot my PIN»: who is asking and how the link reaches them.
  *
- * @covers \local_oksigeniaaty\local\pinreset
+ * @covers \local_tekoaty\local\pinreset
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(pinreset::class)]
 final class pinreset_test extends \advanced_testcase {
@@ -65,21 +65,21 @@ final class pinreset_test extends \advanced_testcase {
      */
     public function test_find_by_mobile_number(): void {
         global $DB;
-        if (!class_exists('\local_oksigeniafamily\api')) {
+        if (!class_exists('\local_tekofamily\api')) {
             $this->markTestSkipped('Oksigenia Family is not installed.');
         }
         $this->resetAfterTest();
-        set_config('phoneprefix', '+34', 'local_oksigeniafamily');
+        set_config('phoneprefix', '+34', 'local_tekofamily');
         $gen = $this->getDataGenerator();
         $ana = $gen->create_user();
         $luis = $gen->create_user();
         $marta = $gen->create_user();
         $now = time();
-        $family = $DB->insert_record('local_oksigeniafamily_family', (object) ['status' => \local_oksigeniafamily\api::ACTIVE,
+        $family = $DB->insert_record('local_tekofamily_family', (object) ['status' => \local_tekofamily\api::ACTIVE,
             'timecreated' => $now, 'timemodified' => $now]);
-        $adult = fn(int $userid, string $phone, int $verified) => $DB->insert_record('local_oksigeniafamily_adult', (object) [
+        $adult = fn(int $userid, string $phone, int $verified) => $DB->insert_record('local_tekofamily_adult', (object) [
             'familyid' => $family, 'userid' => $userid, 'phone' => $phone, 'phoneverified' => $verified,
-            'status' => \local_oksigeniafamily\api::ACTIVE, 'timecreated' => $now, 'timemodified' => $now]);
+            'status' => \local_tekofamily\api::ACTIVE, 'timecreated' => $now, 'timemodified' => $now]);
         $adult($ana->id, '+34600111222', 1);
         $adult($luis->id, '+34600333444', 0);
         $adult($marta->id, '+34600555666', 1);
@@ -98,7 +98,7 @@ final class pinreset_test extends \advanced_testcase {
         $this->resetAfterTest();
         $this->assertSame([], pinreset::userids_by_phone('abc'));
         $this->assertSame([], pinreset::userids_by_phone('12'));
-        if (!class_exists('\local_oksigeniafamily\api')) {
+        if (!class_exists('\local_tekofamily\api')) {
             $this->assertSame([], pinreset::userids_by_phone('600111222'));
         }
     }
@@ -113,7 +113,7 @@ final class pinreset_test extends \advanced_testcase {
         $gen = $this->getDataGenerator();
         $mailbox = $gen->create_user(['email' => 'ana@example.com']);
         $nomailbox = $gen->create_user(['email' => 'atyfamily-abc@invalid.invalid']);
-        $url = new \moodle_url('/local/oksigeniaaty/open.php', ['key' => 'abc123']);
+        $url = new \moodle_url('/local/tekoaty/open.php', ['key' => 'abc123']);
 
         $this->assertTrue(pinreset::has_mailbox($mailbox));
         $this->assertFalse(pinreset::has_mailbox($nomailbox));
@@ -131,7 +131,7 @@ final class pinreset_test extends \advanced_testcase {
         $this->assertCount(1, $sent);
         $this->assertEquals($nomailbox->id, $sent[0]->useridto);
         $this->assertSame('pinreset', $sent[0]->eventtype);
-        $this->assertSame((new \moodle_url('/local/oksigeniaaty/newpin.php'))->out(false), $sent[0]->contexturl);
+        $this->assertSame((new \moodle_url('/local/tekoaty/newpin.php'))->out(false), $sent[0]->contexturl);
         foreach (['contexturl', 'subject', 'fullmessage', 'fullmessagehtml', 'smallmessage'] as $field) {
             $this->assertStringNotContainsString('abc123', (string) $sent[0]->$field, $field);
         }

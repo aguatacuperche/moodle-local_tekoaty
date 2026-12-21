@@ -18,18 +18,18 @@
  * "Send the app": whoever the centre allows sends a person, a course or a cohort their way into the app, by e-mail, and
  * sees who has entered already. The links go to each person's own address and never show here.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use local_oksigeniaaty\local\linkroster;
-use local_oksigeniaaty\local\sendapp;
-use local_oksigeniaaty\output;
+use local_tekoaty\local\linkroster;
+use local_tekoaty\local\sendapp;
+use local_tekoaty\output;
 
 require(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
-require_once($CFG->dirroot . '/local/oksigeniaaty/lib.php');
+require_once($CFG->dirroot . '/local/tekoaty/lib.php');
 
 // One search for a course, a person or a cohort, and what is chosen from it. A «mode» from an old link is ignored.
 $q = trim(optional_param('q', '', PARAM_TEXT));
@@ -58,8 +58,8 @@ if ($params && in_array($whole, $lists, true)) {
     $whole = '';
 }
 
-admin_externalpage_setup('local_oksigeniaaty_sendapp', '', $params, new moodle_url('/local/oksigeniaaty/sendapp.php'));
-$title = get_string('sendapp:heading', 'local_oksigeniaaty');
+admin_externalpage_setup('local_tekoaty_sendapp', '', $params, new moodle_url('/local/tekoaty/sendapp.php'));
+$title = get_string('sendapp:heading', 'local_tekoaty');
 $PAGE->set_title($title);
 $PAGE->set_heading($title);
 
@@ -69,7 +69,7 @@ $view = sendapp::audience($courseid, $groupid, $cohortid, $q);
 if ($view->kind === 'course' && $view->groupid !== $groupid) {
     unset($params['groupid']);
 }
-$here = new moodle_url('/local/oksigeniaaty/sendapp.php', $params);
+$here = new moodle_url('/local/tekoaty/sendapp.php', $params);
 $rows = linkroster::rows($view->users);
 
 // What sends or clears comes by POST with the session key; the same in an address does nothing.
@@ -82,7 +82,7 @@ if (($sendto || $resetpin || $sendall) && data_submitted()) {
         $done = sendapp::clear_pin($rows, $resetpin);
         redirect(
             $here,
-            get_string($done ? 'sendapp:pincleared' : 'sendapp:pinnotcleared', 'local_oksigeniaaty'),
+            get_string($done ? 'sendapp:pincleared' : 'sendapp:pinnotcleared', 'local_tekoaty'),
             null,
             $done ? \core\output\notification::NOTIFY_SUCCESS : \core\output\notification::NOTIFY_WARNING
         );
@@ -93,7 +93,7 @@ if (($sendto || $resetpin || $sendall) && data_submitted()) {
         $done = sendapp::send_one($rows, $sendto);
         redirect(
             $here,
-            get_string($done ? 'sendapp:sentone' : 'sendapp:notsent', 'local_oksigeniaaty'),
+            get_string($done ? 'sendapp:sentone' : 'sendapp:notsent', 'local_tekoaty'),
             null,
             $done ? \core\output\notification::NOTIFY_SUCCESS : \core\output\notification::NOTIFY_WARNING
         );
@@ -103,12 +103,12 @@ if (($sendto || $resetpin || $sendall) && data_submitted()) {
     if ($confirm) {
         $result = sendapp::send_waiting($rows);
         if ($result['queued']) {
-            $message = get_string('sendapp:queued', 'local_oksigeniaaty', $result['queued']);
+            $message = get_string('sendapp:queued', 'local_tekoaty', $result['queued']);
         } else {
-            $message = get_string('sendapp:sentmany', 'local_oksigeniaaty', $result['sent']);
+            $message = get_string('sendapp:sentmany', 'local_tekoaty', $result['sent']);
         }
         if (!empty($result['failed'])) {
-            $message .= ' ' . get_string('sendapp:failed', 'local_oksigeniaaty', $result['failed']);
+            $message .= ' ' . get_string('sendapp:failed', 'local_tekoaty', $result['failed']);
         }
         $done = $result['queued'] || ($result['sent'] && empty($result['failed']));
         redirect(
@@ -121,17 +121,17 @@ if (($sendto || $resetpin || $sendall) && data_submitted()) {
     redirect($here);
 }
 
-$propose = \local_oksigeniaaty\local\proposal::button($title);
+$propose = \local_tekoaty\local\proposal::button($title);
 echo $OUTPUT->header();
 echo $propose;
 if ($view->kind === 'home' || $view->kind === 'search') {
-    echo html_writer::tag('p', get_string('sendapp:intro', 'local_oksigeniaaty'));
+    echo html_writer::tag('p', get_string('sendapp:intro', 'local_tekoaty'));
 }
 if (!sendapp::app_on()) {
-    echo $OUTPUT->notification(get_string('mobilenotenabled', 'local_oksigeniaaty'), \core\output\notification::NOTIFY_ERROR);
+    echo $OUTPUT->notification(get_string('mobilenotenabled', 'local_tekoaty'), \core\output\notification::NOTIFY_ERROR);
 }
 echo $OUTPUT->render_from_template(
-    'local_oksigeniaaty/sendapp',
+    'local_tekoaty/sendapp',
     (new output\sendapp($view, $rows, $here, $whole))->export_for_template($OUTPUT)
 );
 echo $OUTPUT->footer();

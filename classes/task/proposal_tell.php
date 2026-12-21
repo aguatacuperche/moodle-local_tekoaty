@@ -16,14 +16,14 @@
 
 // Copied from Oksigenia Marandu by kit/proponer of hq: do not edit it here.
 
-namespace local_oksigeniaaty\task;
+namespace local_tekoaty\task;
 
-use local_oksigeniaaty\local\proposals;
+use local_tekoaty\local\proposals;
 
 /**
  * Whoever proposed a suggestion hears how it ended, a few seconds after it was closed: the time to undo.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Scheduled tasks of local_oksigeniaaty.
+ * Scheduled tasks of local_tekoaty.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -27,7 +27,7 @@ defined('MOODLE_INTERNAL') || die();
 $tasks = [
     [
         // Every ten minutes: a new H5P activity plays in the app soon after a teacher adds it.
-        'classname' => \local_oksigeniaaty\task\h5p_in_app::class,
+        'classname' => \local_tekoaty\task\h5p_in_app::class,
         'blocking' => 0,
         'minute' => '*/10',
         'hour' => '*',
@@ -37,7 +37,7 @@ $tasks = [
     ],
     [
         // Every ten minutes: the notices that asked something already done leave the bell, also on the web.
-        'classname' => \local_oksigeniaaty\task\settle_notices::class,
+        'classname' => \local_tekoaty\task\settle_notices::class,
         'blocking' => 0,
         'minute' => '*/10',
         'hour' => '*',
@@ -47,7 +47,7 @@ $tasks = [
     ],
     [
         // The suggestions: what waits to go to Oksigenia, what Oksigenia has, and the summary of the ideas from 8:00.
-        'classname' => 'local_oksigeniaaty\task\proposal_round',
+        'classname' => 'local_tekoaty\task\proposal_round',
         'blocking' => 0,
         'minute' => '20',
         'hour' => '*',

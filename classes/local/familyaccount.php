@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * The account an adult of a family uses in the app, for those who have none in Moodle.
@@ -23,7 +23,7 @@ namespace local_oksigeniaaty\local;
  * they claim a code. It goes with them: when they leave the family, it is deleted. Only an account made here can be entered
  * with a link: a real account of the site never is, since holding a child's code says nothing about that person.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -53,8 +53,8 @@ class familyaccount {
     public static function available(): bool {
         global $CFG;
 
-        return class_exists(\local_oksigeniafamily\api::class) && \local_oksigeniafamily\api::is_available()
-            && get_config('local_oksigeniaaty', 'familyapp') && is_enabled_auth('webservice')
+        return class_exists(\local_tekofamily\api::class) && \local_tekofamily\api::is_available()
+            && get_config('local_tekoaty', 'familyapp') && is_enabled_auth('webservice')
             && !empty($CFG->enablewebservices) && !empty($CFG->enablemobilewebservice)
             && get_config('tool_mobile', 'forcedurlscheme') === 'oksigeniaaty'
             && (int) get_config('tool_mobile', 'typeoflogin') <= 1;
@@ -70,7 +70,7 @@ class familyaccount {
         $plain = $adultid . ':' . (time() + self::LINK_DAYS * DAYSECS);
         $sealed = rtrim(strtr(base64_encode(\core\encryption::encrypt($plain)), '+/', '-_'), '=');
 
-        return (new \moodle_url('/local/oksigeniaaty/family.php', ['k' => $sealed]))->out(false);
+        return (new \moodle_url('/local/tekoaty/family.php', ['k' => $sealed]))->out(false);
     }
 
     /**
@@ -125,8 +125,8 @@ class familyaccount {
         global $CFG, $DB;
         require_once($CFG->dirroot . '/user/lib.php');
 
-        $adult = $DB->get_record('local_oksigeniafamily_adult', ['id' => $adultid, 'status' => 'active']);
-        if (!$adult || !\local_oksigeniafamily\api::children_of_adult($adultid)) {
+        $adult = $DB->get_record('local_tekofamily_adult', ['id' => $adultid, 'status' => 'active']);
+        if (!$adult || !\local_tekofamily\api::children_of_adult($adultid)) {
             return null;
         }
         if ($adult->userid) {
@@ -153,7 +153,7 @@ class familyaccount {
             // Moodle sends an account with no surname or no address to fill in its profile, which this one cannot do.
             'lastname' => (string) $adult->lastname !== ''
                 ? (string) $adult->lastname
-                : get_string('family:nosurname', 'local_oksigeniaaty'),
+                : get_string('family:nosurname', 'local_tekoaty'),
             // Moodle sends no mail to a .invalid domain. Not with emailstop, which would stop the notices to the phone as well.
             'email' => validate_email($email) ? $email : self::PREFIX . $suffix . '@invalid.invalid',
         ];
@@ -161,7 +161,7 @@ class familyaccount {
         $userid = method_exists(\core_user::class, 'create_user')
             ? \core_user::create_user($record, false, false)
             : user_create_user($record, false, false);
-        \local_oksigeniafamily\api::set_adult_user($adultid, (int) $userid);
+        \local_tekofamily\api::set_adult_user($adultid, (int) $userid);
 
         return (int) $userid;
     }
@@ -173,7 +173,7 @@ class familyaccount {
      * @return string
      */
     private static function call_name(\stdClass $adult): string {
-        $family = '\local_oksigeniafamily\api';
+        $family = '\local_tekofamily\api';
         $name = method_exists($family, 'call_name') ? $family::call_name($adult) : trim((string) $adult->firstname);
 
         return \core_text::substr($name, 0, 100);
@@ -191,7 +191,7 @@ class familyaccount {
         global $CFG, $DB;
         require_once($CFG->dirroot . '/user/lib.php');
 
-        $adult = $DB->get_record('local_oksigeniafamily_adult', ['id' => $adultid]);
+        $adult = $DB->get_record('local_tekofamily_adult', ['id' => $adultid]);
         $user = $adult && $adult->userid ? \core_user::get_user((int) $adult->userid) : null;
         if (!$user || !empty($user->deleted) || !self::is_own($user)) {
             return false;
@@ -201,7 +201,7 @@ class familyaccount {
             return false;
         }
         // The same person in two households has the same name in both (name.php gives it to all their records).
-        $sharing = $DB->get_records('local_oksigeniafamily_adult', ['userid' => (int) $user->id, 'status' => 'active']);
+        $sharing = $DB->get_records('local_tekofamily_adult', ['userid' => (int) $user->id, 'status' => 'active']);
         foreach ($sharing as $other) {
             if ((int) $other->id !== $adultid && self::call_name($other) !== $name) {
                 return false;
@@ -230,12 +230,12 @@ class familyaccount {
     public static function came_in(\stdClass $user): void {
         global $DB;
 
-        $family = '\local_oksigeniafamily\api';
+        $family = '\local_tekofamily\api';
         if (!self::is_own($user) || !class_exists($family) || !method_exists($family, 'wake_adult')) {
             return;
         }
         $quiet = ['userid' => (int) $user->id, 'status' => 'active', 'quiet' => 1];
-        foreach ($DB->get_records('local_oksigeniafamily_adult', $quiet, 'id', 'id') as $adult) {
+        foreach ($DB->get_records('local_tekofamily_adult', $quiet, 'id', 'id') as $adult) {
             $family::wake_adult((int) $adult->id);
         }
     }
@@ -254,7 +254,7 @@ class familyaccount {
         if (!$user || $user->deleted || !self::is_own($user)) {
             return;
         }
-        $table = 'local_oksigeniafamily_adult';
+        $table = 'local_tekofamily_adult';
         if ($DB->get_manager()->table_exists($table) && $DB->record_exists($table, ['userid' => $userid, 'status' => 'active'])) {
             return;
         }

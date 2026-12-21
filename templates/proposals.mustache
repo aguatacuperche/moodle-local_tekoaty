@@ -16,12 +16,12 @@
 }}
 {{! Copied from Oksigenia Marandu by kit/proponer of hq: do not edit it here. }}
 {{!
-    @template local_oksigeniaaty/proposals
+    @template local_tekoaty/proposals
     @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
     @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
 
     «Sugerencias», the page of whoever receives them: four tabs (to attend, doubts, at Oksigenia, closed) with their
-    figures; in each, what does not work first, then the ideas, each one a card (local_oksigeniaaty/proposal_card).
+    figures; in each, what does not work first, then the ideas, each one a card (local_tekoaty/proposal_card).
     In «Dudas», the doubts together by piece, each with its answer; and the notes that lost their place.
 
     Context variables required for this template:
@@ -60,59 +60,59 @@
 }}
 <div class="sg-recibe">
     <p class="sg-lead">{{lead}}</p>
-    <nav class="sg-pestanas" aria-label="{{#str}} proposals:title, local_oksigeniaaty {{/str}}">
+    <nav class="sg-pestanas" aria-label="{{#str}} proposals:title, local_tekoaty {{/str}}">
         {{#tabs}}<a href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{label}} <b>{{count}}</b></a>{{/tabs}}
     </nav>
     {{#none}}<p class="sg-vacio">{{none}}</p>{{/none}}
     {{#groups}}
     <h2 class="sg-grupo"><span class="sg-tag sg-t-{{kind}}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">{{#isissue}}<path d="M12.5 3.5h8v8l-9 9-8-8z"/><circle cx="16.8" cy="7.2" r="1.3"/><path d="M8 11.5l2 2M10.5 9l2 2"/>{{/isissue}}{{^isissue}}<path d="M4.5 4.5h15v9.5l-5.5 5.5h-9.5z"/><path d="M19.5 14h-5.5v5.5"/><path d="M8 9h7.5M8 12.5h4"/>{{/isissue}}</svg>{{label}}</span><small>{{count}}</small></h2>
     <div class="sg-lista">
-        {{#cards}}{{> local_oksigeniaaty/proposal_card }}{{/cards}}
+        {{#cards}}{{> local_tekoaty/proposal_card }}{{/cards}}
     </div>
     {{/groups}}
-    {{#doubts.0}}<h2 class="sg-grupo"><span class="sg-tag sg-t-duda"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6"/><path d="M12 16.8v.2"/></svg>{{#str}} notes:doubts, local_oksigeniaaty {{/str}}</span></h2>{{/doubts.0}}
+    {{#doubts.0}}<h2 class="sg-grupo"><span class="sg-tag sg-t-duda"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6"/><path d="M12 16.8v.2"/></svg>{{#str}} notes:doubts, local_tekoaty {{/str}}</span></h2>{{/doubts.0}}
     <div class="sg-lista">
     {{#sealed}}
     <div class="sg-sello-fin sg-f-hecho sg-sello-duda" id="sello" role="status">
         <p>{{text}}</p>
-        {{#undo}}<form method="post" action="{{formurl}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="noteid" value="{{noteid}}"><button type="submit" class="sg-enlace" name="action" value="undoanswer">{{#str}} notes:undo, local_oksigeniaaty {{/str}}</button></form>{{/undo}}
+        {{#undo}}<form method="post" action="{{formurl}}"><input type="hidden" name="sesskey" value="{{sesskey}}"><input type="hidden" name="noteid" value="{{noteid}}"><button type="submit" class="sg-enlace" name="action" value="undoanswer">{{#str}} notes:undo, local_tekoaty {{/str}}</button></form>{{/undo}}
     </div>
     {{/sealed}}
     {{#doubts}}
     <article class="sg-tarjeta sg-duda" id="duda-{{first}}">
         <div class="sg-cuerpo">
             <p class="sg-pieza"><mark>{{label}}</mark> <span class="sg-cuantos">{{many}}</span></p>
-            <p class="sg-meta">{{where}}.{{#url}} <a href="{{url}}">{{#str}} notes:seeit, local_oksigeniaaty {{/str}}</a>{{/url}}</p>
+            <p class="sg-meta">{{where}}.{{#url}} <a href="{{url}}">{{#str}} notes:seeit, local_tekoaty {{/str}}</a>{{/url}}</p>
             <ul class="sg-preguntas">{{#questions}}<li id="p{{id}}"><q>{{text}}</q> <small>{{who}}</small></li>{{/questions}}</ul>
-            {{#help}}<div class="sg-ayuda"><b>{{#str}} notes:itshelp, local_oksigeniaaty {{/str}}</b> {{help}}{{#missed}} <small>{{missed}}</small>{{/missed}}</div>{{/help}}
-            {{#nohelp}}<p class="sg-meta">{{#str}} notes:nohelp, local_oksigeniaaty {{/str}}</p>{{/nohelp}}
+            {{#help}}<div class="sg-ayuda"><b>{{#str}} notes:itshelp, local_tekoaty {{/str}}</b> {{help}}{{#missed}} <small>{{missed}}</small>{{/missed}}</div>{{/help}}
+            {{#nohelp}}<p class="sg-meta">{{#str}} notes:nohelp, local_tekoaty {{/str}}</p>{{/nohelp}}
             <form method="post" action="{{formurl}}" class="sg-responder">
                 <input type="hidden" name="sesskey" value="{{sesskey}}">
                 {{#questions}}<input type="hidden" name="ids[]" value="{{id}}">{{/questions}}
-                <label class="sg-oculto" for="sg-r-{{first}}">{{#str}} notes:youranswer, local_oksigeniaaty {{/str}}</label>
-                <textarea id="sg-r-{{first}}" name="text" rows="3" placeholder="{{#str}} notes:youranswer, local_oksigeniaaty {{/str}}"></textarea>
+                <label class="sg-oculto" for="sg-r-{{first}}">{{#str}} notes:youranswer, local_tekoaty {{/str}}</label>
+                <textarea id="sg-r-{{first}}" name="text" rows="3" placeholder="{{#str}} notes:youranswer, local_tekoaty {{/str}}"></textarea>
                 <fieldset class="sg-alcance">
-                    <legend class="sg-oculto">{{#str}} notes:reach, local_oksigeniaaty {{/str}}</legend>
+                    <legend class="sg-oculto">{{#str}} notes:reach, local_tekoaty {{/str}}</legend>
                     <label class="sg-casilla"><input type="radio" name="reach" value="only"> {{only}}</label>
                     <label class="sg-casilla"><input type="radio" name="reach" value="pinned" checked> {{pinned}}</label>
-                    {{#canadopt}}<label class="sg-casilla"><input type="radio" name="reach" value="help"> {{#str}} notes:reach:help, local_oksigeniaaty {{/str}}</label>{{/canadopt}}
+                    {{#canadopt}}<label class="sg-casilla"><input type="radio" name="reach" value="help"> {{#str}} notes:reach:help, local_tekoaty {{/str}}</label>{{/canadopt}}
                 </fieldset>
                 <div class="sg-botones">
-                    <button type="submit" class="sg-btn sg-pri" name="action" value="answer">{{#str}} notes:answer, local_oksigeniaaty {{/str}}</button>
-                    <button type="submit" class="sg-btn" name="action" value="forwarddoubts">{{#str}} notes:tooksigenia, local_oksigeniaaty {{/str}}</button>
+                    <button type="submit" class="sg-btn sg-pri" name="action" value="answer">{{#str}} notes:answer, local_tekoaty {{/str}}</button>
+                    <button type="submit" class="sg-btn" name="action" value="forwarddoubts">{{#str}} notes:tooksigenia, local_tekoaty {{/str}}</button>
                 </div>
             </form>
         </div>
     </article>
     {{/doubts}}
     </div>
-    {{#lost.0}}<h2 class="sg-grupo"><span class="sg-tag sg-t-nota">{{#str}} notes:lost, local_oksigeniaaty {{/str}}</span><small>{{#str}} notes:lost:why, local_oksigeniaaty {{/str}}</small></h2>{{/lost.0}}
+    {{#lost.0}}<h2 class="sg-grupo"><span class="sg-tag sg-t-nota">{{#str}} notes:lost, local_tekoaty {{/str}}</span><small>{{#str}} notes:lost:why, local_tekoaty {{/str}}</small></h2>{{/lost.0}}
     <div class="sg-lista">
     {{#lost}}
     <article class="sg-tarjeta sg-sinsitio">
         <div class="sg-cuerpo">
             <p class="sg-pieza"><mark>{{label}}</mark></p>
-            <p class="sg-meta">{{where}}. {{#str}} notes:lost:line, local_oksigeniaaty {{/str}}</p>
+            <p class="sg-meta">{{where}}. {{#str}} notes:lost:line, local_tekoaty {{/str}}</p>
             {{#notes}}<div class="sg-posit-nota">{{text}}<small>{{line}}</small></div>{{/notes}}
             <form method="post" action="{{formurl}}" class="sg-botones">
                 <input type="hidden" name="sesskey" value="{{sesskey}}">

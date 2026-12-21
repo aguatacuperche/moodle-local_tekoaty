@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 }}
 {{!
-    @template local_oksigeniaaty/mobile_calendar
+    @template local_tekoaty/mobile_calendar
 
     "Your agenda on your phone", in the app's user menu: subscribe the phone's calendar app to the user's Moodle calendar.
 
@@ -40,17 +40,17 @@
     <p class="aty-calendarapp-intro">{{intro}}</p>
     <ion-button expand="block" class="ion-margin-top" core-link href="{{googleurl}}" capture="false">
         <ion-icon name="fab-google" slot="start" aria-hidden="true"></ion-icon>
-        {{#str}} calendarapp:google, local_oksigeniaaty {{/str}}
+        {{#str}} calendarapp:google, local_tekoaty {{/str}}
     </ion-button>
     <ion-button expand="block" fill="outline" core-link href="{{webcalurl}}" capture="false">
         <ion-icon name="fas-calendar-plus" slot="start" aria-hidden="true"></ion-icon>
-        {{#str}} calendarapp:other, local_oksigeniaaty {{/str}}
+        {{#str}} calendarapp:other, local_tekoaty {{/str}}
     </ion-button>
-    <p class="aty-calendarapp-note">{{#str}} calendarapp:address, local_oksigeniaaty {{/str}}</p>
+    <p class="aty-calendarapp-note">{{#str}} calendarapp:address, local_tekoaty {{/str}}</p>
     <p class="aty-calendarapp-address">{{address}}</p>
-    <p class="aty-calendarapp-note">{{#str}} calendarapp:private, local_oksigeniaaty {{/str}}</p>
+    <p class="aty-calendarapp-note">{{#str}} calendarapp:private, local_tekoaty {{/str}}</p>
     {{/enabled}}
     {{^enabled}}
-    <p class="aty-calendarapp-intro">{{#str}} calendarapp:disabled, local_oksigeniaaty {{/str}}</p>
+    <p class="aty-calendarapp-intro">{{#str}} calendarapp:disabled, local_tekoaty {{/str}}</p>
     {{/enabled}}
 </div>

@@ -14,14 +14,14 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
- * «Your work» on the app's home: the panel of the dashboard block of the Oksigenia plugins (block_oksigeniatembiapo), for
+ * «Your work» on the app's home: the panel of the dashboard block of the plugins (block_tekotembiapo), for
  * whoever runs something (the office, the canteen, the library, the families' inbox), on the phone. Above, what is waiting
  * to be sorted out, the urgent first, each line straight to where it is sorted out; below, a door into each service.
  *
- * The plugins give their doors through `<component>_oksigenia_work(int $userid)`, the block's contract 2; the app asks
+ * The plugins give their doors through `<component>_teko_work(int $userid)`, the block's contract 2; the app asks
  * nothing else of them, so a plugin that takes part in the block is in the app as it is. It shows only where the block is
  * installed and enabled, which is the site's choice of having «Your work», and with the block's order and hidden services.
  * A plugin turned off in the app is not in it either.
@@ -35,7 +35,7 @@ namespace local_oksigeniaaty\local;
  * new; a door then has a number that opens the most pressing thing. With an older block, every line is one thing and a
  * door has a dot.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -62,11 +62,24 @@ class yourwork {
      */
     public const LEVELS = ['urgent', 'unknown', 'attend', 'review'];
 
-    /** @var string The block's board, which knows the contract and orders what the plugins give. */
-    private const BOARD = '\block_oksigeniatembiapo\local\board';
+    /**
+     * The block's board, which knows the contract and orders what the plugins give: block_tekotembiapo or, on a site that
+     * still has it, block_oksigeniatembiapo; or a class that does not exist.
+     *
+     * @return string The class.
+     */
+    private static function board(): string {
+        return teko::cls('\\block_tekotembiapo\\local\\board') ?? '\\block_tekotembiapo\\local\\board';
+    }
 
-    /** @var string The block's services: the order and the hidden ones the site chose. */
-    private const SERVICES = '\block_oksigeniatembiapo\local\services';
+    /**
+     * The block's services: the order and the hidden ones the site chose.
+     *
+     * @return string The class.
+     */
+    private static function services(): string {
+        return teko::cls('\\block_tekotembiapo\\local\\services') ?? '\\block_tekotembiapo\\local\\services';
+    }
 
     /**
      * «Your work» of a person, ready for the templates, or null when there is none: no block, or nothing they run.
@@ -79,12 +92,12 @@ class yourwork {
         global $DB;
 
         $failed = false;
-        $board = self::BOARD;
-        $services = self::SERVICES;
+        $board = self::board();
+        $services = self::services();
         if (
             $userid <= 0 || isguestuser($userid) || !class_exists($board) || !class_exists($services)
             || !method_exists($board, 'build') || !method_exists($services, 'settings')
-            || !$DB->get_field('block', 'visible', ['name' => 'oksigeniatembiapo'])
+            || !$DB->record_exists_select('block', "visible = 1 AND name IN ('tekotembiapo', 'oksigeniatembiapo')")
         ) {
             return null;
         }
@@ -121,7 +134,7 @@ class yourwork {
      * @return array Component => its doors.
      */
     private static function ask(int $userid, array $skip, bool &$failed): array {
-        $board = self::BOARD;
+        $board = self::board();
         $raw = [];
         foreach ($board::services() as $component => $function) {
             if (in_array($component, $skip, true)) {
@@ -222,7 +235,7 @@ class yourwork {
             'alerts' => $listed,
             'hasalerts' => (bool) $alerts,
             // Past what «See all» shows, the whole list is the dashboard's block, on the web: the line says where, not how many.
-            'beyondlabel' => $beyond ? template::inert(get_string('yourwork:wholeweb', 'local_oksigeniaaty')) : '',
+            'beyondlabel' => $beyond ? template::inert(get_string('yourwork:wholeweb', 'local_tekoaty')) : '',
             'beyondurl' => template::inert($CFG->wwwroot . '/my/', true),
             'shown' => $shown,
             'hasshown' => (bool) $shown,
@@ -259,7 +272,7 @@ class yourwork {
                     'label' => $label,
                     // What the bubble shows, as the block says it, and what it says whole to screen readers.
                     'countshown' => $waiting ? self::shown($action['countlabel'] ?? '', $waiting) : '',
-                    'countlabel' => $waiting ? get_string('yourwork:actioncount', 'local_oksigeniaaty', $waiting) : '',
+                    'countlabel' => $waiting ? get_string('yourwork:actioncount', 'local_tekoaty', $waiting) : '',
                 ]) + $to + [
                     'count' => $waiting,
                     'hascount' => $waiting > 0,
@@ -287,20 +300,20 @@ class yourwork {
         $badgeto = $badge ? self::target($door['badgeurl'] ?? '') : null;
         $name = self::name($title);
         $badgetitle = $badge ? trim((string) ($door['badgetitle'] ?? '')) : '';
-        $urgentword = get_string('yourwork:urgent', 'local_oksigeniaaty');
+        $urgentword = get_string('yourwork:urgent', 'local_tekoaty');
 
         return template::inert([
             'title' => $name,
             'status' => self::joined($status),
             'statusshort' => self::short($status),
             'alertlabel' => $count > 0
-                ? get_string($urgent ? 'yourwork:alertdoturgent' : 'yourwork:alertdot', 'local_oksigeniaaty')
+                ? get_string($urgent ? 'yourwork:alertdoturgent' : 'yourwork:alertdot', 'local_tekoaty')
                 : '',
             'badgeshown' => $badge ? self::shown($door['badgelabel'] ?? '', $badge) : '',
             'badgelabel' => $badge
                 ? get_string(
                     $urgent ? 'yourwork:badgeurgent' : 'yourwork:badge',
-                    'local_oksigeniaaty',
+                    'local_tekoaty',
                     (object) ['count' => $badge, 'service' => $name]
                 )
                 : '',
@@ -310,11 +323,11 @@ class yourwork {
                 : ($badge
                     ? get_string(
                         $urgent ? 'yourwork:badgeurgent' : 'yourwork:badge',
-                        'local_oksigeniaaty',
+                        'local_tekoaty',
                         (object) ['count' => $badge, 'service' => $name]
                     )
                     : ''),
-            'silentlabel' => $silent ? get_string('yourwork:silent', 'local_oksigeniaaty') : '',
+            'silentlabel' => $silent ? get_string('yourwork:silent', 'local_tekoaty') : '',
             'levellabel' => self::levellabel($level),
         ]) + [
             'level' => $level,
@@ -390,7 +403,7 @@ class yourwork {
      * @return string
      */
     private static function levellabel(string $level): string {
-        return $level === '' ? '' : get_string('yourwork:level:' . $level, 'local_oksigeniaaty');
+        return $level === '' ? '' : get_string('yourwork:level:' . $level, 'local_tekoaty');
     }
 
     /**

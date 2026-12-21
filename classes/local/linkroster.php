@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * Who a site can send the app to, and how each of them stands: already in the app, with a link on its way, or waiting.
@@ -22,7 +22,7 @@ namespace local_oksigeniaaty\local;
  * It keeps nothing of its own. A person is in the app when they have a token of the mobile service, and has a link when
  * their sign-in key of this kind is there; using the key removes it.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

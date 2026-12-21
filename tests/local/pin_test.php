@@ -14,15 +14,15 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * Tests for the app's PIN: the count of wrong tries, the lock, its trace in the logs, and that it goes with the account.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \local_oksigeniaaty\local\pin
+ * @covers \local_tekoaty\local\pin
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(pin::class)]
 final class pin_test extends \advanced_testcase {
@@ -47,8 +47,8 @@ final class pin_test extends \advanced_testcase {
         $this->assertFalse(pin::verify((int) $user->id, '4826'));
 
         $events = $sink->get_events();
-        $failed = array_filter($events, fn($event) => $event instanceof \local_oksigeniaaty\event\pin_failed);
-        $locked = array_filter($events, fn($event) => $event instanceof \local_oksigeniaaty\event\pin_locked);
+        $failed = array_filter($events, fn($event) => $event instanceof \local_tekoaty\event\pin_failed);
+        $locked = array_filter($events, fn($event) => $event instanceof \local_tekoaty\event\pin_locked);
         $this->assertCount(pin::MAXFAILS + 1, $failed);
         $this->assertCount(1, $locked);
         $this->assertSame((int) $user->id, (int) reset($locked)->relateduserid);
@@ -64,6 +64,6 @@ final class pin_test extends \advanced_testcase {
         $user = $this->getDataGenerator()->create_user();
         pin::set((int) $user->id, '4826');
         delete_user($user);
-        $this->assertFalse($DB->record_exists('local_oksigeniaaty_pin', ['userid' => $user->id]));
+        $this->assertFalse($DB->record_exists('local_tekoaty_pin', ['userid' => $user->id]));
     }
 }

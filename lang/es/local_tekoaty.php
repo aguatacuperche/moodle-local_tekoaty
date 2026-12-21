@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Cadenas de local_oksigeniaaty, idioma 'es'.
+ * Cadenas de local_tekoaty, idioma 'es'.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -286,17 +286,17 @@ $string['notes:tooksigenia'] = 'Pasar a Oksigenia';
 $string['notes:undo'] = 'Deshacer';
 $string['notes:you'] = 'tú';
 $string['notes:youranswer'] = 'Tu respuesta';
-$string['notices:many:local_oksigeniaayvurenda:overdue'] = '{$a} libros de la biblioteca que devolver';
-$string['notices:many:local_oksigeniaeguahe:detailsready'] = '{$a} avisos de cumpleaños por aprobar';
-$string['notices:many:local_oksigeniaeguahe:newfamily'] = '{$a} familias nuevas han escrito';
-$string['notices:many:local_oksigeniafamily:consent'] = '{$a} autorizaciones por responder';
-$string['notices:many:local_oksigeniafamily:consentconflict'] = '{$a} respuestas distintas por resolver';
-$string['notices:many:local_oksigeniamarandu:chat'] = '{$a} mensajes del equipo';
-$string['notices:many:local_oksigeniameals:choosingopen'] = '{$a} avisos para elegir el comedor';
-$string['notices:many:local_oksigeniameals:choosingreminder'] = '{$a} recordatorios para elegir el comedor';
-$string['notices:many:local_oksigeniameals:dayrequest'] = '{$a} peticiones de un día suelto';
-$string['notices:many:local_oksigeniameals:familyanswers'] = '{$a} respuestas de familias por atender';
-$string['notices:many:local_oksigeniameals:sendsheld'] = '{$a} avisos de envíos retenidos';
+$string['notices:many:local_tekoayvurenda:overdue'] = '{$a} libros de la biblioteca que devolver';
+$string['notices:many:local_tekoeguahe:detailsready'] = '{$a} avisos de cumpleaños por aprobar';
+$string['notices:many:local_tekoeguahe:newfamily'] = '{$a} familias nuevas han escrito';
+$string['notices:many:local_tekofamily:consent'] = '{$a} autorizaciones por responder';
+$string['notices:many:local_tekofamily:consentconflict'] = '{$a} respuestas distintas por resolver';
+$string['notices:many:local_tekomarandu:chat'] = '{$a} mensajes del equipo';
+$string['notices:many:local_tekomeals:choosingopen'] = '{$a} avisos para elegir el comedor';
+$string['notices:many:local_tekomeals:choosingreminder'] = '{$a} recordatorios para elegir el comedor';
+$string['notices:many:local_tekomeals:dayrequest'] = '{$a} peticiones de un día suelto';
+$string['notices:many:local_tekomeals:familyanswers'] = '{$a} respuestas de familias por atender';
+$string['notices:many:local_tekomeals:sendsheld'] = '{$a} avisos de envíos retenidos';
 $string['notices:many:mod_assign:assign_due_soon'] = '{$a} tareas que vencen pronto';
 $string['notices:many:mod_assign:assign_overdue'] = '{$a} tareas vencidas';
 $string['notices:many:moodle:courserequested'] = '{$a} peticiones de curso';
@@ -304,27 +304,27 @@ $string['notices:many:moodle:messagecontactrequests'] = '{$a} peticiones de cont
 $string['notices:many:proposal'] = '{$a} sugerencias recibidas';
 $string['notices:many:tool_dataprivacy:contactdataprotectionofficer'] = '{$a} mensajes para el delegado de protección de datos';
 $string['notices:service:block_oksigeniaaravo'] = 'Soporte';
-$string['notices:service:block_oksigeniatembiapo'] = 'Tu trabajo';
+$string['notices:service:block_tekotembiapo'] = 'Tu trabajo';
 $string['notices:service:core:account'] = 'Tu cuenta';
 $string['notices:service:core:badges'] = 'Insignias';
 $string['notices:service:core:courses'] = 'Cursos';
 $string['notices:service:core:grades'] = 'Calificaciones';
 $string['notices:service:core:messages'] = 'Mensajes';
 $string['notices:service:core:site'] = 'La plataforma';
-$string['notices:service:factor_oksigeniaaty'] = 'Tu cuenta';
-$string['notices:service:local_oksigeniaaty'] = 'La app';
-$string['notices:service:local_oksigeniaayvurenda'] = 'Biblioteca';
+$string['notices:service:factor_tekoaty'] = 'Tu cuenta';
+$string['notices:service:local_tekoaty'] = 'La app';
+$string['notices:service:local_tekoayvurenda'] = 'Biblioteca';
 $string['notices:service:local_oksigeniaclasstools'] = 'Pizarra';
-$string['notices:service:local_oksigeniaeguahe'] = 'Admisiones';
-$string['notices:service:local_oksigeniafamily'] = 'Familias';
-$string['notices:service:local_oksigeniahechauka'] = 'Pantallas';
-$string['notices:service:local_oksigeniamarandu'] = 'Mensajería';
-$string['notices:service:local_oksigeniameals'] = 'Comedor';
-$string['notices:service:local_oksigeniamitamichi'] = 'Agenda';
+$string['notices:service:local_tekoeguahe'] = 'Admisiones';
+$string['notices:service:local_tekofamily'] = 'Familias';
+$string['notices:service:local_tekohechauka'] = 'Pantallas';
+$string['notices:service:local_tekomarandu'] = 'Mensajería';
+$string['notices:service:local_tekomeals'] = 'Comedor';
+$string['notices:service:local_tekomitamichi'] = 'Agenda';
 $string['notices:service:local_oksigeniatesape'] = 'Tesapé';
-$string['oksigeniaaty:issuelink'] = 'Emitir un enlace o QR de acceso a Aty para otro usuario';
-$string['oksigeniaaty:proposals'] = 'Leer y cerrar las propuestas de mejora';
-$string['oksigeniaaty:propose'] = 'Proponer una mejora de una herramienta';
+$string['tekoaty:issuelink'] = 'Emitir un enlace o QR de acceso a Aty para otro usuario';
+$string['tekoaty:proposals'] = 'Leer y cerrar las propuestas de mejora';
+$string['tekoaty:propose'] = 'Proponer una mejora de una herramienta';
 $string['open:android'] = 'Disponible en Google Play';
 $string['open:androidnote'] = 'Si aún no tienes la app, el botón te lleva a Google Play. Cuando esté instalada, vuelve aquí y tócalo otra vez.';
 $string['open:expired'] = 'Este enlace de acceso ha caducado o ya se ha usado. Pide uno nuevo a tu centro.';
@@ -360,7 +360,7 @@ $string['pintitleconfirm'] = 'Repite tu PIN';
 $string['pintitleenter'] = 'Escribe tu PIN';
 $string['pintitlesetup'] = 'Crea tu PIN';
 $string['pinwrong'] = 'Ese PIN no es correcto.';
-$string['pluginname'] = 'Oksigenia Aty';
+$string['pluginname'] = 'Aty';
 $string['privacy:metadata:help'] = 'La ayuda de una pieza hecha con una respuesta.';
 $string['privacy:metadata:help:body'] = 'La ayuda.';
 $string['privacy:metadata:help:userid'] = 'Quien la hizo ayuda.';

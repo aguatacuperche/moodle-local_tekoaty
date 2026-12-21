@@ -14,15 +14,15 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\check;
+namespace local_tekoaty\check;
 
 /**
  * Tests for the status check of the Aty app.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \local_oksigeniaaty\check\appready
+ * @covers \local_tekoaty\check\appready
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(appready::class)]
 final class appready_test extends \advanced_testcase {
@@ -46,7 +46,7 @@ final class appready_test extends \advanced_testcase {
         set_config('airnotifierappname', 'demo.example.com');
         set_config('airnotifieraccesskey', 'not-a-real-key');
         set_config('airnotifiermobileappname', appready::APPID);
-        set_config('mobilecssurl', $CFG->wwwroot . '/local/oksigeniaaty/styles_app.php?v=1');
+        set_config('mobilecssurl', $CFG->wwwroot . '/local/tekoaty/styles_app.php?v=1');
 
         $this->assertSame([[], []], appready::problems(true));
 
@@ -89,12 +89,12 @@ final class appready_test extends \advanced_testcase {
         // Off by default on a new site since Moodle 5.2; on in the sites upgraded from before.
         set_config('enablemycourses', 1);
 
-        $this->assertTrue(\local_oksigeniaaty\output\mobile::app_has_my_courses());
+        $this->assertTrue(\local_tekoaty\output\mobile::app_has_my_courses());
         $this->assertNotContains('mycourses', appready::problems(true)[1]);
 
         $page = my_get_page(null, MY_PAGE_PUBLIC, MY_PAGE_COURSES);
         $DB->delete_records('block_instances', ['pagetypepattern' => 'my-index', 'subpagepattern' => (string) $page->id]);
-        $this->assertFalse(\local_oksigeniaaty\output\mobile::app_has_my_courses());
+        $this->assertFalse(\local_tekoaty\output\mobile::app_has_my_courses());
         $this->assertContains('mycourses', appready::problems(true)[1]);
 
         set_config('enablemycourses', 0);
@@ -109,9 +109,9 @@ final class appready_test extends \advanced_testcase {
      */
     public function test_registered(): void {
         global $CFG;
-        require_once($CFG->dirroot . '/local/oksigeniaaty/lib.php');
+        require_once($CFG->dirroot . '/local/tekoaty/lib.php');
 
-        $checks = \local_oksigeniaaty_status_checks();
+        $checks = \local_tekoaty_status_checks();
         $this->assertInstanceOf(appready::class, $checks[0]);
     }
 }

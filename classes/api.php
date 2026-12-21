@@ -14,11 +14,11 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty;
+namespace local_tekoaty;
 
-use local_oksigeniaaty\local\commonmail;
-use local_oksigeniaaty\local\linkmail;
-use local_oksigeniaaty\local\loginkey;
+use local_tekoaty\local\commonmail;
+use local_tekoaty\local\linkmail;
+use local_tekoaty\local\loginkey;
 
 /**
  * What other plugins use from Aty: the sign-in link a school sends to someone (at registration, by e-mail), so they
@@ -28,7 +28,7 @@ use local_oksigeniaaty\local\loginkey;
  * a few days, and never for administrator accounts, which always sign in with their password. Calling plugins check
  * their own permissions before they send one; each link is logged with who issued it.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -57,10 +57,10 @@ class api {
     public static function issue_link(int $userid, int $days = loginkey::ISSUED_DAYS): array {
         global $CFG, $USER;
 
-        require_once($CFG->dirroot . '/local/oksigeniaaty/lib.php');
+        require_once($CFG->dirroot . '/local/tekoaty/lib.php');
         $user = \core_user::get_user($userid, '*', MUST_EXIST);
-        if ($user->deleted || $user->suspended || isguestuser($user) || local_oksigeniaaty_is_admin_account($userid)) {
-            throw new \moodle_exception('issuenotallowed', 'local_oksigeniaaty');
+        if ($user->deleted || $user->suspended || isguestuser($user) || local_tekoaty_is_admin_account($userid)) {
+            throw new \moodle_exception('issuenotallowed', 'local_tekoaty');
         }
 
         $key = loginkey::create_issued($userid, $days);
@@ -73,7 +73,7 @@ class api {
         ])->trigger();
 
         return [
-            'url' => (new \moodle_url('/local/oksigeniaaty/open.php', ['key' => $key]))->out(false),
+            'url' => (new \moodle_url('/local/tekoaty/open.php', ['key' => $key]))->out(false),
             'expires' => $expires,
         ];
     }
@@ -99,7 +99,7 @@ class api {
 
         $username = $DB->get_field('user', 'username', ['id' => $userid], MUST_EXIST);
 
-        return (new \moodle_url('/local/oksigeniaaty/go.php', [
+        return (new \moodle_url('/local/tekoaty/go.php', [
             'to' => $url,
             'for' => md5($CFG->wwwroot . $username),
         ]))->out(false);
@@ -177,7 +177,7 @@ class api {
     public static function send_link(int $userid, int $days = loginkey::ISSUED_DAYS): bool {
         $link = self::issue_link($userid, $days);
         $user = \core_user::get_user($userid, '*', MUST_EXIST);
-        $component = 'local_oksigeniaaty';
+        $component = 'local_tekoaty';
         $lang = force_current_language($user->lang ?? '');
         $a = (object) [
             'firstname' => $user->firstname,
@@ -236,9 +236,9 @@ class api {
         $DB->delete_records_select('user_private_key', "script $insql AND userid = ?", array_merge($params, [$userid]));
 
         $user = \core_user::get_user($userid);
-        $family = '\local_oksigeniafamily\api';
+        $family = '\local_tekofamily\api';
         if ($user && local\familyaccount::is_own($user) && class_exists($family) && method_exists($family, 'set_adult_user')) {
-            foreach ($DB->get_records('local_oksigeniafamily_adult', ['userid' => $userid], '', 'id') as $adult) {
+            foreach ($DB->get_records('local_tekofamily_adult', ['userid' => $userid], '', 'id') as $adult) {
                 $family::set_adult_user((int) $adult->id, null);
             }
         }

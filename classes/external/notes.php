@@ -16,14 +16,14 @@
 
 // Copied from Oksigenia Marandu by kit/proponer of hq: do not edit it here.
 
-namespace local_oksigeniaaty\external;
+namespace local_tekoaty\external;
 
 use core_external\external_api;
 use core_external\external_function_parameters;
 use core_external\external_single_structure;
 use core_external\external_value;
-use local_oksigeniaaty\local\notes as notes_store;
-use local_oksigeniaaty\local\proposals;
+use local_tekoaty\local\notes as notes_store;
+use local_tekoaty\local\proposals;
 
 /**
  * «No entiendo algo» on a page: the notes pinned on its pieces, the help of a piece, whether it made it clear, what the
@@ -31,7 +31,7 @@ use local_oksigeniaaty\local\proposals;
  *
  * One service with an action and its data in JSON, so that a plugin that copies the piece declares one.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -43,7 +43,7 @@ class notes extends external_api {
      */
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
-            'component' => new external_value(PARAM_COMPONENT, 'The tool, such as local_oksigeniameals'),
+            'component' => new external_value(PARAM_COMPONENT, 'The tool, such as local_tekomeals'),
             'action' => new external_value(PARAM_ALPHA, 'get, help, vote, seen, pin, remove or move'),
             'data' => new external_value(PARAM_RAW, 'What the action needs, in JSON', VALUE_DEFAULT, '{}'),
         ]);
@@ -66,7 +66,7 @@ class notes extends external_api {
         if (isguestuser()) {
             throw new \require_login_exception('A guest does not ask');
         }
-        require_capability('local/oksigeniaaty:propose', $context);
+        require_capability('local/tekoaty:propose', $context);
         $component = $params['component'];
         $in = json_decode($params['data'], true);
         $in = is_array($in) ? $in : [];
@@ -105,7 +105,7 @@ class notes extends external_api {
             case 'remove':
             case 'move':
                 if (!$keeper) {
-                    $capability = 'local/oksigeniaaty:proposals';
+                    $capability = 'local/tekoaty:proposals';
                     throw new \required_capability_exception($context, $capability, 'nopermissions', '');
                 }
                 if ($params['action'] === 'pin') {

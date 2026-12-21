@@ -21,19 +21,19 @@
  * work first, then the ideas, each with its picture and its marks, who, when and where; and three ways out, saved as
  * they are made: done in a version, not and why, or to Oksigenia. «Deshacer» while the person has not heard it.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 require(__DIR__ . '/../../config.php');
 
-use local_oksigeniaaty\local\notes;
-use local_oksigeniaaty\local\proposals;
+use local_tekoaty\local\notes;
+use local_tekoaty\local\proposals;
 
 require_login();
-$component = 'local_oksigeniaaty';
-$capability = 'local/oksigeniaaty:proposals';
+$component = 'local_tekoaty';
+$capability = 'local/tekoaty:proposals';
 // What this person reads: all of it, or the scopes they look after (a centre of a site that several share, say).
 $scopes = proposals::scopes((int)$USER->id);
 // A scope with nothing yet is not among them: the tool links here with ?scope= for its people.
@@ -59,7 +59,7 @@ $readable = function (array $ids) use ($DB, $only, $onlyparams): array {
 };
 $tab = optional_param('tab', 'new', PARAM_ALPHA);
 $tab = in_array($tab, ['new', 'doubts', 'away', 'done'], true) ? $tab : 'new';
-$baseurl = new moodle_url('/local/oksigeniaaty/proposals.php', $tab === 'new' ? [] : ['tab' => $tab]);
+$baseurl = new moodle_url('/local/tekoaty/proposals.php', $tab === 'new' ? [] : ['tab' => $tab]);
 
 // The doubts of a piece answered, passed to Oksigenia, or notes without a place taken away: a whole form, then the tab.
 $action = optional_param('action', '', PARAM_ALPHA);
@@ -74,7 +74,7 @@ if (in_array($action, ['answer', 'undoanswer', 'forwarddoubts', 'removenotes'], 
         $text = optional_param('text', '', PARAM_TEXT);
         $noteid = notes::answer($ids, $text, $reach !== 'only', $reach === 'help', (int)$USER->id);
         $back = ['tab' => 'doubts', 'answered' => $noteid];
-        redirect(new moodle_url('/local/oksigeniaaty/proposals.php', $back, 'sello'));
+        redirect(new moodle_url('/local/tekoaty/proposals.php', $back, 'sello'));
     } else if ($action === 'undoanswer') {
         $noteid = required_param('noteid', PARAM_INT);
         $note = $DB->get_record(notes::TABLE, ['id' => $noteid]);
@@ -92,7 +92,7 @@ if (in_array($action, ['answer', 'undoanswer', 'forwarddoubts', 'removenotes'], 
         });
         notes::remove($mine);
     }
-    redirect(new moodle_url('/local/oksigeniaaty/proposals.php', ['tab' => 'doubts']));
+    redirect(new moodle_url('/local/tekoaty/proposals.php', ['tab' => 'doubts']));
 }
 
 // A gesture on a card: saved at once; by the page's script, the card comes back as it is now.
@@ -117,7 +117,7 @@ if ($action !== '' && confirm_sesskey()) {
         $record = $DB->get_record(proposals::TABLE, ['id' => $id], '*', MUST_EXIST);
         $PAGE->set_context(context_system::instance());
         header('Content-Type: application/json; charset=utf-8');
-        $html = $OUTPUT->render_from_template('local_oksigeniaaty/proposal_card', proposals::card($record, time()));
+        $html = $OUTPUT->render_from_template('local_tekoaty/proposal_card', proposals::card($record, time()));
         echo json_encode(['ok' => $ok, 'late' => !$ok && $action === 'undo' ? get_string('proposals:late', $component) : '',
             'html' => $html]);
         die();
@@ -145,7 +145,7 @@ $tabs = [];
 foreach (['new', 'doubts', 'away', 'done'] as $status) {
     $tabs[] = ['label' => get_string('proposals:tab:' . $status, $component), 'count' => $counts[$status],
         'url' => (new moodle_url(
-            '/local/oksigeniaaty/proposals.php',
+            '/local/tekoaty/proposals.php',
             $status === 'new' ? [] : ['tab' => $status]
         ))->out(false),
         'current' => $status === $tab];
@@ -177,7 +177,7 @@ foreach (['issue' => 'fallo', 'idea' => 'idea'] as $kind => $class) {
 // The piece on this page too, and the script of the gestures.
 $PAGE->add_header_action(proposals::button($component, get_string('proposals:title', $component)));
 $version = ['v' => get_config($component, 'version')];
-$PAGE->requires->js(new moodle_url('/local/oksigeniaaty/proposal/recibe.js', $version));
+$PAGE->requires->js(new moodle_url('/local/tekoaty/proposal/recibe.js', $version));
 echo $OUTPUT->header();
 $doubts = [];
 $lost = [];
@@ -236,7 +236,7 @@ if ($tab === 'doubts') {
         ];
     }
 }
-echo $OUTPUT->render_from_template('local_oksigeniaaty/proposals', [
+echo $OUTPUT->render_from_template('local_tekoaty/proposals', [
     'lead' => get_string('proposals:lead', $component),
     'tabs' => $tabs,
     'groups' => $groups,

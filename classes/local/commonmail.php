@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * The mails of the plugin in the common look of the organization (its name, its colour and its logo, the pictures inside
@@ -22,16 +22,22 @@ namespace local_oksigeniaaty\local;
  * out: the mail of the site, Mailjet, or from its 0.88.0 the relay of the organization. Without Marandu the plugin sends
  * them as it always did, so it works in any Moodle.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class commonmail {
-    /** @var string The API of Oksigenia Marandu. */
-    private const API = '\local_oksigeniamarandu\api';
+    /**
+     * The API of Marandu, with its new name or, on a site that still has it, the old one; or a class that does not exist.
+     *
+     * @return string The class.
+     */
+    private static function api(): string {
+        return teko::cls('\\local_tekomarandu\\api') ?? '\\local_tekomarandu\\api';
+    }
 
     /** @var string This plugin. */
-    private const COMPONENT = 'local_oksigeniaaty';
+    private const COMPONENT = 'local_tekoaty';
 
     /**
      * Whether Oksigenia Marandu sends the mails of the tools.
@@ -39,7 +45,8 @@ class commonmail {
      * @return bool
      */
     public static function available(): bool {
-        return class_exists(self::API) && method_exists(self::API, 'mail_letter') && method_exists(self::API, 'mail_notice');
+        $api = self::api();
+        return class_exists($api) && method_exists($api, 'mail_letter') && method_exists($api, 'mail_notice');
     }
 
     /**
@@ -55,7 +62,7 @@ class commonmail {
         if (!self::available()) {
             return null;
         }
-        $api = self::API;
+        $api = self::api();
         $options = ['component' => self::COMPONENT];
         if ($lang !== '') {
             $options['lang'] = $lang;
@@ -84,7 +91,7 @@ class commonmail {
         if (!self::available()) {
             return;
         }
-        $api = self::API;
+        $api = self::api();
         try {
             $api::mail_notice($message, $pieces);
         } catch (\Throwable $e) {

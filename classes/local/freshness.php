@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * Since when is what the app shows.
@@ -26,7 +26,7 @@ namespace local_oksigeniaaty\local;
  *
  * The line names the day and the time, never «today» or «two hours ago»: a page kept for days would say it wrong.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -103,10 +103,10 @@ EOF;
             'due' => self::due($now),
             'text' => get_string(
                 'since',
-                'local_oksigeniaaty',
-                trim(userdate($now, get_string('since:date', 'local_oksigeniaaty')))
+                'local_tekoaty',
+                trim(userdate($now, get_string('since:date', 'local_tekoaty')))
             ),
-            'refresh' => get_string('since:refresh', 'local_oksigeniaaty'),
+            'refresh' => get_string('since:refresh', 'local_tekoaty'),
         ]);
     }
 

@@ -14,14 +14,14 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
-use local_oksigeniaaty\output\mobile;
+use local_tekoaty\output\mobile;
 
 /**
  * "Where to get your notices".
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -44,7 +44,7 @@ final class channels_test extends \advanced_testcase {
         global $CFG, $DB;
         $this->resetAfterTest();
         $user = $this->getDataGenerator()->create_user(['email' => 'ana@example.com']);
-        $app = get_string('channels:app', 'local_oksigeniaaty');
+        $app = get_string('channels:app', 'local_tekoaty');
 
         $CFG->airnotifieraccesskey = '';
         $this->assertNotContains($app, $this->names($user));
@@ -59,7 +59,7 @@ final class channels_test extends \advanced_testcase {
 
         $user->emailstop = 1;
         $rows = channels::for_user($user);
-        $this->assertSame(get_string('channels:emailoff', 'local_oksigeniaaty'), $rows[1]['detail']);
+        $this->assertSame(get_string('channels:emailoff', 'local_tekoaty'), $rows[1]['detail']);
         $this->assertFalse($rows[1]['on']);
     }
 
@@ -84,7 +84,7 @@ final class channels_test extends \advanced_testcase {
     public function test_template(): void {
         global $OUTPUT;
         $this->resetAfterTest();
-        $html = $OUTPUT->render_from_template('local_oksigeniaaty/mobile_channels', [
+        $html = $OUTPUT->render_from_template('local_tekoaty/mobile_channels', [
             'intro' => 'Intro',
             'rows' => [
                 ['name' => 'This app', 'icon' => 'fas-mobile-screen', 'detail' => 'Here', 'on' => true],
@@ -98,7 +98,7 @@ final class channels_test extends \advanced_testcase {
         $this->assertStringContainsString('notificationpreferences.php" capture="true"', $html);
 
         $this->setUser($this->getDataGenerator()->create_user(['email' => 'ana@example.com']));
-        set_config('shortname', '', 'local_oksigeniaaty');
+        set_config('shortname', '', 'local_tekoaty');
         $site = get_site();
         $site->shortname = '{{7*7}}';
         $GLOBALS['DB']->update_record('course', $site);

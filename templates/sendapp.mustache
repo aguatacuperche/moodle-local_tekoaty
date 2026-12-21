@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 }}
 {{!
-    @template local_oksigeniaaty/sendapp
+    @template local_tekoaty/sendapp
 
     "Send the app": one search for a course, a person or a cohort; the courses under way as cards, those with the most
     people still without the app first; and, once one is chosen, a phone for each person, the button for those still
@@ -38,7 +38,7 @@
 
     Example context (json):
     {
-        "searchurl": "https://example.com/local/oksigeniaaty/sendapp.php",
+        "searchurl": "https://example.com/local/tekoaty/sendapp.php",
         "q": "",
         "searchhint": "A course, a person or a cohort: part of the name is enough.",
         "home": true,
@@ -50,14 +50,14 @@
         "canmobile": true
     }
 }}
-<div class="local-oksigeniaaty-send">
+<div class="local-tekoaty-send">
     {{^chosen}}
-    <form class="local-oksigeniaaty-send-search" data-oks-anchor="sendapp.search" method="get" action="{{searchurl}}" role="search">
-        <label class="local-oksigeniaaty-send-ask" for="local-oksigeniaaty-send-q">{{#str}} sendapp:ask, local_oksigeniaaty {{/str}}</label>
-        <p class="local-oksigeniaaty-send-lead" id="local-oksigeniaaty-send-qhint">{{searchhint}}</p>
-        <div class="local-oksigeniaaty-send-field">
-            <svg class="local-oksigeniaaty-send-lupa" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
-            <input type="search" id="local-oksigeniaaty-send-q" name="q" value="{{q}}" aria-describedby="local-oksigeniaaty-send-qhint" autocomplete="off">
+    <form class="local-tekoaty-send-search" data-oks-anchor="sendapp.search" method="get" action="{{searchurl}}" role="search">
+        <label class="local-tekoaty-send-ask" for="local-tekoaty-send-q">{{#str}} sendapp:ask, local_tekoaty {{/str}}</label>
+        <p class="local-tekoaty-send-lead" id="local-tekoaty-send-qhint">{{searchhint}}</p>
+        <div class="local-tekoaty-send-field">
+            <svg class="local-tekoaty-send-lupa" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+            <input type="search" id="local-tekoaty-send-q" name="q" value="{{q}}" aria-describedby="local-tekoaty-send-qhint" autocomplete="off">
             <button type="submit" class="btn btn-primary">{{#str}} search, core {{/str}}</button>
         </div>
     </form>
@@ -65,85 +65,85 @@
 
     {{#home}}
     {{#hascourses}}
-    <section class="local-oksigeniaaty-send-block" aria-labelledby="local-oksigeniaaty-send-running">
-        <h2 class="local-oksigeniaaty-send-title" id="local-oksigeniaaty-send-running">{{#str}} sendapp:running, local_oksigeniaaty {{/str}}</h2>
-        <p class="local-oksigeniaaty-send-lead">{{#str}} sendapp:runninghint, local_oksigeniaaty {{/str}}</p>
-        <ul class="local-oksigeniaaty-send-courses" data-oks-anchor="sendapp.courses">
-            {{#courses}}<li>{{> local_oksigeniaaty/sendapp_course}}</li>{{/courses}}
+    <section class="local-tekoaty-send-block" aria-labelledby="local-tekoaty-send-running">
+        <h2 class="local-tekoaty-send-title" id="local-tekoaty-send-running">{{#str}} sendapp:running, local_tekoaty {{/str}}</h2>
+        <p class="local-tekoaty-send-lead">{{#str}} sendapp:runninghint, local_tekoaty {{/str}}</p>
+        <ul class="local-tekoaty-send-courses" data-oks-anchor="sendapp.courses">
+            {{#courses}}<li>{{> local_tekoaty/sendapp_course}}</li>{{/courses}}
         </ul>
     </section>
     {{/hascourses}}
     {{#hascohorts}}
-    <section class="local-oksigeniaaty-send-block" aria-labelledby="local-oksigeniaaty-send-cohorts">
-        <h2 class="local-oksigeniaaty-send-title" id="local-oksigeniaaty-send-cohorts">{{#str}} sendapp:cohorts, local_oksigeniaaty {{/str}}</h2>
-        <ul class="local-oksigeniaaty-send-chips">
-            {{#cohorts}}<li><a class="btn local-oksigeniaaty-send-chip" href="{{url}}">{{name}} <span>{{total}}</span></a></li>{{/cohorts}}
+    <section class="local-tekoaty-send-block" aria-labelledby="local-tekoaty-send-cohorts">
+        <h2 class="local-tekoaty-send-title" id="local-tekoaty-send-cohorts">{{#str}} sendapp:cohorts, local_tekoaty {{/str}}</h2>
+        <ul class="local-tekoaty-send-chips">
+            {{#cohorts}}<li><a class="btn local-tekoaty-send-chip" href="{{url}}">{{name}} <span>{{total}}</span></a></li>{{/cohorts}}
         </ul>
     </section>
     {{/hascohorts}}
     {{/home}}
 
     {{#results}}
-    <section class="local-oksigeniaaty-send-block" aria-labelledby="local-oksigeniaaty-send-results">
-        <h2 class="local-oksigeniaaty-send-title" id="local-oksigeniaaty-send-results">{{resultstitle}}</h2>
+    <section class="local-tekoaty-send-block" aria-labelledby="local-tekoaty-send-results">
+        <h2 class="local-tekoaty-send-title" id="local-tekoaty-send-results">{{resultstitle}}</h2>
         {{#hasrescourses}}
-        <h3 class="local-oksigeniaaty-send-subtitle">{{#str}} sendapp:courses, local_oksigeniaaty {{/str}}</h3>
-        <ul class="local-oksigeniaaty-send-courses">
-            {{#rescourses}}<li>{{> local_oksigeniaaty/sendapp_course}}</li>{{/rescourses}}
+        <h3 class="local-tekoaty-send-subtitle">{{#str}} sendapp:courses, local_tekoaty {{/str}}</h3>
+        <ul class="local-tekoaty-send-courses">
+            {{#rescourses}}<li>{{> local_tekoaty/sendapp_course}}</li>{{/rescourses}}
         </ul>
         {{/hasrescourses}}
         {{#hasrescohorts}}
-        <h3 class="local-oksigeniaaty-send-subtitle">{{#str}} sendapp:cohorts, local_oksigeniaaty {{/str}}</h3>
-        <ul class="local-oksigeniaaty-send-chips">
-            {{#rescohorts}}<li><a class="btn local-oksigeniaaty-send-chip" href="{{url}}">{{name}} <span>{{total}}</span></a></li>{{/rescohorts}}
+        <h3 class="local-tekoaty-send-subtitle">{{#str}} sendapp:cohorts, local_tekoaty {{/str}}</h3>
+        <ul class="local-tekoaty-send-chips">
+            {{#rescohorts}}<li><a class="btn local-tekoaty-send-chip" href="{{url}}">{{name}} <span>{{total}}</span></a></li>{{/rescohorts}}
         </ul>
         {{/hasrescohorts}}
         {{#hasrespeople}}
-        <h3 class="local-oksigeniaaty-send-subtitle" id="local-oksigeniaaty-send-people">{{#str}} sendapp:people, local_oksigeniaaty {{/str}}</h3>
-        <ul class="local-oksigeniaaty-send-list">
-            {{#respeople}}<li class="local-oksigeniaaty-send-row" data-state="{{state}}">{{> local_oksigeniaaty/sendapp_row}}</li>{{/respeople}}
+        <h3 class="local-tekoaty-send-subtitle" id="local-tekoaty-send-people">{{#str}} sendapp:people, local_tekoaty {{/str}}</h3>
+        <ul class="local-tekoaty-send-list">
+            {{#respeople}}<li class="local-tekoaty-send-row" data-state="{{state}}">{{> local_tekoaty/sendapp_row}}</li>{{/respeople}}
         </ul>
         {{#respeoplemore}}
-        <p class="local-oksigeniaaty-send-more"><a href="{{respeoplemoreurl}}">{{respeoplemoretext}}</a></p>
+        <p class="local-tekoaty-send-more"><a href="{{respeoplemoreurl}}">{{respeoplemoretext}}</a></p>
         {{/respeoplemore}}
         {{/hasrespeople}}
         {{#truncated}}
-        <p class="local-oksigeniaaty-send-lead">{{#str}} sendapp:truncated, local_oksigeniaaty, {{max}} {{/str}}</p>
+        <p class="local-tekoaty-send-lead">{{#str}} sendapp:truncated, local_tekoaty, {{max}} {{/str}}</p>
         {{/truncated}}
         {{#noresults}}
-        <p class="local-oksigeniaaty-send-empty">{{noresultstext}}</p>
+        <p class="local-tekoaty-send-empty">{{noresultstext}}</p>
         {{/noresults}}
     </section>
     {{/results}}
 
     {{#chosen}}
-    <section class="local-oksigeniaaty-send-block" aria-labelledby="local-oksigeniaaty-send-chosen">
-        <p class="local-oksigeniaaty-send-back"><a href="{{backurl}}"><span aria-hidden="true">←</span> {{#str}} sendapp:other, local_oksigeniaaty {{/str}}</a></p>
-        <div class="local-oksigeniaaty-send-panel">
-            <h2 class="local-oksigeniaaty-send-name" id="local-oksigeniaaty-send-chosen">{{name}}</h2>
-            <p class="local-oksigeniaaty-send-detail">{{detail}}</p>
+    <section class="local-tekoaty-send-block" aria-labelledby="local-tekoaty-send-chosen">
+        <p class="local-tekoaty-send-back"><a href="{{backurl}}"><span aria-hidden="true">←</span> {{#str}} sendapp:other, local_tekoaty {{/str}}</a></p>
+        <div class="local-tekoaty-send-panel">
+            <h2 class="local-tekoaty-send-name" id="local-tekoaty-send-chosen">{{name}}</h2>
+            <p class="local-tekoaty-send-detail">{{detail}}</p>
             {{#hasgroups}}
-            <nav class="local-oksigeniaaty-send-chips" aria-label="{{#str}} sendapp:group, local_oksigeniaaty {{/str}}">
-                {{#groups}}<a class="btn local-oksigeniaaty-send-chip" href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{name}}</a>{{/groups}}
+            <nav class="local-tekoaty-send-chips" aria-label="{{#str}} sendapp:group, local_tekoaty {{/str}}">
+                {{#groups}}<a class="btn local-tekoaty-send-chip" href="{{url}}"{{#current}} aria-current="page"{{/current}}>{{name}}</a>{{/groups}}
             </nav>
             {{/hasgroups}}
             {{#empty}}
-            <p class="local-oksigeniaaty-send-empty">{{#str}} sendapp:nobody, local_oksigeniaaty {{/str}}</p>
+            <p class="local-tekoaty-send-empty">{{#str}} sendapp:nobody, local_tekoaty {{/str}}</p>
             {{/empty}}
             {{^empty}}
             {{#hasphones}}
-            <ul class="local-oksigeniaaty-send-phones" data-oks-anchor="sendapp.bar" aria-hidden="true">{{#phones}}<li data-state="{{state}}"></li>{{/phones}}</ul>
+            <ul class="local-tekoaty-send-phones" data-oks-anchor="sendapp.bar" aria-hidden="true">{{#phones}}<li data-state="{{state}}"></li>{{/phones}}</ul>
             {{/hasphones}}
             {{^hasphones}}
-            <span class="local-oksigeniaaty-send-bar local-oksigeniaaty-send-bar-big" data-oks-anchor="sendapp.bar" aria-hidden="true">{{#bar}}<i data-state="{{state}}" style="flex-grow: {{count}}"></i>{{/bar}}</span>
+            <span class="local-tekoaty-send-bar local-tekoaty-send-bar-big" data-oks-anchor="sendapp.bar" aria-hidden="true">{{#bar}}<i data-state="{{state}}" style="flex-grow: {{count}}"></i>{{/bar}}</span>
             {{/hasphones}}
-            <ul class="local-oksigeniaaty-send-legend" data-oks-anchor="sendapp.legend">
+            <ul class="local-tekoaty-send-legend" data-oks-anchor="sendapp.legend">
                 {{#legend}}<li data-state="{{state}}"><b>{{count}}</b> {{label}}</li>{{/legend}}
             </ul>
             {{#cansendall}}
-            <details class="local-oksigeniaaty-send-all" data-oks-anchor="sendapp.sendall">
+            <details class="local-tekoaty-send-all" data-oks-anchor="sendapp.sendall">
                 <summary class="btn btn-primary btn-lg"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg> {{sendalltext}}</summary>
-                <div class="local-oksigeniaaty-send-confirm">
+                <div class="local-tekoaty-send-confirm">
                     <p>{{confirmtext}}</p>
                     <form method="post" action="{{sendallurl}}">
                         <input type="hidden" name="sendall" value="1">
@@ -155,26 +155,26 @@
             </details>
             {{/cansendall}}
             {{#alldone}}
-            <p class="local-oksigeniaaty-send-done"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> {{#str}} sendapp:alldone, local_oksigeniaaty {{/str}}</p>
+            <p class="local-tekoaty-send-done"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg> {{#str}} sendapp:alldone, local_tekoaty {{/str}}</p>
             {{/alldone}}
             {{/empty}}
         </div>
         {{#truncated}}
-        <p class="local-oksigeniaaty-send-lead">{{#str}} sendapp:truncated, local_oksigeniaaty, {{max}} {{/str}}</p>
+        <p class="local-tekoaty-send-lead">{{#str}} sendapp:truncated, local_tekoaty, {{max}} {{/str}}</p>
         {{/truncated}}
         {{#lists}}
         {{#open}}
-        <section class="local-oksigeniaaty-send-group" data-state="{{state}}" id="local-oksigeniaaty-send-{{state}}">
-            <h3 class="local-oksigeniaaty-send-subtitle"><i aria-hidden="true"></i> {{title}} <span>{{count}}</span></h3>
-            <ul class="local-oksigeniaaty-send-list">{{#rows}}<li class="local-oksigeniaaty-send-row" data-state="{{state}}">{{> local_oksigeniaaty/sendapp_row}}</li>{{/rows}}</ul>
-            {{#more}}<p class="local-oksigeniaaty-send-more"><a href="{{moreurl}}">{{moretext}}</a></p>{{/more}}
+        <section class="local-tekoaty-send-group" data-state="{{state}}" id="local-tekoaty-send-{{state}}">
+            <h3 class="local-tekoaty-send-subtitle"><i aria-hidden="true"></i> {{title}} <span>{{count}}</span></h3>
+            <ul class="local-tekoaty-send-list">{{#rows}}<li class="local-tekoaty-send-row" data-state="{{state}}">{{> local_tekoaty/sendapp_row}}</li>{{/rows}}</ul>
+            {{#more}}<p class="local-tekoaty-send-more"><a href="{{moreurl}}">{{moretext}}</a></p>{{/more}}
         </section>
         {{/open}}
         {{^open}}
-        <details class="local-oksigeniaaty-send-group" data-state="{{state}}" id="local-oksigeniaaty-send-{{state}}"{{#expanded}} open{{/expanded}}>
-            <summary><h3 class="local-oksigeniaaty-send-subtitle"><i aria-hidden="true"></i> {{title}} <span>{{count}}</span></h3></summary>
-            <ul class="local-oksigeniaaty-send-list">{{#rows}}<li class="local-oksigeniaaty-send-row" data-state="{{state}}">{{> local_oksigeniaaty/sendapp_row}}</li>{{/rows}}</ul>
-            {{#more}}<p class="local-oksigeniaaty-send-more"><a href="{{moreurl}}">{{moretext}}</a></p>{{/more}}
+        <details class="local-tekoaty-send-group" data-state="{{state}}" id="local-tekoaty-send-{{state}}"{{#expanded}} open{{/expanded}}>
+            <summary><h3 class="local-tekoaty-send-subtitle"><i aria-hidden="true"></i> {{title}} <span>{{count}}</span></h3></summary>
+            <ul class="local-tekoaty-send-list">{{#rows}}<li class="local-tekoaty-send-row" data-state="{{state}}">{{> local_tekoaty/sendapp_row}}</li>{{/rows}}</ul>
+            {{#more}}<p class="local-tekoaty-send-more"><a href="{{moreurl}}">{{moretext}}</a></p>{{/more}}
         </details>
         {{/open}}
         {{/lists}}

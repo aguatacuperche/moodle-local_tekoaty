@@ -22,13 +22,13 @@
  * reply is the same whether or not the account exists, so this does not reveal who has an account, and a short cooldown
  * stops it being used to flood an inbox.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 require(__DIR__ . '/../../config.php');
-require_once($CFG->dirroot . '/local/oksigeniaaty/lib.php');
+require_once($CFG->dirroot . '/local/tekoaty/lib.php');
 
 /** @var int How long before another reset email may be sent for the same user, in seconds. */
 const LOCAL_OKSIGENIAATY_RESEND_COOLDOWN = 300;
@@ -37,16 +37,16 @@ $search = optional_param('search', '', PARAM_RAW_TRIMMED);
 $submitted = optional_param('submitted', 0, PARAM_BOOL);
 
 $PAGE->set_context(context_system::instance());
-$PAGE->set_url(new moodle_url('/local/oksigeniaaty/forgotpin.php'));
+$PAGE->set_url(new moodle_url('/local/tekoaty/forgotpin.php'));
 $PAGE->set_pagelayout('standard');
-$PAGE->set_title(get_string('forgotpin:heading', 'local_oksigeniaaty'));
-$PAGE->set_heading(get_string('forgotpin:heading', 'local_oksigeniaaty'));
+$PAGE->set_title(get_string('forgotpin:heading', 'local_tekoaty'));
+$PAGE->set_heading(get_string('forgotpin:heading', 'local_tekoaty'));
 
 header('Referrer-Policy: no-referrer');
 
 if ($submitted && confirm_sesskey() && $search !== '') {
     // Exactly one active account, by username, e-mail or, with Oksigenia Family, mobile number. Never say whether we found it.
-    $user = \local_oksigeniaaty\local\pinreset::find_user($search);
+    $user = \local_tekoaty\local\pinreset::find_user($search);
 
     if ($user && !isguestuser($user)) {
         $systemcontext = context_system::instance();
@@ -54,21 +54,21 @@ if ($submitted && confirm_sesskey() && $search !== '') {
         // self-service, or whoever entered with a link from the centre would have no way back after forgetting it.
         $eligible = !is_siteadmin($user)
             && !has_capability('moodle/site:config', $systemcontext, $user)
-            && \local_oksigeniaaty\local\pin::has_pin($user->id);
+            && \local_tekoaty\local\pin::has_pin($user->id);
 
-        $last = \local_oksigeniaaty\local\loginkey::last_reset_request($user->id);
+        $last = \local_tekoaty\local\loginkey::last_reset_request($user->id);
         $cooled = $last === null || $last < time() - LOCAL_OKSIGENIAATY_RESEND_COOLDOWN;
 
         if ($eligible && $cooled) {
-            $key = \local_oksigeniaaty\local\loginkey::create_reset($user->id);
-            $openurl = new moodle_url('/local/oksigeniaaty/open.php', ['key' => $key]);
+            $key = \local_tekoaty\local\loginkey::create_reset($user->id);
+            $openurl = new moodle_url('/local/tekoaty/open.php', ['key' => $key]);
 
-            \local_oksigeniaaty\local\pinreset::send($user, $openurl);
+            \local_tekoaty\local\pinreset::send($user, $openurl);
         }
     }
 
     echo $OUTPUT->header();
-    echo $OUTPUT->notification(get_string('forgotpin:sent', 'local_oksigeniaaty'), \core\output\notification::NOTIFY_SUCCESS);
+    echo $OUTPUT->notification(get_string('forgotpin:sent', 'local_tekoaty'), \core\output\notification::NOTIFY_SUCCESS);
     echo html_writer::link(new moodle_url('/'), get_string('continue'), ['class' => 'btn btn-primary']);
     echo $OUTPUT->footer();
 
@@ -76,15 +76,15 @@ if ($submitted && confirm_sesskey() && $search !== '') {
 }
 
 echo $OUTPUT->header();
-echo html_writer::tag('p', get_string('forgotpin:intro', 'local_oksigeniaaty'));
+echo html_writer::tag('p', get_string('forgotpin:intro', 'local_tekoaty'));
 echo html_writer::start_tag('form', ['method' => 'post', 'action' => $PAGE->url->out(false)]);
 echo html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'sesskey', 'value' => sesskey()]);
 echo html_writer::empty_tag('input', ['type' => 'hidden', 'name' => 'submitted', 'value' => 1]);
-echo html_writer::label(get_string('forgotpin:search', 'local_oksigeniaaty'), 'oksigeniaaty-search');
+echo html_writer::label(get_string('forgotpin:search', 'local_tekoaty'), 'tekoaty-search');
 echo html_writer::empty_tag('input', [
     'type' => 'text',
     'name' => 'search',
-    'id' => 'oksigeniaaty-search',
+    'id' => 'tekoaty-search',
     'class' => 'form-control',
     'autocomplete' => 'username',
     'required' => 'required',
@@ -92,7 +92,7 @@ echo html_writer::empty_tag('input', [
 echo html_writer::empty_tag('input', [
     'type' => 'submit',
     'class' => 'btn btn-primary mt-3',
-    'value' => get_string('forgotpin:submit', 'local_oksigeniaaty'),
+    'value' => get_string('forgotpin:submit', 'local_tekoaty'),
 ]);
 echo html_writer::end_tag('form');
 echo $OUTPUT->footer();

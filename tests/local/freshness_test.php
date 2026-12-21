@@ -14,16 +14,16 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * Tests of since when is what the app shows.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @category   test
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaaty\local\freshness
+ * @covers     \local_tekoaty\local\freshness
  */
 final class freshness_test extends \advanced_testcase {
     /**
@@ -65,7 +65,7 @@ final class freshness_test extends \advanced_testcase {
 
         foreach (['mobile_home', 'mobile_work'] as $method) {
             $before = time();
-            $page = \local_oksigeniaaty\output\mobile::$method([]);
+            $page = \local_tekoaty\output\mobile::$method([]);
             $due = $page['otherdata']['atydue'];
             $this->assertGreaterThanOrEqual(freshness::due($before), $due);
             $this->assertStringContainsString(
@@ -76,7 +76,7 @@ final class freshness_test extends \advanced_testcase {
         }
         $this->assertStringContainsString(
             '[class.aty-vieja]="CoreTime?.timestamp?.() >= ',
-            \local_oksigeniaaty\output\mobile::mobile_home([])['templates'][0]['html']
+            \local_tekoaty\output\mobile::mobile_home([])['templates'][0]['html']
         );
     }
 

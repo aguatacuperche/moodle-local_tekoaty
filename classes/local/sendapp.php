@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * «Send the app»: who the person looking may reach, and what they may do with them.
@@ -23,7 +23,7 @@ namespace local_oksigeniaaty\local;
  * to, or clear, is never what it says. Courses need the course's participants, cohorts the cohorts, and a person from
  * anywhere in the site, the site's participants.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -344,7 +344,7 @@ class sendapp {
             return false;
         }
         pin::delete($userid);
-        \local_oksigeniaaty\event\pin_cleared::create([
+        \local_tekoaty\event\pin_cleared::create([
             'context' => \context_system::instance(),
             'relateduserid' => $userid,
         ])->trigger();
@@ -376,7 +376,7 @@ class sendapp {
         }
         [$in, $params] = $DB->get_in_or_equal($userids);
 
-        return array_flip(array_map('intval', $DB->get_fieldset_select('local_oksigeniaaty_pin', 'userid', "userid $in", $params)));
+        return array_flip(array_map('intval', $DB->get_fieldset_select('local_tekoaty_pin', 'userid', "userid $in", $params)));
     }
 
     /**

@@ -16,7 +16,7 @@
 
 // Copied from Oksigenia Marandu by kit/proponer of hq: do not edit it here.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * The receiver of Oksigenia for the suggestions that are about a tool and not about the organization: a POST with the
@@ -24,7 +24,7 @@ namespace local_oksigeniaaty\local;
  * had it (the same site and ref); a GET of its id with the key says how it goes (received, done or turned down) and its
  * answer. 400 and 413 are final; 429 and 5xx, to try again.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -50,7 +50,7 @@ class proposal_receiver {
      * @return string
      */
     public static function url(): string {
-        $url = trim((string)get_config('local_oksigeniaaty', 'proposalreceiver'));
+        $url = trim((string)get_config('local_tekoaty', 'proposalreceiver'));
         return preg_match('~^https://~i', $url) ? rtrim($url, '/') : self::URL;
     }
 

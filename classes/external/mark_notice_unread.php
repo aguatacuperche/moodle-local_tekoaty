@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\external;
+namespace local_tekoaty\external;
 
 use core_external\external_api;
 use core_external\external_function_parameters;
@@ -25,7 +25,7 @@ use core_external\external_value;
  * Web service: a notice of the current user back to unread, «Keep unread» in the app, to keep it for later. Moodle
  * marks a notice as read and has no way back.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -56,7 +56,7 @@ class mark_notice_unread extends external_api {
         );
         self::validate_context(\context_system::instance());
 
-        return ['done' => \local_oksigeniaaty\local\notices::unread((int) $USER->id, $notificationid)];
+        return ['done' => \local_tekoaty\local\notices::unread((int) $USER->id, $notificationid)];
     }
 
     /**

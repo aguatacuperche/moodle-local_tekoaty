@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * The bell of the app counts what the bell of the web counts and what went to the phone, nothing else.
@@ -26,7 +26,7 @@ namespace local_oksigeniaaty\local;
  * neither the web's bell nor the app's notices is marked as read when it is sent, as Moodle itself does when a person
  * turned off every way: it stays in the list of the app, but it does not light the bell.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

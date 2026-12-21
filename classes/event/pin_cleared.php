@@ -14,12 +14,12 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\event;
+namespace local_tekoaty\event;
 
 /**
  * The app's PIN of a user was cleared by the school, from «Send the app», so they can set a new one.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -38,7 +38,7 @@ class pin_cleared extends \core\event\base {
      * @return string
      */
     public static function get_name() {
-        return get_string('event:pincleared', 'local_oksigeniaaty');
+        return get_string('event:pincleared', 'local_tekoaty');
     }
 
     /**

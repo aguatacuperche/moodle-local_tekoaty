@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * The app's password form and the site's second factor.
@@ -26,13 +26,13 @@ namespace local_oksigeniaaty\local;
  * already done, so the app opens it and the person only gives the second factor (launch.php); an older app shows the
  * refusal's words, which say where to go instead.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class mfagate {
     /** The user key script of the launch keys (core's user_private_key). */
-    public const SCRIPT = 'local_oksigeniaaty/mfalaunch';
+    public const SCRIPT = 'local_tekoaty/mfalaunch';
 
     /** How long a launch key lives, in seconds: the app opens it at once. */
     public const KEYLIFE = 300;
@@ -44,7 +44,7 @@ class mfagate {
     public const APPSCHEME = 'oksigeniaaty';
 
     /** The cookie that keeps where to come back while the person signs in (the site's policies may forget it). */
-    public const COOKIE = 'local_oksigeniaaty_launch';
+    public const COOKIE = 'local_tekoaty_launch';
 
     /** How long that cookie lives, in seconds, as tool_mobile's. */
     public const COOKIELIFE = 15 * MINSECS;
@@ -55,7 +55,7 @@ class mfagate {
      * @return bool
      */
     public static function enabled(): bool {
-        return get_config('local_oksigeniaaty', 'mfagate') !== '0'
+        return get_config('local_tekoaty', 'mfagate') !== '0'
             && class_exists(\tool_mfa\manager::class)
             && !empty(get_config('tool_mfa', 'enabled'));
     }
@@ -123,7 +123,7 @@ class mfagate {
             return null;
         }
 
-        \local_oksigeniaaty\event\app_signin_needs_factor::create([
+        \local_tekoaty\event\app_signin_needs_factor::create([
             'context' => \context_system::instance(),
             'userid' => $user->id,
             'relateduserid' => $user->id,
@@ -194,7 +194,7 @@ class mfagate {
         delete_user_key(self::SCRIPT, $userid);
         $key = create_user_key(self::SCRIPT, $userid, null, getremoteaddr(), time() + self::KEYLIFE);
 
-        return new \moodle_url('/local/oksigeniaaty/launch.php', ['k' => $key]);
+        return new \moodle_url('/local/tekoaty/launch.php', ['k' => $key]);
     }
 
     /**
@@ -254,7 +254,7 @@ class mfagate {
             return null;
         }
 
-        return new \moodle_url('/local/oksigeniaaty/launch.php', [
+        return new \moodle_url('/local/tekoaty/launch.php', [
             'service' => clean_param((string) $params['service'], PARAM_ALPHANUMEXT),
             'passport' => clean_param((string) $params['passport'], PARAM_RAW_TRIMMED),
             'urlscheme' => clean_param((string) ($params['urlscheme'] ?? ''), PARAM_NOTAGS),
@@ -275,7 +275,7 @@ class mfagate {
         if (!$launch) {
             return;
         }
-        if (empty($SESSION->wantsurl) || strpos((string) $SESSION->wantsurl, '/local/oksigeniaaty/launch.php') === false) {
+        if (empty($SESSION->wantsurl) || strpos((string) $SESSION->wantsurl, '/local/tekoaty/launch.php') === false) {
             $SESSION->wantsurl = $launch->out(false);
             if ($aftermfa) {
                 $SESSION->tool_mfa_has_been_redirected = true;
@@ -310,15 +310,15 @@ class mfagate {
      */
     protected static function message(\stdClass $user): string {
         global $CFG;
-        require_once($CFG->dirroot . '/local/oksigeniaaty/lib.php');
+        require_once($CFG->dirroot . '/local/tekoaty/lib.php');
 
         $a = (object) [
             'site' => format_string(get_site()->fullname, true, ['context' => \context_system::instance(), 'escape' => false]),
-            'menu' => get_string('mylink:nav', 'local_oksigeniaaty'),
+            'menu' => get_string('mylink:nav', 'local_tekoaty'),
         ];
-        $id = local_oksigeniaaty_user_can_selfservice((int) $user->id) ? 'mfagate:refused' : 'mfagate:refusednolink';
+        $id = local_tekoaty_user_can_selfservice((int) $user->id) ? 'mfagate:refused' : 'mfagate:refusednolink';
 
-        return get_string($id, 'local_oksigeniaaty', $a);
+        return get_string($id, 'local_tekoaty', $a);
     }
 
     /**

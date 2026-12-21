@@ -14,22 +14,22 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
-use local_oksigeniaaty\external\family_claim;
-use local_oksigeniaaty\output\mobile;
-use local_oksigeniafamily\api as family;
+use local_tekoaty\external\family_claim;
+use local_tekoaty\output\mobile;
+use local_tekofamily\api as family;
 
 /**
  * The account of an adult of a family in the app. Only where Oksigenia Family is installed; its own tests cover the records.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @category   test
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaaty\local\familyaccount
- * @covers     \local_oksigeniaaty\external\family_claim
- * @covers     \local_oksigeniaaty\output\mobile
+ * @covers     \local_tekoaty\local\familyaccount
+ * @covers     \local_tekoaty\external\family_claim
+ * @covers     \local_tekoaty\output\mobile
  */
 final class familyaccount_test extends \advanced_testcase {
     /**
@@ -41,15 +41,15 @@ final class familyaccount_test extends \advanced_testcase {
             $this->markTestSkipped('Oksigenia Family is not installed.');
         }
         global $CFG;
-        require_once($CFG->dirroot . '/local/oksigeniaaty/lib.php');
+        require_once($CFG->dirroot . '/local/tekoaty/lib.php');
         $this->resetAfterTest();
-        set_config('enabled', 1, 'local_oksigeniafamily');
+        set_config('enabled', 1, 'local_tekofamily');
         set_config('enablewebservices', 1);
         set_config('enablemobilewebservice', 1);
         set_config('forcedurlscheme', 'oksigeniaaty', 'tool_mobile');
         set_config('typeoflogin', 1, 'tool_mobile');
-        set_config('familyapp', 1, 'local_oksigeniaaty');
-        local_oksigeniaaty_familyapp_changed();
+        set_config('familyapp', 1, 'local_tekoaty');
+        local_tekoaty_familyapp_changed();
     }
 
     /**
@@ -89,7 +89,7 @@ final class familyaccount_test extends \advanced_testcase {
     public function test_account(): void {
         global $DB;
         [, $adult] = $this->claimed();
-        $this->assertEmpty($DB->get_field('local_oksigeniafamily_adult', 'userid', ['id' => $adult->id]));
+        $this->assertEmpty($DB->get_field('local_tekofamily_adult', 'userid', ['id' => $adult->id]));
 
         $userid = familyaccount::ensure((int) $adult->id);
         $user = \core_user::get_user($userid);
@@ -104,7 +104,7 @@ final class familyaccount_test extends \advanced_testcase {
             \core\di::get(\core_auth\validate_user::class)->validate_before_external_login($user);
         }
         $this->assertSame($userid, familyaccount::ensure((int) $adult->id));
-        $this->assertSame($userid, (int) $DB->get_field('local_oksigeniafamily_adult', 'userid', ['id' => $adult->id]));
+        $this->assertSame($userid, (int) $DB->get_field('local_tekofamily_adult', 'userid', ['id' => $adult->id]));
     }
 
     /**
@@ -154,7 +154,7 @@ final class familyaccount_test extends \advanced_testcase {
 
         // Luis turns out to be Ana in another household: the same name in both, and the account takes it.
         $other = family::create_family();
-        $DB->set_field('local_oksigeniafamily_adult', 'familyid', $other, ['id' => $luis]);
+        $DB->set_field('local_tekofamily_adult', 'familyid', $other, ['id' => $luis]);
         family::update_adult($luis, ['firstname' => 'Ana', 'usename' => 'Anita']);
         $this->assertSame('Anita', $DB->get_field('user', 'firstname', ['id' => $userid]));
     }
@@ -166,7 +166,7 @@ final class familyaccount_test extends \advanced_testcase {
     public function test_coming_in_wakes_a_quiet_adult(): void {
         global $DB;
         [$student, $adult] = $this->claimed();
-        $table = 'local_oksigeniafamily_adult';
+        $table = 'local_tekofamily_adult';
         $DB->set_field($table, 'quiet', 1, ['id' => $adult->id]);
         $DB->set_field('external_services', 'enabled', 1, ['shortname' => MOODLE_OFFICIAL_MOBILE_SERVICE]);
 
@@ -221,7 +221,7 @@ final class familyaccount_test extends \advanced_testcase {
         ]);
 
         $this->assertNull(familyaccount::ensure((int) $adult->id));
-        $this->assertSame([], \local_oksigeniaaty_oksigeniafamily_links($adult, (int) $student->id));
+        $this->assertSame([], \local_tekoaty_oksigeniafamily_links($adult, (int) $student->id));
     }
 
     /**
@@ -239,25 +239,25 @@ final class familyaccount_test extends \advanced_testcase {
             'lastname' => 'Real',
         ]);
 
-        $this->assertSame([], \local_oksigeniaaty_oksigeniafamily_links($adult, (int) $student->id));
+        $this->assertSame([], \local_tekoaty_oksigeniafamily_links($adult, (int) $student->id));
         // Proven by the link sent to the address, but not signed in: no way into the real account.
-        $this->assertSame([], \local_oksigeniaaty_oksigeniafamily_links($adult, (int) $student->id, true));
+        $this->assertSame([], \local_tekoaty_oksigeniafamily_links($adult, (int) $student->id, true));
         $this->setUser($teacher);
-        $links = \local_oksigeniaaty_oksigeniafamily_links($adult, (int) $student->id, true);
+        $links = \local_tekoaty_oksigeniafamily_links($adult, (int) $student->id, true);
         $this->assertCount(1, $links);
-        $this->assertStringContainsString('/local/oksigeniaaty/open.php?key=', $links[0]['url']);
+        $this->assertStringContainsString('/local/tekoaty/open.php?key=', $links[0]['url']);
         $this->assertNull(familyaccount::ensure((int) $adult->id));
 
         // Where links of one's own are only for some cohorts, and they are not in them: nothing.
         $cohort = $this->getDataGenerator()->create_cohort();
-        set_config('selfservicecohorts', (string) $cohort->id, 'local_oksigeniaaty');
-        $this->assertSame([], \local_oksigeniaaty_oksigeniafamily_links($adult, (int) $student->id, true));
-        set_config('selfservicecohorts', '', 'local_oksigeniaaty');
+        set_config('selfservicecohorts', (string) $cohort->id, 'local_tekoaty');
+        $this->assertSame([], \local_tekoaty_oksigeniafamily_links($adult, (int) $student->id, true));
+        set_config('selfservicecohorts', '', 'local_tekoaty');
 
         // An administrator never gets one.
-        $DB->set_field('local_oksigeniafamily_adult', 'userid', get_admin()->id, ['id' => $adult->id]);
+        $DB->set_field('local_tekofamily_adult', 'userid', get_admin()->id, ['id' => $adult->id]);
         $adult->userid = get_admin()->id;
-        $this->assertSame([], \local_oksigeniaaty_oksigeniafamily_links($adult, (int) $student->id, true));
+        $this->assertSame([], \local_tekoaty_oksigeniafamily_links($adult, (int) $student->id, true));
     }
 
     /**
@@ -280,7 +280,7 @@ final class familyaccount_test extends \advanced_testcase {
         $page = mobile::mobile_family_add([]);
 
         $this->assertStringContainsString('atyScanCode()', $page['templates'][0]['html']);
-        $this->assertStringContainsString(get_string('family:scan', 'local_oksigeniaaty'), $page['templates'][0]['html']);
+        $this->assertStringContainsString(get_string('family:scan', 'local_tekoaty'), $page['templates'][0]['html']);
         $this->assertStringContainsString('CoreQRScanService.scanQR()', $page['javascript']);
         // Without Marandu's channels there is nothing more to connect, and no card for it on the home.
         if (!class_exists(\local_oksigeniamarandu\api::class)) {
@@ -294,20 +294,20 @@ final class familyaccount_test extends \advanced_testcase {
     public function test_claim_page_link(): void {
         [$student, $adult] = $this->claimed();
 
-        $links = \local_oksigeniaaty_oksigeniafamily_links($adult, (int) $student->id);
+        $links = \local_tekoaty_oksigeniafamily_links($adult, (int) $student->id);
         $this->assertCount(1, $links);
-        $this->assertStringContainsString('/local/oksigeniaaty/family.php?k=', $links[0]['url']);
+        $this->assertStringContainsString('/local/tekoaty/family.php?k=', $links[0]['url']);
 
         set_config('forcedurlscheme', '', 'tool_mobile');
-        $this->assertSame([], \local_oksigeniaaty_oksigeniafamily_links($adult, (int) $student->id));
+        $this->assertSame([], \local_tekoaty_oksigeniafamily_links($adult, (int) $student->id));
         set_config('forcedurlscheme', 'oksigeniaaty', 'tool_mobile');
 
         // Until the centre turns it on, nothing is offered.
-        set_config('familyapp', 0, 'local_oksigeniaaty');
-        $this->assertSame([], \local_oksigeniaaty_oksigeniafamily_links($adult, (int) $student->id));
-        set_config('familyapp', 1, 'local_oksigeniaaty');
+        set_config('familyapp', 0, 'local_tekoaty');
+        $this->assertSame([], \local_tekoaty_oksigeniafamily_links($adult, (int) $student->id));
+        set_config('familyapp', 1, 'local_tekoaty');
         \core\plugininfo\auth::enable_plugin('webservice', 0);
-        $this->assertSame([], \local_oksigeniaaty_oksigeniafamily_links($adult, (int) $student->id));
+        $this->assertSame([], \local_tekoaty_oksigeniafamily_links($adult, (int) $student->id));
     }
 
     /**
@@ -368,7 +368,7 @@ final class familyaccount_test extends \advanced_testcase {
         $this->assertFalse((bool) \core_user::get_user($userid)->deleted);
         family::remove_adult($second);
         $this->assertTrue((bool) \core_user::get_user($userid)->deleted);
-        $this->assertSame(0, $DB->count_records('local_oksigeniafamily_adult', ['userid' => $userid, 'status' => 'active']));
+        $this->assertSame(0, $DB->count_records('local_tekofamily_adult', ['userid' => $userid, 'status' => 'active']));
     }
 
     /**
@@ -378,18 +378,18 @@ final class familyaccount_test extends \advanced_testcase {
     public function test_merged_keeps_the_account(): void {
         global $DB;
 
-        $twins = '\\local_oksigeniafamily\\local\\twins';
+        $twins = '\\local_tekofamily\\local\\twins';
         if (!class_exists($twins)) {
             $this->markTestSkipped('This Oksigenia Family does not merge records.');
         }
         \core\event\manager::phpunit_replace_observers([
             [
-                'eventname' => '\\local_oksigeniafamily\\event\\adult_removed',
-                'callback' => '\\local_oksigeniaaty\\observer::family_adult_removed',
+                'eventname' => '\\local_tekofamily\\event\\adult_removed',
+                'callback' => '\\local_tekoaty\\observer::family_adult_removed',
             ],
             [
-                'eventname' => '\\local_oksigeniafamily\\event\\adult_merged',
-                'callback' => '\\local_oksigeniaaty\\observer::family_adult_updated',
+                'eventname' => '\\local_tekofamily\\event\\adult_merged',
+                'callback' => '\\local_tekoaty\\observer::family_adult_updated',
             ],
         ]);
         [$student, $adult] = $this->claimed();
@@ -408,7 +408,7 @@ final class familyaccount_test extends \advanced_testcase {
         $user = \core_user::get_user($userid);
         $this->assertFalse((bool) $user->deleted);
         $this->assertSame('Anita', $user->firstname);
-        $this->assertSame($userid, (int) $DB->get_field('local_oksigeniafamily_adult', 'userid', ['id' => $school]));
+        $this->assertSame($userid, (int) $DB->get_field('local_tekofamily_adult', 'userid', ['id' => $school]));
     }
 
     /**
@@ -421,9 +421,9 @@ final class familyaccount_test extends \advanced_testcase {
         $userid = familyaccount::ensure((int) $adult->id);
         $this->assertSame([(int) $student->id], family::children_of_user($userid));
 
-        \local_oksigeniaaty\api::account_reassigned($userid);
+        \local_tekoaty\api::account_reassigned($userid);
 
-        $this->assertEmpty($DB->get_field('local_oksigeniafamily_adult', 'userid', ['id' => $adult->id]));
+        $this->assertEmpty($DB->get_field('local_tekofamily_adult', 'userid', ['id' => $adult->id]));
         $this->assertSame([], family::children_of_user($userid));
         $this->assertFalse((bool) \core_user::get_user($userid)->deleted);
 
@@ -431,7 +431,7 @@ final class familyaccount_test extends \advanced_testcase {
         $child = $this->getDataGenerator()->create_user();
         family::claim(family::issue_claim_code((int) $child->id), ['userid' => (int) $parent->id, 'firstname' => 'Eva',
             'lastname' => 'Real']);
-        \local_oksigeniaaty\api::account_reassigned((int) $parent->id);
+        \local_tekoaty\api::account_reassigned((int) $parent->id);
         $this->assertSame([(int) $child->id], family::children_of_user((int) $parent->id));
     }
 
@@ -466,12 +466,12 @@ final class familyaccount_test extends \advanced_testcase {
         $this->assertStringNotContainsString('Private entry', $html);
         $this->assertStringNotContainsString('Essay', $html);
 
-        set_config('familygrades', 1, 'local_oksigeniaaty');
+        set_config('familygrades', 1, 'local_tekoaty');
         $html = mobile::mobile_child(['childid' => (int) $student->id])['templates'][0]['html'];
         $this->assertStringContainsString('Essay', $html);
 
         set_config('homeshortcuts', "My badges | {$CFG->wwwroot}/badges/mybadges.php | fas-award\n"
-            . "School website | https://school.example.org | fas-school", 'local_oksigeniaaty');
+            . "School website | https://school.example.org | fas-school", 'local_tekoaty');
         $home = mobile::mobile_home([])['templates'][0]['html'];
         // It cannot enter the site's pages: only the shortcut that leads outside.
         $this->assertStringContainsString('School website', $home);
@@ -479,7 +479,7 @@ final class familyaccount_test extends \advanced_testcase {
         $this->assertStringContainsString('mobile_child', $home);
         $this->assertStringContainsString('mobile_family_add', $home);
         // Another adult of the household is invited from here, where Family has it.
-        if (method_exists(\local_oksigeniafamily\output\mobile::class, 'mobile_invite_view')) {
+        if (method_exists(\local_tekofamily\output\mobile::class, 'mobile_invite_view')) {
             $this->assertStringContainsString('mobile_invite_view', $home);
         }
         // A family's own account greets in a line, without the band, and has a card for each child, named in the bar.
@@ -556,7 +556,7 @@ final class familyaccount_test extends \advanced_testcase {
                 $this->assertSame('claiminvalid', $e->errorcode);
             }
         }
-        $this->expectExceptionMessage(get_string('family:toomany', 'local_oksigeniaaty'));
+        $this->expectExceptionMessage(get_string('family:toomany', 'local_tekoaty'));
         family_claim::execute('NOPE');
     }
 }

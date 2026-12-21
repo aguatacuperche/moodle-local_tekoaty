@@ -19,7 +19,7 @@
  *
  * Works signed in or not (the bar also shows on the login page), so it needs no login, only the session key.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -30,7 +30,7 @@ require(__DIR__ . '/../../config.php');
 require_sesskey();
 $returnurl = optional_param('returnurl', '/', PARAM_LOCALURL);
 
-setcookie(\local_oksigeniaaty\hook_callbacks::BAR_COOKIE, '1', [
+setcookie(\local_tekoaty\hook_callbacks::BAR_COOKIE, '1', [
     'expires' => time() + 30 * DAYSECS,
     'path' => empty($CFG->sessioncookiepath) ? '/' : $CFG->sessioncookiepath,
     'secure' => is_https(),

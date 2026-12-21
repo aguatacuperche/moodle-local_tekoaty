@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * One-time, short-lived keys that let the Aty app sign a user in without their password.
@@ -24,19 +24,19 @@ namespace local_oksigeniaaty\local;
  * without weakening ordinary links: an intercepted sign-in link can never reset the PIN. Both are single use and
  * expire, so an intercepted key is only useful briefly and only once.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class loginkey {
     /** @var string The user-key script for ordinary sign-in keys. */
-    const SCRIPT = 'local_oksigeniaaty/login';
+    const SCRIPT = 'local_tekoaty/login';
 
     /** @var string The user-key script for PIN-reset keys (emailed, and they clear the PIN when used). */
-    const RESET_SCRIPT = 'local_oksigeniaaty/resetpin';
+    const RESET_SCRIPT = 'local_tekoaty/resetpin';
 
     /** @var string The user-key script for links the school sends (by e-mail, at registration): they last longer. */
-    const ISSUED_SCRIPT = 'local_oksigeniaaty/issued';
+    const ISSUED_SCRIPT = 'local_tekoaty/issued';
 
     /** @var int How long a key is valid, in seconds (30 minutes). */
     const TTL = 1800;
@@ -150,13 +150,13 @@ class loginkey {
             $DB->delete_records('user_private_key', ['id' => $key->id]);
 
             if (!empty($key->validuntil) && $key->validuntil < time()) {
-                throw new \moodle_exception('expiredkey', 'local_oksigeniaaty');
+                throw new \moodle_exception('expiredkey', 'local_tekoaty');
             }
 
             return (int) $key->userid;
         }
 
-        throw new \moodle_exception('invalidkey', 'local_oksigeniaaty');
+        throw new \moodle_exception('invalidkey', 'local_tekoaty');
     }
 
     /**

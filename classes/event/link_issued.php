@@ -14,13 +14,13 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\event;
+namespace local_tekoaty\event;
 
 /**
  * A sign-in link to the app was issued for a user (by the school, at registration or by e-mail): who issued it, for
  * whom, and until when.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -39,7 +39,7 @@ class link_issued extends \core\event\base {
      * @return string
      */
     public static function get_name() {
-        return get_string('event:linkissued', 'local_oksigeniaaty');
+        return get_string('event:linkissued', 'local_tekoaty');
     }
 
     /**

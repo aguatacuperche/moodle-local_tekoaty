@@ -15,9 +15,9 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Callbacks and helpers for local_oksigeniaaty.
+ * Callbacks and helpers for local_tekoaty.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -29,10 +29,10 @@ defined('MOODLE_INTERNAL') || die();
  *
  * @return string
  */
-function local_oksigeniaaty_cssurl(): string {
+function local_tekoaty_cssurl(): string {
     global $CFG;
 
-    return $CFG->wwwroot . '/local/oksigeniaaty/styles_app.php';
+    return $CFG->wwwroot . '/local/tekoaty/styles_app.php';
 }
 
 /**
@@ -43,7 +43,7 @@ function local_oksigeniaaty_cssurl(): string {
  *
  * @return string
  */
-function local_oksigeniaaty_client_css(): string {
+function local_tekoaty_client_css(): string {
     global $CFG;
 
     if (file_exists($CFG->dirroot . '/theme/boost_union/version.php')) {
@@ -53,7 +53,7 @@ function local_oksigeniaaty_client_css(): string {
         }
     }
 
-    return (string) get_config('local_oksigeniaaty', 'extracss');
+    return (string) get_config('local_tekoaty', 'extracss');
 }
 
 /**
@@ -61,17 +61,17 @@ function local_oksigeniaaty_client_css(): string {
  *
  * @return string
  */
-function local_oksigeniaaty_appcss_version(): string {
-    $brand = (string) get_config('local_oksigeniaaty', 'brandcolour');
+function local_tekoaty_appcss_version(): string {
+    $brand = (string) get_config('local_tekoaty', 'brandcolour');
     // The plugin version is in the hash too, so a release that only changes the generated CSS still busts the cache
     // (the app and Cloudflare refetch) without needing a brand or client-CSS change. It is the version on disk: during
     // an upgrade the stored one only changes after the upgrade steps run.
-    $version = (string) \core_plugin_manager::instance()->get_plugin_info('local_oksigeniaaty')->versiondisk;
+    $version = (string) \core_plugin_manager::instance()->get_plugin_info('local_tekoaty')->versiondisk;
 
     // Family's sheet goes in the home's (appcss::family()): a change of it busts the cache too.
-    $family = \local_oksigeniaaty\local\appcss::family();
+    $family = \local_tekoaty\local\appcss::family();
 
-    return substr(sha1($version . "\n" . $brand . "\n" . local_oksigeniaaty_client_css() . "\n" . $family), 0, 12);
+    return substr(sha1($version . "\n" . $brand . "\n" . local_tekoaty_client_css() . "\n" . $family), 0, 12);
 }
 
 /**
@@ -84,12 +84,12 @@ function local_oksigeniaaty_appcss_version(): string {
  *
  * @return void
  */
-function local_oksigeniaaty_refresh_appcss(): void {
-    $target = local_oksigeniaaty_cssurl() . '?v=' . local_oksigeniaaty_appcss_version();
+function local_tekoaty_refresh_appcss(): void {
+    $target = local_tekoaty_cssurl() . '?v=' . local_tekoaty_appcss_version();
     $current = (string) get_config('core', 'mobilecssurl');
 
     $manageable = $current === ''
-        || strpos($current, '/local/oksigeniaaty/styles_app.php') !== false
+        || strpos($current, '/local/tekoaty/styles_app.php') !== false
         || strpos($current, '/theme/boost_union/mobile/styles.php') !== false;
 
     if ($manageable && $current !== $target) {
@@ -108,10 +108,10 @@ function local_oksigeniaaty_refresh_appcss(): void {
  *
  * @return array[] A list of ['label', 'url', 'icon', 'external']; malformed lines are skipped.
  */
-function local_oksigeniaaty_get_shortcuts(): array {
+function local_tekoaty_get_shortcuts(): array {
     global $CFG;
 
-    $raw = (string) get_config('local_oksigeniaaty', 'homeshortcuts');
+    $raw = (string) get_config('local_tekoaty', 'homeshortcuts');
     $shortcuts = [];
     foreach (preg_split('/\r\n|\r|\n/', $raw) as $line) {
         $line = trim($line);
@@ -133,7 +133,7 @@ function local_oksigeniaaty_get_shortcuts(): array {
             'label' => $label,
             'url' => $url,
             'icon' => $icon,
-            'external' => strpos($url, $CFG->wwwroot) !== 0 || \local_oksigeniaaty\local\browserpages::matches($url),
+            'external' => strpos($url, $CFG->wwwroot) !== 0 || \local_tekoaty\local\browserpages::matches($url),
         ];
     }
     return $shortcuts;
@@ -146,19 +146,19 @@ function local_oksigeniaaty_get_shortcuts(): array {
  * @param int $userid The user id.
  * @return bool
  */
-function local_oksigeniaaty_is_admin_account(int $userid): bool {
+function local_tekoaty_is_admin_account(int $userid): bool {
     return is_siteadmin($userid) || has_capability('moodle/site:config', context_system::instance(), $userid);
 }
 
 /**
- * Whether someone may use Aty: another plugin can say no through <component>_oksigeniaaty_user_allowed(int $userid): bool in
+ * Whether someone may use Aty: another plugin can say no through <component>_tekoaty_user_allowed(int $userid): bool in
  * its lib.php, for example where a plan of a shared site does not include the app. One that fails does not close the door.
  *
  * @param int $userid The user id.
  * @return bool
  */
-function local_oksigeniaaty_user_allowed(int $userid): bool {
-    foreach (get_plugins_with_function('oksigeniaaty_user_allowed') as $plugins) {
+function local_tekoaty_user_allowed(int $userid): bool {
+    foreach (\local_tekoaty\local\teko::plugins_with_function('tekoaty_user_allowed') as $plugins) {
         foreach ($plugins as $function) {
             try {
                 if (!$function($userid)) {
@@ -181,15 +181,15 @@ function local_oksigeniaaty_user_allowed(int $userid): bool {
  * @param int $userid The user id.
  * @return bool
  */
-function local_oksigeniaaty_user_can_selfservice(int $userid): bool {
+function local_tekoaty_user_can_selfservice(int $userid): bool {
     global $DB;
 
     // Administrators never sign in without a password (token.php refuses them), so they are not offered it.
-    if (local_oksigeniaaty_is_admin_account($userid) || !local_oksigeniaaty_user_allowed($userid)) {
+    if (local_tekoaty_is_admin_account($userid) || !local_tekoaty_user_allowed($userid)) {
         return false;
     }
 
-    $setting = trim((string) get_config('local_oksigeniaaty', 'selfservicecohorts'));
+    $setting = trim((string) get_config('local_tekoaty', 'selfservicecohorts'));
     if ($setting === '') {
         return true;
     }
@@ -211,8 +211,8 @@ function local_oksigeniaaty_user_can_selfservice(int $userid): bool {
  *
  * @return void
  */
-function local_oksigeniaaty_familyapp_changed(): void {
-    if (get_config('local_oksigeniaaty', 'familyapp')) {
+function local_tekoaty_familyapp_changed(): void {
+    if (get_config('local_tekoaty', 'familyapp')) {
         \core\plugininfo\auth::enable_plugin('webservice', 1);
     }
 }
@@ -229,9 +229,9 @@ function local_oksigeniaaty_familyapp_changed(): void {
  *     link sent to its address.
  * @return array A list of ['label', 'url', 'note'].
  */
-function local_oksigeniaaty_oksigeniafamily_links(stdClass $adult, int $childuserid, bool $proven = false): array {
+function local_tekoaty_tekofamily_links(stdClass $adult, int $childuserid, bool $proven = false): array {
     global $USER;
-    if (!\local_oksigeniaaty\local\familyaccount::available()) {
+    if (!\local_tekoaty\local\familyaccount::available()) {
         return [];
     }
     if ($adult->userid) {
@@ -239,32 +239,45 @@ function local_oksigeniaaty_oksigeniafamily_links(stdClass $adult, int $childuse
         if (!$user || $user->deleted || $user->suspended) {
             return [];
         }
-        if (!\local_oksigeniaaty\local\familyaccount::is_own($user)) {
+        if (!\local_tekoaty\local\familyaccount::is_own($user)) {
             // A real account of the site, such as a teacher who is also a parent: into the app with it, but only when
             // whoever is here has shown it is theirs (signed in, or through the link sent to its address) and may have a
             // link of their own. Holding a child's code alone never leads into it.
             $signedin = isloggedin() && !isguestuser() && (int) $USER->id === (int) $user->id;
-            $allowed = $proven && $signedin && !local_oksigeniaaty_is_admin_account((int) $user->id)
-                && local_oksigeniaaty_user_can_selfservice((int) $user->id);
+            $allowed = $proven && $signedin && !local_tekoaty_is_admin_account((int) $user->id)
+                && local_tekoaty_user_can_selfservice((int) $user->id);
             if (!$allowed) {
                 return [];
             }
             // Half an hour, as «Open in the app» from the site: not the day of a link sent by the centre, nor taking
             // its place.
-            $key = \local_oksigeniaaty\local\loginkey::create((int) $user->id);
+            $key = \local_tekoaty\local\loginkey::create((int) $user->id);
             return [[
-                'label' => get_string('family:openapp', 'local_oksigeniaaty'),
-                'url' => (new moodle_url('/local/oksigeniaaty/open.php', ['key' => $key]))->out(false),
-                'note' => get_string('family:openappyours', 'local_oksigeniaaty', format_string(get_site()->shortname)),
+                'label' => get_string('family:openapp', 'local_tekoaty'),
+                'url' => (new moodle_url('/local/tekoaty/open.php', ['key' => $key]))->out(false),
+                'note' => get_string('family:openappyours', 'local_tekoaty', format_string(get_site()->shortname)),
             ]];
         }
     }
 
     return [[
-        'label' => get_string('family:openapp', 'local_oksigeniaaty'),
-        'url' => \local_oksigeniaaty\local\familyaccount::link((int) $adult->id),
-        'note' => get_string('family:openappnote', 'local_oksigeniaaty'),
+        'label' => get_string('family:openapp', 'local_tekoaty'),
+        'url' => \local_tekoaty\local\familyaccount::link((int) $adult->id),
+        'note' => get_string('family:openappnote', 'local_tekoaty'),
     ]];
+}
+
+/**
+ * The old name of local_tekoaty_tekofamily_links(), which Family looks for until it moves to its teko name (shared/nombres-teko.md
+ * in hq). Remove with the rest of the double names.
+ *
+ * @param stdClass $adult The same.
+ * @param int $childuserid The same.
+ * @param bool $proven The same.
+ * @return array The same.
+ */
+function local_tekoaty_oksigeniafamily_links(stdClass $adult, int $childuserid, bool $proven = false): array {
+    return local_tekoaty_tekofamily_links($adult, $childuserid, $proven);
 }
 
 /**
@@ -274,7 +287,7 @@ function local_oksigeniaaty_oksigeniafamily_links(stdClass $adult, int $childuse
  *
  * @return string button, qr or both.
  */
-function local_oksigeniaaty_link_mode(): string {
+function local_tekoaty_link_mode(): string {
     switch (\core_useragent::get_device_type()) {
         case \core_useragent::DEVICETYPE_MOBILE:
             return 'button';
@@ -291,7 +304,7 @@ function local_oksigeniaaty_link_mode(): string {
  *
  * @return string
  */
-function local_oksigeniaaty_store_platform(): string {
+function local_tekoaty_store_platform(): string {
     $useragent = (string) \core_useragent::get_user_agent_string();
     if (preg_match('/iPhone|iPad|iPod/', $useragent) === 1) {
         return 'ios';
@@ -308,11 +321,11 @@ function local_oksigeniaaty_store_platform(): string {
  *
  * @return bool
  */
-function local_oksigeniaaty_is_ios_without_app(): bool {
+function local_tekoaty_is_ios_without_app(): bool {
     $useragent = (string) \core_useragent::get_user_agent_string();
 
     return preg_match('/iPhone|iPad|iPod/', $useragent) === 1
-        && trim((string) get_config('local_oksigeniaaty', 'iosstoreurl')) === '';
+        && trim((string) get_config('local_tekoaty', 'iosstoreurl')) === '';
 }
 
 /**
@@ -324,7 +337,7 @@ function local_oksigeniaaty_is_ios_without_app(): bool {
  * @param stdClass $course The course, if any.
  * @return void
  */
-function local_oksigeniaaty_myprofile_navigation(
+function local_tekoaty_myprofile_navigation(
     \core_user\output\myprofile\tree $tree,
     $user,
     $iscurrentuser,
@@ -337,34 +350,34 @@ function local_oksigeniaaty_myprofile_navigation(
     $userid = (int) $user->id;
 
     // Whoever may send the app to others finds it here too: the site's administration is far for a secretary.
-    if (has_capability('local/oksigeniaaty:issuelink', context_system::instance())) {
+    if (has_capability('local/tekoaty:issuelink', context_system::instance())) {
         $tree->add_node(new \core_user\output\myprofile\node(
             'miscellaneous',
-            'oksigeniaatysendapp',
-            get_string('sendapp:heading', 'local_oksigeniaaty'),
+            'tekoatysendapp',
+            get_string('sendapp:heading', 'local_tekoaty'),
             null,
-            new moodle_url('/local/oksigeniaaty/sendapp.php')
+            new moodle_url('/local/tekoaty/sendapp.php')
         ));
     }
 
-    if (local_oksigeniaaty_user_can_selfservice($userid) && !local_oksigeniaaty_is_ios_without_app()) {
+    if (local_tekoaty_user_can_selfservice($userid) && !local_tekoaty_is_ios_without_app()) {
         $tree->add_node(new \core_user\output\myprofile\node(
             'miscellaneous',
-            'oksigeniaatylink',
-            get_string('mylink:nav', 'local_oksigeniaaty'),
+            'tekoatylink',
+            get_string('mylink:nav', 'local_tekoaty'),
             null,
-            new moodle_url('/local/oksigeniaaty/mylink.php')
+            new moodle_url('/local/tekoaty/mylink.php')
         ));
     }
 
     // Let a user who set a PIN clear it (the secure "forgot my PIN" path, since this needs their web password).
-    if (\local_oksigeniaaty\local\pin::has_pin($userid)) {
+    if (\local_tekoaty\local\pin::has_pin($userid)) {
         $tree->add_node(new \core_user\output\myprofile\node(
             'miscellaneous',
-            'oksigeniaatyresetpin',
-            get_string('resetpin:nav', 'local_oksigeniaaty'),
+            'tekoatyresetpin',
+            get_string('resetpin:nav', 'local_tekoaty'),
             null,
-            new moodle_url('/local/oksigeniaaty/resetpin.php')
+            new moodle_url('/local/tekoaty/resetpin.php')
         ));
     }
 }
@@ -375,8 +388,19 @@ function local_oksigeniaaty_myprofile_navigation(
  * @param int $userid The person.
  * @return array Its door; none when the person may not send the app.
  */
-function local_oksigeniaaty_oksigenia_work(int $userid): array {
-    return \local_oksigeniaaty\local\work::for_user($userid);
+function local_tekoaty_teko_work(int $userid): array {
+    return \local_tekoaty\local\work::for_user($userid);
+}
+
+/**
+ * The old name of local_tekoaty_teko_work(), which Tembiapo looks for until it moves to its teko name (shared/nombres-teko.md
+ * in hq). Remove with the rest of the double names.
+ *
+ * @param int $userid The same.
+ * @return array The same.
+ */
+function local_tekoaty_oksigenia_work(int $userid): array {
+    return local_tekoaty_teko_work($userid);
 }
 
 /**
@@ -385,11 +409,11 @@ function local_oksigeniaaty_oksigenia_work(int $userid): array {
  *
  * @return void
  */
-function local_oksigeniaaty_h5pinapp_changed(): void {
-    if (\local_oksigeniaaty\local\h5pinapp::enabled()) {
-        \local_oksigeniaaty\local\h5pinapp::apply();
+function local_tekoaty_h5pinapp_changed(): void {
+    if (\local_tekoaty\local\h5pinapp::enabled()) {
+        \local_tekoaty\local\h5pinapp::apply();
     } else {
-        \local_oksigeniaaty\local\h5pinapp::undo();
+        \local_tekoaty\local\h5pinapp::undo();
     }
 }
 
@@ -398,8 +422,8 @@ function local_oksigeniaaty_h5pinapp_changed(): void {
  *
  * @return \core\check\check[]
  */
-function local_oksigeniaaty_status_checks(): array {
-    return [new \local_oksigeniaaty\check\appready(), new \local_oksigeniaaty\check\loginform()];
+function local_tekoaty_status_checks(): array {
+    return [new \local_tekoaty\check\appready(), new \local_tekoaty\check\loginform()];
 }
 
 /**
@@ -414,17 +438,17 @@ function local_oksigeniaaty_status_checks(): array {
  * @param array $options More options.
  * @return bool False if it cannot be sent.
  */
-function local_oksigeniaaty_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []) {
+function local_tekoaty_pluginfile($course, $cm, $context, $filearea, $args, $forcedownload, array $options = []) {
     global $USER;
-    if ($context->contextlevel != CONTEXT_SYSTEM || $filearea !== \local_oksigeniaaty\local\proposals::AREA) {
+    if ($context->contextlevel != CONTEXT_SYSTEM || $filearea !== \local_tekoaty\local\proposals::AREA) {
         return false;
     }
     require_login();
-    if (!\local_oksigeniaaty\local\proposals::can_read_id((int)$USER->id, (int)$args[0])) {
+    if (!\local_tekoaty\local\proposals::can_read_id((int)$USER->id, (int)$args[0])) {
         return false;
     }
     $itemid = (int)array_shift($args);
-    $file = get_file_storage()->get_file($context->id, 'local_oksigeniaaty', $filearea, $itemid, '/', array_pop($args));
+    $file = get_file_storage()->get_file($context->id, 'local_tekoaty', $filearea, $itemid, '/', array_pop($args));
     if (!$file || $file->is_directory()) {
         return false;
     }
@@ -437,7 +461,7 @@ function local_oksigeniaaty_pluginfile($course, $cm, $context, $filearea, $args,
  *
  * @return array The name of the piece (its data-oks-anchor) => its help (cadena, a string of this plugin).
  */
-function local_oksigeniaaty_oks_ayudas(): array {
+function local_tekoaty_oks_ayudas(): array {
     return [
         'sendapp.search' => ['cadena' => 'help:sendapp:search'],
         'sendapp.badge' => ['cadena' => 'help:sendapp:badge'],

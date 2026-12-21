@@ -14,11 +14,11 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * What other plugins add to the app's home for a user: a section of rows and a tile, through
- * `<component>_oksigeniaaty_home_cards(int $userid): array`, in the plugin's lib.php.
+ * `<component>_tekoaty_home_cards(int $userid): array`, in the plugin's lib.php.
  *
  * It returns a list of cards, each with any of:
  * - heading (string) and items (list), the section. An item has title, detail, urgent (bool), its chip (date, a unix
@@ -33,8 +33,8 @@ namespace local_oksigeniaaty\local;
  *   most, and this link under its heading; without it, the card's tile takes its place, with "See all".
  * - tile (array): label, icon (fas-*) and where it opens, among the home's shortcuts.
  *
- * And, from `<component>_oksigeniaaty_child_cards()` for the family's app (15 November 2026), and from
- * `<component>_oksigeniaaty_child_key_cards()` for a child known only by their key in Oksigenia Family (5 December 2026):
+ * And, from `<component>_tekoaty_child_cards()` for the family's app (15 November 2026), and from
+ * `<component>_tekoaty_child_key_cards()` for a child known only by their key in Oksigenia Family (5 December 2026):
  * - facet (array): the child's line of today on the family's home: text, icon (fas-*), urgent (bool) and, the canteen,
  *   menu (its letter) and menucolor (#rrggbb). The letter is always there, never the colour alone.
  * - block (array): the plugin's own block on the child's page, which Aty frames with its title and its way to all of it:
@@ -48,7 +48,7 @@ namespace local_oksigeniaaty\local;
  *
  * Where it opens: method and args, a page of the plugin's own in the app, with title for its header; or url.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -76,7 +76,7 @@ class homecards {
         $cards = [];
         $failed = false;
         $off = self::off_in_app();
-        foreach (get_plugins_with_function('oksigeniaaty_home_cards') as $plugintype => $plugins) {
+        foreach (teko::plugins_with_function('tekoaty_home_cards') as $plugintype => $plugins) {
             foreach ($plugins as $pluginname => $function) {
                 if (isset($off[$plugintype . '_' . $pluginname])) {
                     continue;
@@ -109,7 +109,7 @@ class homecards {
 
     /**
      * What the plugins add to a child's page in the app of an adult of their family, through
-     * `<component>_oksigeniaaty_child_cards(int $adultuserid, int $childuserid): array`, with the same cards as the home. Tiles
+     * `<component>_tekoaty_child_cards(int $adultuserid, int $childuserid): array`, with the same cards as the home. Tiles
      * do not show there. A row may also say `'plain' => true`: it opens nothing, for what the adult may know exists but not
      * see. One plugin that fails does not take the page down.
      *
@@ -119,12 +119,12 @@ class homecards {
      * @return array A list of cards with items.
      */
     public static function for_child(int $adultuserid, int $childuserid, bool &$failed = false): array {
-        return self::child_cards('oksigeniaaty_child_cards', [$adultuserid, $childuserid], $failed);
+        return self::child_cards('tekoaty_child_cards', [$adultuserid, $childuserid], $failed);
     }
 
     /**
      * What the plugins add to the page of a child known only by their key in Oksigenia Family (a nursery's youngest, who
-     * have no account: «cifra:123»), through `<component>_oksigeniaaty_child_key_cards(int $adultuserid, string $childkey):
+     * have no account: «cifra:123»), through `<component>_tekoaty_child_key_cards(int $adultuserid, string $childkey):
      * array`, with the same cards as for_child() (5 December 2026, for Mitamichi). Whoever calls this has checked that the
      * adult is family of the child (Oksigenia Family's is_guardian_of_key()).
      *
@@ -134,7 +134,7 @@ class homecards {
      * @return array A list of cards with items.
      */
     public static function for_child_key(int $adultuserid, string $childkey, bool &$failed = false): array {
-        return self::child_cards('oksigeniaaty_child_key_cards', [$adultuserid, $childkey], $failed);
+        return self::child_cards('tekoaty_child_key_cards', [$adultuserid, $childkey], $failed);
     }
 
     /**
@@ -150,7 +150,7 @@ class homecards {
         $cards = [];
         $failed = false;
         $off = self::off_in_app();
-        foreach (get_plugins_with_function($callback) as $plugintype => $plugins) {
+        foreach (teko::plugins_with_function($callback) as $plugintype => $plugins) {
             foreach ($plugins as $pluginname => $function) {
                 if (isset($off[$plugintype . '_' . $pluginname])) {
                     continue;
@@ -288,7 +288,7 @@ class homecards {
             }
             $seeall = $card['seeall'];
             if ($seeall === null && count($card['items']) > count($items) && $card['tile'] !== null) {
-                $seeall = ['label' => get_string('home:seeall', 'local_oksigeniaaty')] + $card['tile'];
+                $seeall = ['label' => get_string('home:seeall', 'local_tekoaty')] + $card['tile'];
             }
             $card['items'] = $rest;
             $card['seeall'] = $seeall;
@@ -335,7 +335,7 @@ class homecards {
             'hour' => $hour,
             'hashour' => false,
             'kind' => $kind,
-            'kindlabel' => $kind !== '' ? get_string('home:kind:' . $kind, 'local_oksigeniaaty') : '',
+            'kindlabel' => $kind !== '' ? get_string('home:kind:' . $kind, 'local_tekoaty') : '',
             'actionlabel' => is_scalar($item['actionlabel'] ?? null) ? trim((string) $item['actionlabel']) : '',
             // Over the name of something to do, one word of what it asks («Sign»): its mark, apart from what only tells.
             'mark' => is_scalar($item['mark'] ?? null) ? trim((string) $item['mark']) : '',
@@ -472,7 +472,7 @@ class homecards {
         }
         $label = is_scalar($seeall['label'] ?? null) ? trim((string) $seeall['label']) : '';
 
-        return ['label' => template::inert($label !== '' ? $label : get_string('home:seeall', 'local_oksigeniaaty'))] + $target;
+        return ['label' => template::inert($label !== '' ? $label : get_string('home:seeall', 'local_tekoaty'))] + $target;
     }
 
     /**

@@ -16,10 +16,10 @@
 
 /**
  * The page of a child for an adult of their family. In the app (Oksigenia Aty), a link here opens the child's page
- * (local_oksigeniaaty mobile_child), which checks that the adult is of the child's family: notices about a child, such as
+ * (local_tekoaty mobile_child), which checks that the adult is of the child's family: notices about a child, such as
  * the canteen's, use it. In a browser there is no such page, and it leads to the person's home.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

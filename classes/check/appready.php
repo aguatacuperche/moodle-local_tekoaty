@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\check;
+namespace local_tekoaty\check;
 
 use core\check\check;
 use core\check\result;
@@ -27,7 +27,7 @@ use core\check\result;
  *
  * A site that is not on Oksigenia's list and does not ask for Aty uses Moodle's own app: then there is nothing to check.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -53,7 +53,7 @@ class appready extends check {
      * @return string
      */
     public function get_name(): string {
-        return get_string('check:appready', 'local_oksigeniaaty');
+        return get_string('check:appready', 'local_tekoaty');
     }
 
     /**
@@ -64,7 +64,7 @@ class appready extends check {
     public function get_action_link(): ?\action_link {
         return new \action_link(
             new \moodle_url('/admin/settings.php', ['section' => 'mobileapp']),
-            get_string('check:appready_settings', 'local_oksigeniaaty')
+            get_string('check:appready_settings', 'local_tekoaty')
         );
     }
 
@@ -77,11 +77,11 @@ class appready extends check {
         $listed = self::listed();
         $wantsaty = get_config('tool_mobile', 'forcedurlscheme') === self::SCHEME;
         if ($listed === false && !$wantsaty) {
-            return new result(result::NA, get_string('check:appready_official', 'local_oksigeniaaty'));
+            return new result(result::NA, get_string('check:appready_official', 'local_tekoaty'));
         }
 
         [$missing, $warnings] = self::problems($listed);
-        $component = 'local_oksigeniaaty';
+        $component = 'local_tekoaty';
         $items = array_merge(
             array_map(fn($key) => get_string('check:appready_' . $key, $component), $missing),
             array_map(fn($key) => get_string('check:appready_' . $key, $component), $warnings)
@@ -135,7 +135,7 @@ class appready extends check {
         if ($autologin === false || (int) $autologin > self::AUTOLOGIN_SECONDS) {
             $warnings[] = 'autologin';
         }
-        if (strpos((string) get_config('core', 'mobilecssurl'), '/local/oksigeniaaty/styles_app.php') === false) {
+        if (strpos((string) get_config('core', 'mobilecssurl'), '/local/tekoaty/styles_app.php') === false) {
             $warnings[] = 'css';
         }
         if (get_config('tool_mobile', 'iosappid') !== self::IOSAPPID) {
@@ -143,7 +143,7 @@ class appready extends check {
         }
         // "My courses" on and not turned off in the app, but nothing on its page: the app has no tab for the courses.
         if (
-            !\local_oksigeniaaty\output\mobile::app_has_my_courses()
+            !\local_tekoaty\output\mobile::app_has_my_courses()
             && (!isset($CFG->enablemycourses) || !empty($CFG->enablemycourses))
             && !in_array(
                 'CoreMainMenuDelegate_CoreCourses',
@@ -153,13 +153,13 @@ class appready extends check {
         ) {
             $warnings[] = 'mycourses';
         }
-        if (get_config('local_oksigeniaaty', 'familyapp') && !\local_oksigeniaaty\local\familyaccount::available()) {
+        if (get_config('local_tekoaty', 'familyapp') && !\local_tekoaty\local\familyaccount::available()) {
             $warnings[] = 'familyapp';
         }
         if (
-            class_exists(\local_oksigeniafamily\api::class)
-            && !get_config('local_oksigeniafamily', 'parentroleid')
-            && $DB->record_exists('local_oksigeniafamily_family', ['status' => 'active'])
+            class_exists(\local_tekofamily\api::class)
+            && !get_config('local_tekofamily', 'parentroleid')
+            && $DB->record_exists('local_tekofamily_family', ['status' => 'active'])
         ) {
             $warnings[] = 'parentrole';
         }
@@ -199,7 +199,7 @@ class appready extends check {
         if ($host === '') {
             return null;
         }
-        $cache = \cache::make('local_oksigeniaaty', 'sitelist');
+        $cache = \cache::make('local_tekoaty', 'sitelist');
         $sites = $cache->get('sites');
         if ($sites === false) {
             require_once($CFG->libdir . '/filelib.php');

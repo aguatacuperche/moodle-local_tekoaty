@@ -14,18 +14,18 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty;
+namespace local_tekoaty;
 
 /**
- * Hook callbacks for local_oksigeniaaty.
+ * Hook callbacks for local_tekoaty.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class hook_callbacks {
     /** The cookie that hides the "open in the app" bar on this browser. */
-    public const BAR_COOKIE = 'local_oksigeniaaty_bar';
+    public const BAR_COOKIE = 'local_tekoaty_bar';
 
     /** Page layouts where the bar never goes (no room, or not a page a person reads). */
     private const BAR_SKIP_LAYOUTS = ['embedded', 'popup', 'frametop', 'print', 'redirect', 'maintenance', 'secure'];
@@ -42,8 +42,8 @@ class hook_callbacks {
 
         // Cheap for every other request. Right after an upgrade, the web server may still hold the old list of classes for
         // up to a minute (opcache): then token.php goes on as before, instead of failing for everyone.
-        if ($SCRIPT === '/login/token.php' && class_exists(\local_oksigeniaaty\local\mfagate::class)) {
-            \local_oksigeniaaty\local\mfagate::check_token_request();
+        if ($SCRIPT === '/login/token.php' && class_exists(\local_tekoaty\local\mfagate::class)) {
+            \local_tekoaty\local\mfagate::check_token_request();
         }
     }
 
@@ -55,7 +55,7 @@ class hook_callbacks {
      * @return void
      */
     public static function after_user_passed_mfa($hook): void {
-        \local_oksigeniaaty\local\mfagate::restore_launch(true);
+        \local_tekoaty\local\mfagate::restore_launch(true);
     }
 
     /**
@@ -65,7 +65,7 @@ class hook_callbacks {
      * @return void
      */
     public static function after_login_completed($hook): void {
-        \local_oksigeniaaty\local\mfagate::restore_launch(false);
+        \local_tekoaty\local\mfagate::restore_launch(false);
     }
 
     /**
@@ -83,13 +83,13 @@ class hook_callbacks {
         if (!isloggedin() || isguestuser()) {
             return;
         }
-        require_once($CFG->dirroot . '/local/oksigeniaaty/lib.php');
-        if (!local_oksigeniaaty_user_can_selfservice((int) $USER->id) || local_oksigeniaaty_is_ios_without_app()) {
+        require_once($CFG->dirroot . '/local/tekoaty/lib.php');
+        if (!local_tekoaty_user_can_selfservice((int) $USER->id) || local_tekoaty_is_ios_without_app()) {
             return;
         }
 
-        $url = new \moodle_url('/local/oksigeniaaty/mylink.php');
-        $title = get_string('mylink:nav', 'local_oksigeniaaty');
+        $url = new \moodle_url('/local/tekoaty/mylink.php');
+        $title = get_string('mylink:nav', 'local_tekoaty');
         if (method_exists($hook, 'add_menu_item')) {
             // Moodle 5.3 and later.
             $hook->add_menu_item(new \core_user\output\user_action_menu\link($url, $title));
@@ -130,7 +130,7 @@ class hook_callbacks {
 
         if (
             during_initial_install() || empty($CFG->enablemobilewebservice)
-            || !get_config('local_oksigeniaaty', 'openinappbar')
+            || !get_config('local_tekoaty', 'openinappbar')
         ) {
             return '';
         }
@@ -143,18 +143,18 @@ class hook_callbacks {
         }
         // Where the app is offered only to some cohorts, so is the bar: with a session and in one of them, which also leaves
         // out the sign-in page, where nobody is known yet.
-        if (trim((string) get_config('local_oksigeniaaty', 'selfservicecohorts')) !== '') {
-            require_once($CFG->dirroot . '/local/oksigeniaaty/lib.php');
-            if (!isloggedin() || isguestuser() || !local_oksigeniaaty_user_can_selfservice((int) $USER->id)) {
+        if (trim((string) get_config('local_tekoaty', 'selfservicecohorts')) !== '') {
+            require_once($CFG->dirroot . '/local/tekoaty/lib.php');
+            if (!isloggedin() || isguestuser() || !local_tekoaty_user_can_selfservice((int) $USER->id)) {
                 return '';
             }
         }
         $pageurl = $PAGE->has_set_url() ? $PAGE->url : new \moodle_url('/');
-        if (strpos($pageurl->get_path(), '/local/oksigeniaaty/') !== false) {
+        if (strpos($pageurl->get_path(), '/local/tekoaty/') !== false) {
             // The plugin's own pages are already about the app.
             return '';
         }
-        if (\local_oksigeniaaty\local\browserpages::matches($pageurl->out(false))) {
+        if (\local_tekoaty\local\browserpages::matches($pageurl->out(false))) {
             // Pages their plugin wants in the phone's browser (sharing, saving a file, a long video) stay there.
             return '';
         }
@@ -166,12 +166,12 @@ class hook_callbacks {
         $intent = 'intent://link=' . preg_replace('/#.*$/', '', $applink->out(false))
             . '#Intent;scheme=' . $scheme . ';package=' . $package . ';end';
 
-        $hideurl = new \moodle_url('/local/oksigeniaaty/bar.php', [
+        $hideurl = new \moodle_url('/local/tekoaty/bar.php', [
             'sesskey' => sesskey(),
             'returnurl' => $pageurl->out_as_local_url(false),
         ]);
 
-        return $OUTPUT->render_from_template('local_oksigeniaaty/openinapp_bar', [
+        return $OUTPUT->render_from_template('local_tekoaty/openinapp_bar', [
             'intenturl' => $intent,
             'hideurl' => $hideurl->out(false),
         ]);

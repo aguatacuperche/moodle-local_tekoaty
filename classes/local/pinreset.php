@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 use core_text;
 use core_user;
@@ -29,7 +29,7 @@ use stdClass;
  * an adult who entered with a child's code, gets a notice to the phone (the app, and WhatsApp or Telegram where Oksigenia
  * Marandu is set up) that leads to the link without carrying it.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -79,18 +79,18 @@ class pinreset {
      */
     public static function userids_by_phone(string $typed): array {
         if (
-            !class_exists('\local_oksigeniafamily\api') || !class_exists('\local_oksigeniafamily\local\phone')
+            !class_exists('\local_tekofamily\api') || !class_exists('\local_tekofamily\local\phone')
             || preg_match('/^[\d\s()+.\-]{6,}$/', $typed) !== 1
         ) {
             return [];
         }
-        $prefix = (string) get_config('local_oksigeniafamily', 'phoneprefix');
-        $phone = \local_oksigeniafamily\local\phone::normalise($typed, $prefix);
+        $prefix = (string) get_config('local_tekofamily', 'phoneprefix');
+        $phone = \local_tekofamily\local\phone::normalise($typed, $prefix);
         if ($phone === '') {
             return [];
         }
         $userids = [];
-        foreach (\local_oksigeniafamily\api::adults_by_phone($phone) as $adult) {
+        foreach (\local_tekofamily\api::adults_by_phone($phone) as $adult) {
             if (!empty($adult->userid)) {
                 $userids[(int) $adult->userid] = (int) $adult->userid;
             }
@@ -126,19 +126,19 @@ class pinreset {
 
         $lang = force_current_language($user->lang ?? '');
         $link = $openurl->out(false);
-        $subject = get_string('forgotpin:emailsubject', 'local_oksigeniaaty');
+        $subject = get_string('forgotpin:emailsubject', 'local_tekoaty');
 
         if (self::has_mailbox($user)) {
             $data = (object) ['name' => fullname($user), 'link' => $link];
-            $bodytext = get_string('forgotpin:emailbody', 'local_oksigeniaaty', $data);
+            $bodytext = get_string('forgotpin:emailbody', 'local_tekoaty', $data);
             $content = [
-                'hello' => get_string('issued:hello', 'local_oksigeniaaty', (object) ['firstname' => $user->firstname]),
-                'heading' => get_string('forgotpin:emailheading', 'local_oksigeniaaty'),
-                'lead' => [get_string('forgotpin:emaillead', 'local_oksigeniaaty')],
-                'button' => ['url' => $link, 'text' => get_string('forgotpin:emailbutton', 'local_oksigeniaaty')],
+                'hello' => get_string('issued:hello', 'local_tekoaty', (object) ['firstname' => $user->firstname]),
+                'heading' => get_string('forgotpin:emailheading', 'local_tekoaty'),
+                'lead' => [get_string('forgotpin:emaillead', 'local_tekoaty')],
+                'button' => ['url' => $link, 'text' => get_string('forgotpin:emailbutton', 'local_tekoaty')],
                 'after' => [],
-                'small' => [get_string('forgotpin:emailonce', 'local_oksigeniaaty')],
-                'why' => get_string('forgotpin:emailwhy', 'local_oksigeniaaty'),
+                'small' => [get_string('forgotpin:emailonce', 'local_tekoaty')],
+                'why' => get_string('forgotpin:emailwhy', 'local_tekoaty'),
             ];
             $html = linkmail::html((int) $user->id, $content);
             force_current_language($lang);
@@ -151,25 +151,25 @@ class pinreset {
         }
 
         $message = new \core\message\message();
-        $message->component = 'local_oksigeniaaty';
+        $message->component = 'local_tekoaty';
         $message->name = 'pinreset';
         $message->userfrom = core_user::get_noreply_user();
         $message->userto = $user;
         $message->subject = $subject;
-        $message->fullmessage = get_string('forgotpin:notice', 'local_oksigeniaaty');
+        $message->fullmessage = get_string('forgotpin:notice', 'local_tekoaty');
         $message->fullmessageformat = FORMAT_PLAIN;
         $message->fullmessagehtml = '';
-        $message->smallmessage = get_string('forgotpin:noticesmall', 'local_oksigeniaaty');
+        $message->smallmessage = get_string('forgotpin:noticesmall', 'local_tekoaty');
         $message->notification = 1;
         // From WhatsApp or Telegram, on an Android phone with the app, the page opens in the app, signed in.
-        $message->contexturl = \local_oksigeniaaty\api::app_link(
+        $message->contexturl = \local_tekoaty\api::app_link(
             (int) $user->id,
-            (new moodle_url('/local/oksigeniaaty/newpin.php'))->out(false)
+            (new moodle_url('/local/tekoaty/newpin.php'))->out(false)
         );
-        $message->contexturlname = get_string('forgotpin:emailbutton', 'local_oksigeniaaty');
+        $message->contexturlname = get_string('forgotpin:emailbutton', 'local_tekoaty');
         force_current_language($lang);
         // The app draws its own icon only beside notices of activities; anyone else's, it takes from the notice.
-        $message->customdata = ['notificationiconurl' => $OUTPUT->image_url('icon', 'local_oksigeniaaty')->out(false)];
+        $message->customdata = ['notificationiconurl' => $OUTPUT->image_url('icon', 'local_tekoaty')->out(false)];
         message_send($message);
         return 'notice';
     }

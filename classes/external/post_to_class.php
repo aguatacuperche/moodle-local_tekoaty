@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\external;
+namespace local_tekoaty\external;
 
 use core_external\external_api;
 use core_external\external_function_parameters;
@@ -30,7 +30,7 @@ require_once($CFG->dirroot . '/mod/forum/externallib.php');
  * Web service: a few plain words to everyone in a course, from the phone. They go to the course's announcements, with
  * Moodle's own rules on who may post, and leave at once rather than after the time for editing, as this has no editing.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

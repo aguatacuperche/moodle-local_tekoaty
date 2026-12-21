@@ -14,15 +14,15 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\task;
+namespace local_tekoaty\task;
 
-use local_oksigeniaaty\local\notices;
+use local_tekoaty\local\notices;
 
 /**
  * Closes the notices that asked something already done (see notices::settle()), so that they also leave the web's bell
  * of whoever does not open the app.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -33,7 +33,7 @@ class settle_notices extends \core\task\scheduled_task {
      * @return string
      */
     public function get_name() {
-        return get_string('task:settlenotices', 'local_oksigeniaaty');
+        return get_string('task:settlenotices', 'local_tekoaty');
     }
 
     /**

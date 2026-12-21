@@ -14,15 +14,15 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\task;
+namespace local_tekoaty\task;
 
-use local_oksigeniaaty\local\h5pinapp;
+use local_tekoaty\local\h5pinapp;
 
 /**
  * Keeps new and edited H5P content playable in the app (see h5pinapp): a teacher's new activity, or an embed whose
  * settings Moodle copies back when a teacher opens it.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -33,7 +33,7 @@ class h5p_in_app extends \core\task\scheduled_task {
      * @return string
      */
     public function get_name() {
-        return get_string('task:h5pinapp', 'local_oksigeniaaty');
+        return get_string('task:h5pinapp', 'local_tekoaty');
     }
 
     /**

@@ -20,7 +20,7 @@
  * The handler adds a home tab to the main menu (CoreMainMenuHomeDelegate). It renders a server template, so the home of
  * each site changes from its settings without a new app build, and it works in the official Moodle app too.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -28,10 +28,10 @@
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
-require_once($CFG->dirroot . '/local/oksigeniaaty/lib.php');
+require_once($CFG->dirroot . '/local/tekoaty/lib.php');
 
 $addons = [
-    'local_oksigeniaaty' => [
+    'local_tekoaty' => [
         'handlers' => [
             'home' => [
                 'delegate' => 'CoreMainMenuHomeDelegate',
@@ -47,8 +47,8 @@ $addons = [
                 // The official app does not apply the site's mobile CSS, but it does load a plugin's: the home's layout
                 // and colours, scoped to it, so it reads well in both apps. Not the look of the rest of the app.
                 'styles' => [
-                    'url' => $CFG->wwwroot . '/local/oksigeniaaty/styles_home.php',
-                    'version' => crc32(local_oksigeniaaty_appcss_version()),
+                    'url' => $CFG->wwwroot . '/local/tekoaty/styles_home.php',
+                    'version' => crc32(local_tekoaty_appcss_version()),
                 ],
             ],
             // "Your agenda on your phone": subscribe a calendar app to the user's Moodle calendar. In the user menu only.
@@ -88,10 +88,10 @@ $addons = [
             ],
         ],
         'lang' => [
-            ['home:tab', 'local_oksigeniaaty'],
-            ['calendarapp:title', 'local_oksigeniaaty'],
-            ['channels:title', 'local_oksigeniaaty'],
-            ['pluginname', 'local_oksigeniaaty'],
+            ['home:tab', 'local_tekoaty'],
+            ['calendarapp:title', 'local_tekoaty'],
+            ['channels:title', 'local_tekoaty'],
+            ['pluginname', 'local_tekoaty'],
         ],
     ],
 ];

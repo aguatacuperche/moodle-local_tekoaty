@@ -1,4 +1,4 @@
-# Oksigenia Aty (local_oksigeniaaty)
+# Aty (local_tekoaty)
 
 Per-site home screen and design for the Oksigenia Aty mobile app.
 
@@ -12,7 +12,7 @@ Oksigenia Aty is one app, published by Oksigenia SL, for the learning sites host
 
 ## Install
 
-Copy the plugin into `local/oksigeniaaty` of your Moodle and finish the upgrade from *Site administration*, or install the ZIP from *Site administration ▸ Plugins ▸ Install plugins*.
+Copy the plugin into `local/tekoaty` of your Moodle and finish the upgrade from *Site administration*, or install the ZIP from *Site administration ▸ Plugins ▸ Install plugins*.
 
 ## With the Aty app
 
@@ -48,7 +48,7 @@ Google Play lists Aty for ages 13 and up.
 
 A plugin can take part in the app's home, in the official Moodle app and in Oksigenia Aty, with functions in its `lib.php`:
 
-- `<component>_oksigeniaaty_home_cards(int $userid): array` adds a section of rows and a tile for that user, opening a
+- `<component>_tekoaty_home_cards(int $userid): array` adds a section of rows and a tile for that user, opening a
   page of the plugin in the app or an address. The fields are described in `classes/local/homecards.php`. A plugin the
   site turns off in the app (*Site administration ▸ Mobile app ▸ Mobile features*) shows no cards either. The home shows
   two rows of a card at most and, optionally:
@@ -59,19 +59,21 @@ A plugin can take part in the app's home, in the official Moodle app and in Oksi
   - on a row, `time` (true): its date has an hour that matters, shown big when the row is today's.
 
   Without them a card shows as before. The tile goes among the shortcuts, in "Also".
-- `<component>_oksigeniaaty_browser_pages(): array` lists the plugin's pages that work better in the phone's own browser
+- `<component>_tekoaty_browser_pages(): array` lists the plugin's pages that work better in the phone's own browser
   than inside the app (sharing, saving a file made on the page, a calendar file, a long video): paths from the site's
   root, a page or a folder ending in `/`. On them the "open in the app" bar does not show, and the home's rows, tiles
   and shortcuts that lead to them open them in the phone's browser.
-- `<component>_oksigeniaaty_user_brand(int $userid): ?array` gives a user their own name, colour, logo or picture, and tagline, where
+- `<component>_tekoaty_user_brand(int $userid): ?array` gives a user their own name, colour, logo or picture, and tagline, where
   several schools or libraries share a site.
 
-And `\local_oksigeniaaty\api::issue_link($userid, $days)` and `api::send_link($userid, $days)` make and send a one-time
+Until 21 December 2026 these functions were `<component>_oksigeniaaty_…`, and the plugin was `local_oksigeniaaty`: while the plugins move to their new names, Aty looks for both and calls each plugin once.
+
+And `\local_tekoaty\api::issue_link($userid, $days)` and `api::send_link($userid, $days)` make and send a one-time
 sign-in link to the app, for a plugin that registers people who have no password yet. When the centre gives an account
 to another person, `api::account_reassigned($userid)` takes off it everything of its former owner in the app: PIN, keys,
 place in a family (for an account the app made), tokens and phones.
 
-«Send the app» needs `local/oksigeniaaty:issuelink`, which no role has by default: give it to the roles you trust.
+«Send the app» needs `local/tekoaty:issuelink`, which no role has by default: give it to the roles you trust.
 
 With Oksigenia Tembiapo («Your work» on the dashboard), whoever may send the app gets a door to it with how many people
 have it, and the site's QR code at hand for whoever runs the site.
@@ -81,7 +83,7 @@ the canteen, the library): the urgent things waiting to be sorted out, six at mo
 each opening where it is sorted out, then a line with how many more; and a door into each service, with a dot when
 something of it is waiting, those with something waiting first, with the block's hidden services. Its «See all» opens
 the whole panel, fifty things at most, with each service's shortcuts. A plugin takes part through the block's own function,
-`<component>_oksigenia_work(int $userid): array`, and nothing else; its tile in "Also" gives way to its door.
+`<component>_teko_work(int $userid): array`, and nothing else; its tile in "Also" gives way to its door.
 
 ## Privacy
 

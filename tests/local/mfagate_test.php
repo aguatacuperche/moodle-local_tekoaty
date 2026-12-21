@@ -14,12 +14,12 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * The app's password form on a site with a second factor: refused, after the password, only to whoever must give one.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -74,9 +74,9 @@ final class mfagate_test extends \advanced_testcase {
         $sink->close();
 
         $this->assertSame('invalidlogin', $answer['errorcode']);
-        $this->assertStringContainsString('/local/oksigeniaaty/launch.php?k=', $answer[mfagate::FIELD]);
+        $this->assertStringContainsString('/local/tekoaty/launch.php?k=', $answer[mfagate::FIELD]);
         $this->assertNotEmpty($answer['error']);
-        $ours = array_filter($events, fn($e) => $e instanceof \local_oksigeniaaty\event\app_signin_needs_factor);
+        $ours = array_filter($events, fn($e) => $e instanceof \local_tekoaty\event\app_signin_needs_factor);
         $this->assertCount(1, $ours);
         $this->assertEquals($user->id, reset($ours)->relateduserid);
     }
@@ -102,7 +102,7 @@ final class mfagate_test extends \advanced_testcase {
         // With a factor to give, refused; with the gate off, the form again.
         $this->mfa(['email']);
         $this->assertTrue(mfagate::needs_factor($user));
-        set_config('mfagate', 0, 'local_oksigeniaaty');
+        set_config('mfagate', 0, 'local_tekoaty');
         $this->assertFalse(mfagate::enabled());
         $this->assertNull(mfagate::decide($user->username, self::PASSWORD));
     }
@@ -178,15 +178,15 @@ final class mfagate_test extends \advanced_testcase {
 
         mfagate::remember_launch(['service' => 'moodle_mobile_app', 'passport' => '561.45', 'urlscheme' => 'oksigeniaaty',
             'k' => 'never kept']);
-        \local_oksigeniaaty\hook_callbacks::after_user_passed_mfa(null);
-        $back = '/local/oksigeniaaty/launch.php?service=moodle_mobile_app&passport=561.45';
+        \local_tekoaty\hook_callbacks::after_user_passed_mfa(null);
+        $back = '/local/tekoaty/launch.php?service=moodle_mobile_app&passport=561.45';
         $this->assertStringContainsString($back, $SESSION->wantsurl);
         $this->assertStringNotContainsString('never', $SESSION->wantsurl);
         $this->assertTrue($SESSION->tool_mfa_has_been_redirected);
 
         // A way back to the launch page already there stays as it is.
-        $SESSION->wantsurl = (new \moodle_url('/local/oksigeniaaty/launch.php', ['passport' => 'other']))->out(false);
-        \local_oksigeniaaty\hook_callbacks::after_login_completed(null);
+        $SESSION->wantsurl = (new \moodle_url('/local/tekoaty/launch.php', ['passport' => 'other']))->out(false);
+        \local_tekoaty\hook_callbacks::after_login_completed(null);
         $this->assertStringContainsString('passport=other', $SESSION->wantsurl);
 
         mfagate::forget_launch();

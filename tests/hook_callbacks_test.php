@@ -14,15 +14,15 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty;
+namespace local_tekoaty;
 
 /**
  * Tests for the hook callbacks.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \local_oksigeniaaty\hook_callbacks
+ * @covers \local_tekoaty\hook_callbacks
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(hook_callbacks::class)]
 final class hook_callbacks_test extends \advanced_testcase {
@@ -52,7 +52,7 @@ final class hook_callbacks_test extends \advanced_testcase {
         $this->resetAfterTest();
         $PAGE->set_url('/my/');
         $PAGE->set_pagelayout('standard');
-        set_config('openinappbar', 1, 'local_oksigeniaaty');
+        set_config('openinappbar', 1, 'local_tekoaty');
         $android = 'Mozilla/5.0 (Linux; Android 16; Pixel 8) AppleWebKit/537.36 Chrome/130.0 Mobile Safari/537.36';
         \core_useragent::instance(true, $android);
 
@@ -65,7 +65,7 @@ final class hook_callbacks_test extends \advanced_testcase {
         $this->setUser(null);
         $this->assertNotSame('', hook_callbacks::openinapp_bar());
 
-        set_config('selfservicecohorts', (string) $cohort->id, 'local_oksigeniaaty');
+        set_config('selfservicecohorts', (string) $cohort->id, 'local_tekoaty');
         $this->assertSame('', hook_callbacks::openinapp_bar());
 
         $this->setUser($outside);
@@ -83,7 +83,7 @@ final class hook_callbacks_test extends \advanced_testcase {
      */
     public function test_link_mode_and_store(): void {
         global $CFG;
-        require_once($CFG->dirroot . '/local/oksigeniaaty/lib.php');
+        require_once($CFG->dirroot . '/local/tekoaty/lib.php');
         $phone = 'Mozilla/5.0 (Linux; Android 16; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 '
             . 'Mobile Safari/537.36';
         $iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1';
@@ -99,8 +99,8 @@ final class hook_callbacks_test extends \advanced_testcase {
         ];
         foreach ($expected as $useragent => [$mode, $store]) {
             \core_useragent::instance(true, $useragent);
-            $this->assertSame($mode, local_oksigeniaaty_link_mode(), $useragent);
-            $this->assertSame($store, local_oksigeniaaty_store_platform(), $useragent);
+            $this->assertSame($mode, local_tekoaty_link_mode(), $useragent);
+            $this->assertSame($store, local_tekoaty_store_platform(), $useragent);
         }
         \core_useragent::instance(true);
     }
@@ -110,24 +110,24 @@ final class hook_callbacks_test extends \advanced_testcase {
      */
     public function test_no_app_offered_on_iphone(): void {
         global $CFG;
-        require_once($CFG->dirroot . '/local/oksigeniaaty/lib.php');
+        require_once($CFG->dirroot . '/local/tekoaty/lib.php');
         $this->resetAfterTest();
         $iphone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 Mobile/15E148 Safari/604.1';
 
         \core_useragent::instance(true, $iphone);
         // Out of the box, the site offers the app in the App Store.
-        $this->assertSame('https://apps.apple.com/app/oksigenia-aty/id6833200207', get_config('local_oksigeniaaty', 'iosstoreurl'));
-        $this->assertFalse(local_oksigeniaaty_is_ios_without_app());
+        $this->assertSame('https://apps.apple.com/app/oksigenia-aty/id6833200207', get_config('local_tekoaty', 'iosstoreurl'));
+        $this->assertFalse(local_tekoaty_is_ios_without_app());
 
-        set_config('iosstoreurl', '', 'local_oksigeniaaty');
-        $this->assertTrue(local_oksigeniaaty_is_ios_without_app());
+        set_config('iosstoreurl', '', 'local_tekoaty');
+        $this->assertTrue(local_tekoaty_is_ios_without_app());
 
-        set_config('iosstoreurl', 'https://apps.apple.com/app/id1', 'local_oksigeniaaty');
-        $this->assertFalse(local_oksigeniaaty_is_ios_without_app());
+        set_config('iosstoreurl', 'https://apps.apple.com/app/id1', 'local_tekoaty');
+        $this->assertFalse(local_tekoaty_is_ios_without_app());
 
-        set_config('iosstoreurl', '', 'local_oksigeniaaty');
+        set_config('iosstoreurl', '', 'local_tekoaty');
         \core_useragent::instance(true, 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/130.0 Safari/537.36');
-        $this->assertFalse(local_oksigeniaaty_is_ios_without_app());
+        $this->assertFalse(local_tekoaty_is_ios_without_app());
 
         \core_useragent::instance(true);
     }
@@ -150,7 +150,7 @@ final class hook_callbacks_test extends \advanced_testcase {
         $this->assertSame('', hook_callbacks::openinapp_bar());
 
         // On, it opens the site's app: Moodle's own by default, Aty where the site points its mobile settings to it.
-        set_config('openinappbar', 1, 'local_oksigeniaaty');
+        set_config('openinappbar', 1, 'local_tekoaty');
         $page = 'intent://link=' . $CFG->wwwroot . '/course/view.php?id=2#Intent;';
         $this->assertStringContainsString(
             $page . 'scheme=moodlemobile;package=com.moodle.moodlemobile;end',
@@ -160,7 +160,7 @@ final class hook_callbacks_test extends \advanced_testcase {
         set_config('androidappid', 'com.oksigenia.aty', 'tool_mobile');
         $html = hook_callbacks::openinapp_bar();
         $this->assertStringContainsString($page . 'scheme=oksigeniaaty;package=com.oksigenia.aty;end', $html);
-        $this->assertStringContainsString('/local/oksigeniaaty/bar.php', $html);
+        $this->assertStringContainsString('/local/tekoaty/bar.php', $html);
 
         // The login page opens the site's home in the app.
         $PAGE = new \moodle_page();

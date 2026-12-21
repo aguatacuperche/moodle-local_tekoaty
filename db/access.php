@@ -15,34 +15,39 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Capabilities for local_oksigeniaaty.
+ * Capabilities for local_tekoaty.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 
+// Each capability takes the permissions of its old name (local/oksigeniaaty:…, until 21 December 2026) in every context,
+// when the site had it; otherwise, its archetypes.
 $capabilities = [
 
     // Issue an Aty sign-in link or QR for another user (self-service needs no capability). Sensitive: it lets the
     // holder hand someone a one-time link that logs that person into the app, so no role has it by default, not even
     // the manager's: the centre gives it to the roles it trusts (the office, librarians, canteen staff).
-    'local/oksigeniaaty:issuelink' => [
+    'local/tekoaty:issuelink' => [
+        'clonepermissionsfrom' => 'local/oksigeniaaty:issuelink',
         'riskbitmask' => RISK_PERSONAL | RISK_SPAM,
         'captype' => 'write',
         'contextlevel' => CONTEXT_SYSTEM,
         'archetypes' => [],
     ],
     // Propose an improvement of a tool, with a picture of its screen: where a tool shows the button, to every account.
-    'local/oksigeniaaty:propose' => [
+    'local/tekoaty:propose' => [
+        'clonepermissionsfrom' => 'local/oksigeniaaty:propose',
         'captype' => 'write',
         'contextlevel' => CONTEXT_SYSTEM,
         'archetypes' => ['user' => CAP_ALLOW],
     ],
     // Read the proposals and close them, besides the people chosen to receive them.
-    'local/oksigeniaaty:proposals' => [
+    'local/tekoaty:proposals' => [
+        'clonepermissionsfrom' => 'local/oksigeniaaty:proposals',
         'riskbitmask' => RISK_PERSONAL,
         'captype' => 'read',
         'contextlevel' => CONTEXT_SYSTEM,

@@ -19,7 +19,7 @@
  * That is the button of a notice, which did nothing, and a link in its text, which left for the phone's browser, where
  * the site asked to sign in again (6 December 2026).
  *
- * - A page a plugin wants in the phone's browser (`_oksigeniaaty_browser_pages()`) still goes there: the server puts
+ * - A page a plugin wants in the phone's browser (`_tekoaty_browser_pages()`) still goes there: the server puts
  *   their paths before this file, in `atyBrowserPaths`.
  * - The button of an e-mail (`go.php?to=…`) is opened as the page it leads to, so that page's own handler gets it.
  * - The pages that sign in to the app or lead to it are left alone.
@@ -31,10 +31,11 @@
 const that = this;
 const browserPaths = typeof atyBrowserPaths !== 'undefined' && Array.isArray(atyBrowserPaths) ? atyBrowserPaths : [];
 
-// The app hands the address relative to the site, from its root: «/local/oksigeniaeguahe/detalles.php?w=3».
-const toolPage = /^\/(?:local|blocks|mod|report|message\/output|mod\/assign\/submission)\/oksigenia[a-z0-9_]*(?:[/?#]|$)/;
-const notHere = /^\/local\/oksigeniaaty\/(?:open|launch|token|bar|family|forgotpin)\.php/;
-const mailButton = /^\/local\/oksigeniaaty\/go\.php/;
+// The app hands the address relative to the site, from its root: «/local/tekoeguahe/detalles.php?w=3». The plugins
+// changed their names from oksigenia… to teko… on 21 December 2026: links sent before keep the old ones.
+const toolPage = /^\/(?:local|blocks|mod|report|message\/output|mod\/assign\/submission)\/(?:oksigenia|teko)[a-z0-9_]*(?:[/?#]|$)/;
+const notHere = /^\/local\/(?:teko|oksigenia)aty\/(?:open|launch|token|bar|family|forgotpin)\.php/;
+const mailButton = /^\/local\/(?:teko|oksigenia)aty\/go\.php/;
 
 /**
  * The path of an address relative to the site, without its query or its fragment.
@@ -67,7 +68,7 @@ const whole = (site, url) => /^https?:\/\//i.test(url) ? url : site.getURL().rep
 class AtyOksigeniaPageLinks extends that.CoreContentLinksHandlerBase {
     constructor() {
         super();
-        this.name = 'local_oksigeniaaty_pages';
+        this.name = 'local_tekoaty_pages';
         this.pattern = toolPage;
         this.priority = -1;
     }

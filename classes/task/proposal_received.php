@@ -16,15 +16,15 @@
 
 // Copied from Oksigenia Marandu by kit/proponer of hq: do not edit it here.
 
-namespace local_oksigeniaaty\task;
+namespace local_tekoaty\task;
 
-use local_oksigeniaaty\local\proposals;
+use local_tekoaty\local\proposals;
 
 /**
  * A suggestion that just came: its line and its tool by the text generation of the site, if there is one, and, when
  * something does not work, the notice to the people who receive them now (an idea waits for the summary of the day).
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

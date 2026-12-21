@@ -14,14 +14,14 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
-use local_oksigeniaaty\task\h5p_in_app;
+use local_tekoaty\task\h5p_in_app;
 
 /**
  * H5P content made playable in the app.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -92,7 +92,7 @@ final class h5pinapp_test extends \advanced_testcase {
     public function test_undo(): void {
         global $CFG, $DB;
         $this->resetAfterTest();
-        require_once($CFG->dirroot . '/local/oksigeniaaty/lib.php');
+        require_once($CFG->dirroot . '/local/tekoaty/lib.php');
 
         $ids = $this->contents([15, 3, 14, 13]);
         $this->setAdminUser();
@@ -101,22 +101,22 @@ final class h5pinapp_test extends \advanced_testcase {
 
         $this->assertSame(2, h5pinapp::apply());
         $this->assertSame(0, h5pinapp::apply());
-        $this->assertSame(3, $DB->count_records('local_oksigeniaaty_h5pdl'));
+        $this->assertSame(3, $DB->count_records('local_tekoaty_h5pdl'));
         // Since then, a teacher shows the bar of the second one.
         $DB->set_field('h5p', 'displayoptions', 0, ['id' => $ids[3]]);
 
-        set_config('h5pinapp', '0', 'local_oksigeniaaty');
-        local_oksigeniaaty_h5pinapp_changed();
+        set_config('h5pinapp', '0', 'local_tekoaty');
+        local_tekoaty_h5pinapp_changed();
         $this->assertEquals(15, $DB->get_field('h5p', 'displayoptions', ['id' => $ids[15]]));
         $this->assertEquals(0, $DB->get_field('h5p', 'displayoptions', ['id' => $ids[3]]));
         $this->assertEquals(14, $DB->get_field('h5p', 'displayoptions', ['id' => $ids[14]]));
         $this->assertEquals(13, $DB->get_field('h5p', 'displayoptions', ['id' => $ids[13]]));
         $this->assertEquals(15, $DB->get_field('h5pactivity', 'displayoptions', ['id' => $activity->id]));
-        $this->assertSame(0, $DB->count_records('local_oksigeniaaty_h5pdl'));
+        $this->assertSame(0, $DB->count_records('local_tekoaty_h5pdl'));
 
         // On again, the same as the first time.
-        set_config('h5pinapp', '1', 'local_oksigeniaaty');
-        local_oksigeniaaty_h5pinapp_changed();
+        set_config('h5pinapp', '1', 'local_tekoaty');
+        local_tekoaty_h5pinapp_changed();
         $this->assertEquals(13, $DB->get_field('h5p', 'displayoptions', ['id' => $ids[15]]));
         $this->assertEquals(13, $DB->get_field('h5pactivity', 'displayoptions', ['id' => $activity->id]));
     }
@@ -132,7 +132,7 @@ final class h5pinapp_test extends \advanced_testcase {
         $ids = $this->contents([13, 1, 15, 12]);
         h5pinapp::adopt();
         h5pinapp::adopt();
-        $this->assertSame(2, $DB->count_records('local_oksigeniaaty_h5pdl'));
+        $this->assertSame(2, $DB->count_records('local_tekoaty_h5pdl'));
         $this->assertSame(2, h5pinapp::undo());
         $this->assertEquals(15, $DB->get_field('h5p', 'displayoptions', ['id' => $ids[13]]));
         $this->assertEquals(3, $DB->get_field('h5p', 'displayoptions', ['id' => $ids[1]]));
@@ -176,12 +176,12 @@ final class h5pinapp_test extends \advanced_testcase {
         $ids = $this->contents([15]);
         $task = new h5p_in_app();
 
-        set_config('h5pinapp', '0', 'local_oksigeniaaty');
+        set_config('h5pinapp', '0', 'local_tekoaty');
         $this->assertFalse(h5pinapp::enabled());
         $task->execute();
         $this->assertEquals(15, $DB->get_field('h5p', 'displayoptions', ['id' => $ids[15]]));
 
-        unset_config('h5pinapp', 'local_oksigeniaaty');
+        unset_config('h5pinapp', 'local_tekoaty');
         $this->assertTrue(h5pinapp::enabled());
         $this->expectOutputRegex('/playable in the app: 1\./');
         $task->execute();

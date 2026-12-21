@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * The door of the app in «Your work», the dashboard block of the Oksigenia plugins: for whoever may send people their way
@@ -22,13 +22,13 @@ namespace local_oksigeniaaty\local;
  *
  * It runs on every load of the dashboard, so the figure is kept for a minute; it is the same for everybody.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class work {
     /** The plugin. */
-    private const COMPONENT = 'local_oksigeniaaty';
+    private const COMPONENT = 'local_tekoaty';
 
     /**
      * The door of a person.
@@ -39,7 +39,7 @@ class work {
      */
     public static function for_user(int $userid, bool $keep = true): array {
         $system = \context_system::instance();
-        if (!has_capability('local/oksigeniaaty:issuelink', $system, $userid)) {
+        if (!has_capability('local/tekoaty:issuelink', $system, $userid)) {
             return [];
         }
 
@@ -47,13 +47,13 @@ class work {
         $actions = [];
         if (has_capability('moodle/site:config', $system, $userid)) {
             $actions[] = ['label' => get_string('work:qr', self::COMPONENT),
-                'url' => (new \moodle_url('/local/oksigeniaaty/centreqr.php'))->out(false)];
+                'url' => (new \moodle_url('/local/tekoaty/centreqr.php'))->out(false)];
         }
 
         return [[
             'key' => self::COMPONENT,
             'title' => get_string('work:title', self::COMPONENT),
-            'url' => (new \moodle_url('/local/oksigeniaaty/sendapp.php'))->out(false),
+            'url' => (new \moodle_url('/local/tekoaty/sendapp.php'))->out(false),
             'status' => get_string('work:status' . ($people === 1 ? ':one' : ''), self::COMPONENT, $people),
             'alerts' => [],
             'actions' => $actions,

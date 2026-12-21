@@ -14,15 +14,15 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\external;
+namespace local_tekoaty\external;
 
 /**
  * Tests for the token renewal web service.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \local_oksigeniaaty\external\renew
+ * @covers \local_tekoaty\external\renew
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(renew::class)]
 final class renew_test extends \advanced_testcase {
@@ -55,7 +55,7 @@ final class renew_test extends \advanced_testcase {
 
         $user = $this->getDataGenerator()->create_user();
         $this->setUser($user);
-        \local_oksigeniaaty\local\pin::set((int) $user->id, '4826');
+        \local_tekoaty\local\pin::set((int) $user->id, '4826');
         $token = self::token();
         $expiry = time() + DAYSECS;
         $DB->set_field('external_tokens', 'validuntil', $expiry, ['id' => $token->id]);

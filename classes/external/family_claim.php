@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\external;
+namespace local_tekoaty\external;
 
 use core_external\external_api;
 use core_external\external_function_parameters;
@@ -25,7 +25,7 @@ use core_external\external_value;
  * Web service: another child's code, typed in the app by an adult who is already in. It joins them to the same account, which
  * only someone signed in can ask for: here the person is known, so no one else's family is at stake.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -55,19 +55,19 @@ class family_claim extends external_api {
 
         $params = self::validate_parameters(self::execute_parameters(), ['code' => $code]);
         self::validate_context(\context_system::instance());
-        if (!class_exists(\local_oksigeniafamily\api::class) || !\local_oksigeniafamily\api::is_available()) {
-            throw new \moodle_exception('family:notavailable', 'local_oksigeniaaty');
+        if (!class_exists(\local_tekofamily\api::class) || !\local_tekofamily\api::is_available()) {
+            throw new \moodle_exception('family:notavailable', 'local_tekoaty');
         }
 
-        $cache = \cache::make('local_oksigeniafamily', 'claimattempts');
+        $cache = \cache::make('local_tekofamily', 'claimattempts');
         $key = 'aty' . (int) $USER->id;
         $tries = (int) $cache->get($key);
         if ($tries >= self::MAX_TRIES) {
-            throw new \moodle_exception('family:toomany', 'local_oksigeniaaty');
+            throw new \moodle_exception('family:toomany', 'local_tekoaty');
         }
 
         try {
-            $done = \local_oksigeniafamily\api::claim($params['code'], [
+            $done = \local_tekofamily\api::claim($params['code'], [
                 'userid' => (int) $USER->id,
                 'firstname' => $USER->firstname,
                 'lastname' => $USER->lastname,

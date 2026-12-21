@@ -21,14 +21,14 @@
  *
  * Unlike tool_mobile's page, it works whatever the site's type of login in the app, so the app's own form and the
  * sign-in links stay for everyone else. It arrives with a key when token.php has just checked the password
- * (local_oksigeniaaty\local\mfagate): the key does the password step, so the person only gives the second factor.
+ * (local_tekoaty\local\mfagate): the key does the password step, so the person only gives the second factor.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use local_oksigeniaaty\local\mfagate;
+use local_tekoaty\local\mfagate;
 
 require(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/authlib.php');
@@ -39,7 +39,7 @@ $urlscheme = optional_param('urlscheme', '', PARAM_NOTAGS);
 $key = optional_param('k', '', PARAM_ALPHANUM);
 
 if (empty($CFG->enablewebservices) || empty($CFG->enablemobilewebservice)) {
-    throw new moodle_exception('mobilenotenabled', 'local_oksigeniaaty');
+    throw new moodle_exception('mobilenotenabled', 'local_tekoaty');
 }
 $service = $DB->get_record('external_services', ['shortname' => $serviceshortname, 'enabled' => 1]);
 if (!$service || $serviceshortname !== MOODLE_OFFICIAL_MOBILE_SERVICE) {
@@ -49,11 +49,11 @@ if (!$service || $serviceshortname !== MOODLE_OFFICIAL_MOBILE_SERVICE) {
 // person's token to another app on their phone.
 $scheme = (string) get_config('tool_mobile', 'forcedurlscheme');
 if ($scheme === '' || !preg_match('/^[a-zA-Z][a-zA-Z0-9-\+\.]*$/', $scheme)) {
-    throw new moodle_exception('launch:noscheme', 'local_oksigeniaaty');
+    throw new moodle_exception('launch:noscheme', 'local_tekoaty');
 }
 
 $params = ['service' => $serviceshortname, 'passport' => $passport, 'urlscheme' => $urlscheme];
-$self = new moodle_url('/local/oksigeniaaty/launch.php', $params);
+$self = new moodle_url('/local/tekoaty/launch.php', $params);
 // The site's policies, on a first sign-in, forget the way back: the cookie keeps it (hook_callbacks).
 mfagate::remember_launch($params);
 
@@ -79,7 +79,7 @@ $PAGE->set_url($self);
 require_login(0, false);
 core_user::require_active_user($USER);
 if (isguestuser() || \core\session\manager::is_loggedinas()) {
-    throw new moodle_exception('signinfailed', 'local_oksigeniaaty');
+    throw new moodle_exception('signinfailed', 'local_tekoaty');
 }
 
 $timenow = time();

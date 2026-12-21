@@ -2,11 +2,11 @@
 
 ## Reporting a vulnerability
 
-If you find a security issue in `local_oksigeniaaty`, **do not open a public GitHub issue**. Use one of these
+If you find a security issue in `local_tekoaty`, **do not open a public GitHub issue**. Use one of these
 instead:
 
 1. **GitHub private vulnerability reporting** (preferred):
-   <https://github.com/OksigeniaSL/moodle-local_oksigeniaaty/security/advisories/new>
+   <https://github.com/OksigeniaSL/moodle-local_tekoaty/security/advisories/new>
 2. **Email**: `dev@oksigenia.cc` (PGP key
    [fingerprint `4D0E 67BD 1935 3CE2 A8E8  267F 8290 9111 546B AD97`](https://oksigenia.com/contacto_publickey.asc)).
 

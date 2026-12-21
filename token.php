@@ -19,7 +19,7 @@
  *
  * Returns JSON: what local\tokenexchange answers (the token on success, a PIN to ask for, or an error).
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -39,4 +39,4 @@ header('Cache-Control: no-store');
 
 // The key must be POSTed over HTTPS, so it never lands in access logs or travels in the clear.
 $securepost = ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && is_https();
-echo json_encode(\local_oksigeniaaty\local\tokenexchange::respond($keyvalue, $pin, $securepost));
+echo json_encode(\local_tekoaty\local\tokenexchange::respond($keyvalue, $pin, $securepost));

@@ -14,16 +14,16 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * The door of the app in «Your work»: who gets it and its figure.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @category   test
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaaty\local\work
+ * @covers     \local_tekoaty\local\work
  */
 final class work_test extends \advanced_testcase {
     /**
@@ -39,7 +39,7 @@ final class work_test extends \advanced_testcase {
         $generator->role_assign($DB->get_field('role', 'id', ['shortname' => 'manager']), $manager->id);
         $sender = $generator->create_user();
         $roleid = $generator->create_role();
-        assign_capability('local/oksigeniaaty:issuelink', CAP_ALLOW, $roleid, \context_system::instance()->id, true);
+        assign_capability('local/tekoaty:issuelink', CAP_ALLOW, $roleid, \context_system::instance()->id, true);
         $generator->role_assign($roleid, $sender->id);
         set_config('androidappid', 'com.oksigenia.aty', 'tool_mobile');
 
@@ -58,9 +58,9 @@ final class work_test extends \advanced_testcase {
 
         $doors = work::for_user((int) $sender->id, false);
         $this->assertCount(1, $doors);
-        $this->assertSame('local_oksigeniaaty', $doors[0]['key']);
+        $this->assertSame('local_tekoaty', $doors[0]['key']);
         $this->assertSame('Mobile app', $doors[0]['title']);
-        $this->assertStringContainsString('/local/oksigeniaaty/sendapp.php', $doors[0]['url']);
+        $this->assertStringContainsString('/local/tekoaty/sendapp.php', $doors[0]['url']);
         $this->assertSame('1 person with the app', $doors[0]['status']);
         $this->assertSame([], $doors[0]['alerts']);
         // Whoever does not run the site: no QR code.

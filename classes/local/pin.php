@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * The per-user PIN that backs passwordless sign-in: a convenient second factor.
@@ -26,13 +26,13 @@ namespace local_oksigeniaaty\local;
  * It lives in its own table, never in user preferences, so the hash is not reachable through the web service that
  * returns a user's preferences.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class pin {
     /** @var string The table holding the per-user PIN. */
-    const TABLE = 'local_oksigeniaaty_pin';
+    const TABLE = 'local_tekoaty_pin';
 
     /** @var int Minimum PIN length. */
     const MINLEN = 4;
@@ -70,7 +70,7 @@ class pin {
         global $DB;
 
         if (!preg_match('/^\d{' . self::MINLEN . ',' . self::MAXLEN . '}$/', $pin)) {
-            throw new \moodle_exception('pininvalid', 'local_oksigeniaaty');
+            throw new \moodle_exception('pininvalid', 'local_tekoaty');
         }
 
         $now = time();
@@ -120,7 +120,7 @@ class pin {
     public static function verify(int $userid, string $pin): bool {
         // One try at a time per user: tries sent all at once would otherwise each read the count before any of them
         // wrote it, and many more than the limit would be checked. A try that cannot wait its turn is not checked.
-        $lock = \core\lock\lock_config::get_lock_factory('local_oksigeniaaty_pin')->get_lock('pin' . $userid, 5);
+        $lock = \core\lock\lock_config::get_lock_factory('local_tekoaty_pin')->get_lock('pin' . $userid, 5);
         if (!$lock) {
             return false;
         }
@@ -167,9 +167,9 @@ class pin {
         $DB->update_record(self::TABLE, $record);
 
         $event = ['context' => \context_system::instance(), 'relateduserid' => $userid];
-        \local_oksigeniaaty\event\pin_failed::create($event)->trigger();
+        \local_tekoaty\event\pin_failed::create($event)->trigger();
         if ($locks) {
-            \local_oksigeniaaty\event\pin_locked::create($event)->trigger();
+            \local_tekoaty\event\pin_locked::create($event)->trigger();
         }
 
         return false;

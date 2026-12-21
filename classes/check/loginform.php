@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\check;
+namespace local_tekoaty\check;
 
 use core\check\check;
 use core\check\result;
@@ -27,7 +27,7 @@ use core\check\result;
  * core setting off and the theme's switch on, people with a manual account log in on the web and cannot in the app,
  * which only offers the identity providers.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -38,7 +38,7 @@ class loginform extends check {
      * @return string
      */
     public function get_name(): string {
-        return get_string('check:loginform', 'local_oksigeniaaty');
+        return get_string('check:loginform', 'local_tekoaty');
     }
 
     /**
@@ -63,16 +63,16 @@ class loginform extends check {
 
         // The same value tool_mobile sends to the app.
         if ((int) get_config('core', 'showloginform') !== 0) {
-            return new result(result::OK, get_string('check:loginform_same', 'local_oksigeniaaty'));
+            return new result(result::OK, get_string('check:loginform_same', 'local_tekoaty'));
         }
 
         $theme = self::form_theme($CFG->theme);
         if ($theme === null) {
-            return new result(result::OK, get_string('check:loginform_hidden', 'local_oksigeniaaty'));
+            return new result(result::OK, get_string('check:loginform_hidden', 'local_tekoaty'));
         }
 
         $sm = get_string_manager();
-        return new result(result::WARNING, get_string('check:loginform_differs', 'local_oksigeniaaty', [
+        return new result(result::WARNING, get_string('check:loginform_differs', 'local_tekoaty', [
             'theme' => $sm->string_exists('pluginname', 'theme_' . $theme) ? get_string('pluginname', 'theme_' . $theme) : $theme,
             'setting' => get_string('showloginform', 'core_auth'),
         ]));

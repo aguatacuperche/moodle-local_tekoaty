@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 }}
 {{!
-    @template local_oksigeniaaty/mobile_compose
+    @template local_tekoaty/mobile_compose
 
     "Write to a course", in the app: a course, a title and a few words, which go to its announcements.
 
@@ -55,7 +55,7 @@
             <ion-textarea label="{{messagelabel}}" labelPlacement="stacked" rows="6" [(ngModel)]="CONTENT_OTHERDATA.message"></ion-textarea>
         </ion-item>
     </ion-list>
-    <ion-button expand="block" class="ion-margin-top" core-site-plugins-call-ws name="local_oksigeniaaty_post_to_class"
+    <ion-button expand="block" class="ion-margin-top" core-site-plugins-call-ws name="local_tekoaty_post_to_class"
         [params]="{forumid: CONTENT_OTHERDATA.forumid, subject: CONTENT_OTHERDATA.subject, message: CONTENT_OTHERDATA.message}"
         [preSets]="{getFromCache: 0, saveToCache: 0}"
         confirmMessage="{{confirm}}" successMessage="{{sent}}" goBackOnSuccess="true"

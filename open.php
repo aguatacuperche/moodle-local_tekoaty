@@ -20,7 +20,7 @@
  * Public, pre-login and self-contained (it runs before the user is signed in). It does not consume the key; the app
  * does that when it calls token.php. Reloading it is safe.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -28,56 +28,56 @@
 define('NO_MOODLE_COOKIES', true);
 
 require(__DIR__ . '/../../config.php');
-require_once($CFG->dirroot . '/local/oksigeniaaty/lib.php');
+require_once($CFG->dirroot . '/local/tekoaty/lib.php');
 
 $keyvalue = required_param('key', PARAM_ALPHANUMEXT);
 
-$live = \local_oksigeniaaty\local\loginkey::is_live($keyvalue);
+$live = \local_tekoaty\local\loginkey::is_live($keyvalue);
 // Base64url (no +, / or padding) so the payload never needs URL-encoding and is not corrupted by the app's trailing-slash trim.
 $payload = rtrim(strtr(base64_encode($CFG->wwwroot . ':::' . $keyvalue), '+/', '-_'), '=');
 $appurl = 'oksigeniaaty://atylogin=' . $payload;
 
-$androidurl = trim((string) get_config('local_oksigeniaaty', 'androidstoreurl'));
-$iosurl = trim((string) get_config('local_oksigeniaaty', 'iosstoreurl'));
+$androidurl = trim((string) get_config('local_tekoaty', 'androidstoreurl'));
+$iosurl = trim((string) get_config('local_tekoaty', 'iosstoreurl'));
 
-$title = s(get_string('open:title', 'local_oksigeniaaty'));
+$title = s(get_string('open:title', 'local_tekoaty'));
 $head = '';
 
-if ($live && local_oksigeniaaty_is_ios_without_app()) {
+if ($live && local_tekoaty_is_ios_without_app()) {
     // No app to open or to install: the way on is the browser, and the key stays good for an Android phone.
-    $noios = s(get_string('noios', 'local_oksigeniaaty'));
+    $noios = s(get_string('noios', 'local_tekoaty'));
     $siteurl = s($CFG->wwwroot);
-    $gotosite = s(get_string('open:gotosite', 'local_oksigeniaaty'));
+    $gotosite = s(get_string('open:gotosite', 'local_tekoaty'));
     $body = <<<HTML
     <h1>$title</h1>
     <p>$noios</p>
     <a class="btn" href="$siteurl">$gotosite</a>
 HTML;
 } else if ($live) {
-    $opening = s(get_string('open:opening', 'local_oksigeniaaty'));
-    $openbtn = s(get_string('open:openbtn', 'local_oksigeniaaty'));
-    $noapp = s(get_string('open:noapp', 'local_oksigeniaaty'));
+    $opening = s(get_string('open:opening', 'local_tekoaty'));
+    $openbtn = s(get_string('open:openbtn', 'local_tekoaty'));
+    $noapp = s(get_string('open:noapp', 'local_tekoaty'));
 
     // Only the store of this phone; both when it cannot be told, the App Store first, as Apple asks wherever both are offered.
-    $platform = local_oksigeniaaty_store_platform();
+    $platform = local_tekoaty_store_platform();
     $iosurl = $platform === 'android' ? '' : $iosurl;
     $androidurl = $platform === 'ios' ? '' : $androidurl;
     $storelinks = '';
     if ($iosurl !== '') {
-        $storelinks .= '<a href="' . s($iosurl) . '">' . s(get_string('open:ios', 'local_oksigeniaaty')) . '</a>';
+        $storelinks .= '<a href="' . s($iosurl) . '">' . s(get_string('open:ios', 'local_tekoaty')) . '</a>';
     }
     if ($androidurl !== '') {
-        $storelinks .= '<a href="' . s($androidurl) . '">' . s(get_string('open:android', 'local_oksigeniaaty')) . '</a>';
+        $storelinks .= '<a href="' . s($androidurl) . '">' . s(get_string('open:android', 'local_tekoaty')) . '</a>';
     }
 
     if ($platform === 'android') {
         // People tap the button before they have the app. Android opens it if it is there and goes to Google Play if not,
         // and the store hands the sign-in on to the app it installs.
-        $link = \local_oksigeniaaty\api::login_intent($payload, $androidurl);
+        $link = \local_tekoaty\api::login_intent($payload, $androidurl);
         $linkattr = s($link);
         $linkjs = json_encode($link);
         $once = json_encode('atyopen:' . substr($keyvalue, 0, 12));
-        $note = s(get_string('open:androidnote', 'local_oksigeniaaty'));
+        $note = s(get_string('open:androidnote', 'local_tekoaty'));
         // Opened by itself only once: coming back from Google Play would otherwise send them there again.
         $body = <<<HTML
     <h1>$title</h1>
@@ -105,8 +105,8 @@ HTML;
         if (preg_match('~/id(\d+)~', $iosurl, $found)) {
             $head = '<meta name="apple-itunes-app" content="' . s('app-id=' . $found[1] . ', app-argument=' . $appurl) . '">';
         }
-        $install = s(get_string('open:installfirst', 'local_oksigeniaaty'));
-        $thenopen = s(get_string('open:thenopen', 'local_oksigeniaaty'));
+        $install = s(get_string('open:installfirst', 'local_tekoaty'));
+        $thenopen = s(get_string('open:thenopen', 'local_tekoaty'));
         $appurlattr = s($appurl);
         $body = <<<HTML
     <h1>$title</h1>
@@ -132,11 +132,11 @@ HTML;
 HTML;
     }
 } else {
-    $expired = s(get_string('open:expired', 'local_oksigeniaaty'));
+    $expired = s(get_string('open:expired', 'local_tekoaty'));
     $body = <<<HTML
     <h1>$title</h1>
     <p>$expired</p>
 HTML;
 }
 
-\local_oksigeniaaty\local\bridgepage::output($title, $body, $head);
+\local_tekoaty\local\bridgepage::output($title, $body, $head);

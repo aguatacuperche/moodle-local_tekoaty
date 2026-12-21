@@ -14,23 +14,23 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
-use local_oksigeniaaty\event\pin_cleared;
-use local_oksigeniaaty\output;
+use local_tekoaty\event\pin_cleared;
+use local_tekoaty\output;
 
 /**
  * «Send the app»: who the person looking may reach, the cards of the courses under way, sending and clearing a PIN.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @category   test
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaaty\local\sendapp
- * @covers     \local_oksigeniaaty\output\sendapp
+ * @covers     \local_tekoaty\local\sendapp
+ * @covers     \local_tekoaty\output\sendapp
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(sendapp::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_oksigeniaaty\output\sendapp::class)]
+#[\PHPUnit\Framework\Attributes\CoversClass(\local_tekoaty\output\sendapp::class)]
 final class sendapp_test extends \advanced_testcase {
     /**
      * The app on, as on a hosted site.
@@ -171,9 +171,9 @@ final class sendapp_test extends \advanced_testcase {
         $generator->create_group_member(['groupid' => $mine->id, 'userid' => $ana->id]);
         $generator->create_group_member(['groupid' => $theirs->id, 'userid' => $leo->id]);
         pin::set((int) $leo->id, '482915');
-        $PAGE->set_url(new \moodle_url('/local/oksigeniaaty/sendapp.php'));
+        $PAGE->set_url(new \moodle_url('/local/tekoaty/sendapp.php'));
         $output = $PAGE->get_renderer('core');
-        $here = new \moodle_url('/local/oksigeniaaty/sendapp.php', ['courseid' => $course->id]);
+        $here = new \moodle_url('/local/tekoaty/sendapp.php', ['courseid' => $course->id]);
         $this->setUser($teacher);
 
         $this->assertSame([(int) $mine->id], sendapp::own_groups(get_course($course->id)));
@@ -196,7 +196,7 @@ final class sendapp_test extends \advanced_testcase {
         $generator->create_group_member(['groupid' => $also->id, 'userid' => $teacher->id]);
         $page = (new output\sendapp($view, linkroster::rows($view->users), $here))->export_for_template($output);
         $names = array_column($page['chosen']['groups'], 'name');
-        $this->assertSame([get_string('sendapp:owngroups', 'local_oksigeniaaty'), 'Grupo A', 'Grupo C'], $names);
+        $this->assertSame([get_string('sendapp:owngroups', 'local_tekoaty'), 'Grupo A', 'Grupo C'], $names);
 
         // Whoever may see all the groups sees everybody, and may clear Leo's PIN.
         $head = $generator->create_user();
@@ -396,13 +396,13 @@ final class sendapp_test extends \advanced_testcase {
         pin::set((int) $first['user']->id, '482915');
         pin::set((int) $second['user']->id, '305118');
         $this->setAdminUser();
-        $PAGE->set_url(new \moodle_url('/local/oksigeniaaty/sendapp.php'));
+        $PAGE->set_url(new \moodle_url('/local/tekoaty/sendapp.php'));
         $output = $PAGE->get_renderer('core');
-        $here = new \moodle_url('/local/oksigeniaaty/sendapp.php', ['courseid' => $course->id]);
+        $here = new \moodle_url('/local/tekoaty/sendapp.php', ['courseid' => $course->id]);
         $view = sendapp::audience((int) $course->id, 0, 0, '');
         $rows = linkroster::rows($view->users);
 
-        $page = (new \local_oksigeniaaty\output\sendapp($view, $rows, $here))->export_for_template($output);
+        $page = (new \local_tekoaty\output\sendapp($view, $rows, $here))->export_for_template($output);
         $chosen = $page['chosen'];
         $this->assertSame('Inglés B1', $chosen['name']);
         $this->assertFalse($chosen['hasphones']);
@@ -418,13 +418,13 @@ final class sendapp_test extends \advanced_testcase {
         $this->assertTrue($list['rows'][0]['haspin']);
         $this->assertFalse($list['rows'][1]['haspin']);
 
-        $html = $output->render_from_template('local_oksigeniaaty/sendapp', $page);
+        $html = $output->render_from_template('local_tekoaty/sendapp', $page);
         $this->assertStringContainsString('name="resetpin"', $html);
         $this->assertStringContainsString('name="confirm"', $html);
-        $this->assertStringContainsString('<details class="local-oksigeniaaty-send-all" data-oks-anchor="sendapp.sendall">', $html);
+        $this->assertStringContainsString('<details class="local-tekoaty-send-all" data-oks-anchor="sendapp.sendall">', $html);
         $this->assertStringNotContainsString('name="mode"', $html);
 
-        $whole = (new \local_oksigeniaaty\output\sendapp($view, $rows, $here, linkroster::WAITING))->export_for_template($output);
+        $whole = (new \local_tekoaty\output\sendapp($view, $rows, $here, linkroster::WAITING))->export_for_template($output);
         $this->assertCount($count, $whole['chosen']['lists'][0]['rows']);
         $this->assertFalse($whole['chosen']['lists'][0]['more']);
     }
@@ -443,17 +443,17 @@ final class sendapp_test extends \advanced_testcase {
         $generator->enrol_user($teacher->id, $course->id, 'editingteacher');
         $generator->create_user(['firstname' => 'Alemán', 'lastname' => 'Persona']);
         $this->setUser($teacher);
-        $PAGE->set_url(new \moodle_url('/local/oksigeniaaty/sendapp.php'));
+        $PAGE->set_url(new \moodle_url('/local/tekoaty/sendapp.php'));
         $output = $PAGE->get_renderer('core');
-        $here = new \moodle_url('/local/oksigeniaaty/sendapp.php');
+        $here = new \moodle_url('/local/tekoaty/sendapp.php');
 
-        $home = (new \local_oksigeniaaty\output\sendapp(sendapp::audience(0, 0, 0, ''), [], $here))->export_for_template($output);
+        $home = (new \local_tekoaty\output\sendapp(sendapp::audience(0, 0, 0, ''), [], $here))->export_for_template($output);
         $this->assertSame(['Alemán A1'], array_column($home['courses'], 'name'));
         $this->assertFalse($home['hascohorts']);
-        $this->assertSame(get_string('sendapp:searchhintcourses', 'local_oksigeniaaty'), $home['searchhint']);
+        $this->assertSame(get_string('sendapp:searchhintcourses', 'local_tekoaty'), $home['searchhint']);
 
         $view = sendapp::audience(0, 0, 0, 'Alemán');
-        $found = (new \local_oksigeniaaty\output\sendapp($view, linkroster::rows($view->users), $here))
+        $found = (new \local_tekoaty\output\sendapp($view, linkroster::rows($view->users), $here))
             ->export_for_template($output);
         $this->assertSame(['Alemán A1'], array_column($found['rescourses'], 'name'));
         $this->assertFalse($found['hasrescohorts']);

@@ -14,13 +14,13 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\event;
+namespace local_tekoaty\event;
 
 /**
  * Someone typed the right password in the app's own form, and the site asks them for a second factor: the app was sent
  * to the site's sign-in instead of getting a token.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -39,7 +39,7 @@ class app_signin_needs_factor extends \core\event\base {
      * @return string
      */
     public static function get_name() {
-        return get_string('event:appsigninneedsfactor', 'local_oksigeniaaty');
+        return get_string('event:appsigninneedsfactor', 'local_tekoaty');
     }
 
     /**

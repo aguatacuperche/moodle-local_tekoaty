@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 }}
 {{!
-    @template local_oksigeniaaty/mobile_channels
+    @template local_tekoaty/mobile_channels
 
     "Where to get your notices", in the app's user menu: the places the site can reach someone, and a button to connect each
     one they do not use yet.
@@ -45,13 +45,13 @@
                 <span class="aty-event-name">{{name}}</span>
                 {{#detail}}<span class="aty-event-context">{{detail}}</span>{{/detail}}
             </span>
-            {{#on}}<ion-icon name="fas-circle-check" color="success" aria-label="{{#str}} channels:on, local_oksigeniaaty {{/str}}"></ion-icon>{{/on}}
-            {{#url}}<ion-button size="small" core-link href="{{url}}" capture="false" showBrowserWarning="false" aria-label="{{connect}}">{{#str}} channels:connect, local_oksigeniaaty {{/str}}</ion-button>{{/url}}
+            {{#on}}<ion-icon name="fas-circle-check" color="success" aria-label="{{#str}} channels:on, local_tekoaty {{/str}}"></ion-icon>{{/on}}
+            {{#url}}<ion-button size="small" core-link href="{{url}}" capture="false" showBrowserWarning="false" aria-label="{{connect}}">{{#str}} channels:connect, local_tekoaty {{/str}}</ion-button>{{/url}}
         </div>
         {{/rows}}
     </div>
     <ion-button expand="block" fill="outline" class="ion-margin-top" core-link href="{{prefsurl}}" capture="true">
         <ion-icon name="fas-sliders" slot="start" aria-hidden="true"></ion-icon>
-        {{#str}} channels:preferences, local_oksigeniaaty {{/str}}
+        {{#str}} channels:preferences, local_tekoaty {{/str}}
     </ion-button>
 </div>

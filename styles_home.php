@@ -19,7 +19,7 @@
  *
  * The official app does not apply the site's mobile CSS but loads this one, so the home reads well in both apps.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -30,8 +30,8 @@ define('NO_DEBUG_DISPLAY', true);
 require(__DIR__ . '/../../config.php');
 
 // With Family's own sheet after it (appcss::family()), which the app would not load otherwise for a family's adults.
-$css = \local_oksigeniaaty\local\appcss::homesheet((string) get_config('local_oksigeniaaty', 'brandcolour'))
-    . \local_oksigeniaaty\local\appcss::family();
+$css = \local_tekoaty\local\appcss::homesheet((string) get_config('local_tekoaty', 'brandcolour'))
+    . \local_tekoaty\local\appcss::family();
 
 header('Content-Type: text/css; charset=utf-8');
 header('Cache-Control: public, max-age=31536000, immutable');

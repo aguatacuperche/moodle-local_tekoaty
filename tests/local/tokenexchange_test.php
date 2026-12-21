@@ -14,12 +14,12 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * What token.php answers the app for a sign-in key: the token, a PIN to ask for, or an error that says nothing inside.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -42,7 +42,7 @@ final class tokenexchange_test extends \advanced_testcase {
      * @return array
      */
     private static function failed(): array {
-        return ['error' => get_string('signinfailed', 'local_oksigeniaaty')];
+        return ['error' => get_string('signinfailed', 'local_tekoaty')];
     }
 
     /**
@@ -61,7 +61,7 @@ final class tokenexchange_test extends \advanced_testcase {
         $this->assertEquals($user->id, $stored->userid);
         $this->assertSame($stored->privatetoken, $answer['privatetoken']);
         $this->assertTrue($answer['needspinsetup']);
-        $this->assertSame(get_string('pintitlesetup', 'local_oksigeniaaty'), $answer['pinui']['title']);
+        $this->assertSame(get_string('pintitlesetup', 'local_tekoaty'), $answer['pinui']['title']);
         $this->assertSame('Ana Ruiz', $answer['fullname']);
         $this->assertSame($user->username, $answer['username']);
         $this->assertSame('en', $answer['lang']);
@@ -109,7 +109,7 @@ final class tokenexchange_test extends \advanced_testcase {
         $key = loginkey::create((int) get_admin()->id);
 
         $this->assertSame(
-            ['error' => get_string('selfservicenotforadmins', 'local_oksigeniaaty')],
+            ['error' => get_string('selfservicenotforadmins', 'local_tekoaty')],
             tokenexchange::respond($key, '', true)
         );
     }
@@ -128,12 +128,12 @@ final class tokenexchange_test extends \advanced_testcase {
         $answer = tokenexchange::respond($key, '', true);
         $this->assertTrue($answer['needspin']);
         $this->assertArrayNotHasKey('token', $answer);
-        $this->assertSame(get_string('pintitleenter', 'local_oksigeniaaty'), $answer['pinui']['title']);
+        $this->assertSame(get_string('pintitleenter', 'local_tekoaty'), $answer['pinui']['title']);
 
         $answer = tokenexchange::respond($key, '1111', true);
         $this->assertTrue($answer['needspin']);
         $this->assertFalse($answer['locked']);
-        $this->assertSame(get_string('pinwrong', 'local_oksigeniaaty'), $answer['error']);
+        $this->assertSame(get_string('pinwrong', 'local_tekoaty'), $answer['error']);
         $this->assertTrue(loginkey::is_live($key));
 
         $answer = tokenexchange::respond($key, '2468', true);
@@ -148,7 +148,7 @@ final class tokenexchange_test extends \advanced_testcase {
         }
         $answer = tokenexchange::respond($key, '1111', true);
         $this->assertTrue($answer['locked']);
-        $this->assertSame(get_string('pinlocked', 'local_oksigeniaaty'), $answer['error']);
+        $this->assertSame(get_string('pinlocked', 'local_tekoaty'), $answer['error']);
         $answer = tokenexchange::respond($key, '2468', true);
         $this->assertTrue($answer['locked']);
         $this->assertArrayNotHasKey('token', $answer);

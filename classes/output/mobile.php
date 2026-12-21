@@ -17,18 +17,18 @@
 /**
  * Output for the Moodle app.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace local_oksigeniaaty\output;
+namespace local_tekoaty\output;
 
-use local_oksigeniaaty\local\channels;
-use local_oksigeniaaty\local\freshness;
-use local_oksigeniaaty\local\homecards;
-use local_oksigeniaaty\local\template;
-use local_oksigeniaaty\local\yourwork;
+use local_tekoaty\local\channels;
+use local_tekoaty\local\freshness;
+use local_tekoaty\local\homecards;
+use local_tekoaty\local\template;
+use local_tekoaty\local\yourwork;
 
 /**
  * Builds what the app shows: for now, the per-site home tab.
@@ -58,16 +58,16 @@ class mobile {
     public static function mobile_home(array $args): array {
         global $OUTPUT, $CFG, $USER;
 
-        require_once($CFG->dirroot . '/local/oksigeniaaty/lib.php');
+        require_once($CFG->dirroot . '/local/tekoaty/lib.php');
 
         // Whoever entered Aty with a password, on a plan without the app. The official app stays as it is.
-        if (($args['appid'] ?? '') === \local_oksigeniaaty\api::ATY_PACKAGE && !local_oksigeniaaty_user_allowed((int) $USER->id)) {
+        if (($args['appid'] ?? '') === \local_tekoaty\api::ATY_PACKAGE && !local_tekoaty_user_allowed((int) $USER->id)) {
             return [
                 'templates' => [
                     [
                         'id' => 'main',
-                        'html' => $OUTPUT->render_from_template('local_oksigeniaaty/mobile_notallowed', template::inert([
-                            'message' => get_string('appnotallowed', 'local_oksigeniaaty'),
+                        'html' => $OUTPUT->render_from_template('local_tekoaty/mobile_notallowed', template::inert([
+                            'message' => get_string('appnotallowed', 'local_tekoaty'),
                             'url' => $CFG->wwwroot,
                         ], true)),
                     ],
@@ -78,11 +78,11 @@ class mobile {
         }
 
         // The brand's logo, small, in the band; the centre's name is already in the header above it.
-        $logourl = (string) get_config('local_oksigeniaaty', 'homelogourl');
+        $logourl = (string) get_config('local_tekoaty', 'homelogourl');
         // In a site shared by several schools or libraries, the home is the user's own one's.
-        $brand = \local_oksigeniaaty\local\brand::for_user((int) $USER->id);
+        $brand = \local_tekoaty\local\brand::for_user((int) $USER->id);
         if ($brand !== null) {
-            $logourl = \local_oksigeniaaty\local\brand::logo_for_app($brand['logo'], (int) $USER->id);
+            $logourl = \local_tekoaty\local\brand::logo_for_app($brand['logo'], (int) $USER->id);
         }
         $now = time();
         $events = self::events($now);
@@ -98,10 +98,10 @@ class mobile {
         [$shown, $todo] = homecards::on_home($cards, $now);
         $name = self::greeting_name($USER);
         // A family's account greets in a line, low, with the day: what it has to do comes right under it.
-        $familyonly = $children !== null && \local_oksigeniaaty\local\familyaccount::is_own($USER);
+        $familyonly = $children !== null && \local_tekoaty\local\familyaccount::is_own($USER);
         if ($familyonly) {
             // Those who came in before 0.6.0: their sign-in did not say it.
-            \local_oksigeniaaty\local\familyaccount::came_in($USER);
+            \local_tekoaty\local\familyaccount::came_in($USER);
         }
         // «Your work»: the panel of the dashboard block of the Oksigenia plugins, for whoever runs something.
         $workfailed = false;
@@ -112,51 +112,51 @@ class mobile {
         $data = template::inert([
             'logourl' => $logourl,
             'greeting' => $name !== ''
-                ? get_string('home:greeting', 'local_oksigeniaaty', $name)
-                : get_string('home:hello', 'local_oksigeniaaty'),
+                ? get_string('home:greeting', 'local_tekoaty', $name)
+                : get_string('home:hello', 'local_tekoaty'),
             // An adult of a family with an account of their own says here, too, how they want to be called.
             'greetingurl' => !$familyonly && self::is_family_adult((int) $USER->id) ? self::name_page() : '',
-            'namechange' => get_string('family:namechange', 'local_oksigeniaaty'),
-            'familyheading' => get_string('family:heading', 'local_oksigeniaaty'),
+            'namechange' => get_string('family:namechange', 'local_tekoaty'),
+            'familyheading' => get_string('family:heading', 'local_tekoaty'),
             'familyonly' => $familyonly,
             // A family's home has no line of the day: it says it on its own.
-            'unsure' => $familyonly && $cardsfailed ? get_string('family:unsure', 'local_oksigeniaaty') : '',
+            'unsure' => $familyonly && $cardsfailed ? get_string('family:unsure', 'local_tekoaty') : '',
             'saludo' => [
-                'hello' => $name !== '' ? get_string('home:greeting', 'local_oksigeniaaty', $name)
-                    : get_string('home:hello', 'local_oksigeniaaty'),
+                'hello' => $name !== '' ? get_string('home:greeting', 'local_tekoaty', $name)
+                    : get_string('home:hello', 'local_tekoaty'),
                 // A touch on the greeting: «What should we call you?», on the family's page (Oksigenia Family 0.3.48).
                 'nameurl' => self::name_page(),
-                'namechange' => get_string('family:namechange', 'local_oksigeniaaty'),
-                'day' => trim(userdate(time(), get_string('family:saludoday', 'local_oksigeniaaty'))),
+                'namechange' => get_string('family:namechange', 'local_tekoaty'),
+                'day' => trim(userdate(time(), get_string('family:saludoday', 'local_tekoaty'))),
             ],
-            'childrenheading' => get_string('family:children', 'local_oksigeniaaty'),
+            'childrenheading' => get_string('family:children', 'local_tekoaty'),
             'hasfamily' => $children !== null,
             'children' => $children ?? [],
             'haschildren' => !empty($children),
-            'familyaddname' => get_string('family:add', 'local_oksigeniaaty'),
+            'familyaddname' => get_string('family:add', 'local_tekoaty'),
             // Another adult of the household (a partner, a grandparent) joins the same family from a QR on this phone.
-            'caninvite' => !empty($children) && method_exists(\local_oksigeniafamily\output\mobile::class, 'mobile_invite_view'),
-            'invitename' => get_string('family:invite', 'local_oksigeniaaty'),
+            'caninvite' => !empty($children) && method_exists(\local_tekofamily\output\mobile::class, 'mobile_invite_view'),
+            'invitename' => get_string('family:invite', 'local_tekoaty'),
             // Where the family gets the centre's notices, while there is somewhere left to connect.
             'channelscard' => $children !== null ? channels::home_card($USER) : null,
-            'todayheading' => get_string($familyonly ? 'family:todo' : 'home:today', 'local_oksigeniaaty'),
+            'todayheading' => get_string($familyonly ? 'family:todo' : 'home:today', 'local_tekoaty'),
             'starting' => $starting,
-            'joinlabel' => get_string('home:join', 'local_oksigeniaaty'),
+            'joinlabel' => get_string('home:join', 'local_tekoaty'),
             'today' => $today,
             'hastoday' => $starting || $todo || $today || $unread > 0,
             'hasunread' => $unread > 0,
             'unread' => $unread,
-            'unreadlabel' => get_string('home:unread', 'local_oksigeniaaty'),
-            'messagesname' => get_string('home:messages', 'local_oksigeniaaty'),
+            'unreadlabel' => get_string('home:unread', 'local_tekoaty'),
+            'messagesname' => get_string('home:messages', 'local_tekoaty'),
             'messagesurl' => (new \moodle_url('/message/index.php'))->out(false),
-            'gradingheading' => get_string('home:tograde', 'local_oksigeniaaty'),
+            'gradingheading' => get_string('home:tograde', 'local_tekoaty'),
             'grading' => $grading,
             'hasgrading' => !empty($grading),
-            'eventsheading' => get_string('home:upcoming', 'local_oksigeniaaty'),
+            'eventsheading' => get_string('home:upcoming', 'local_tekoaty'),
             'events' => $upcoming,
             'hasevents' => !empty($upcoming),
-            'shortcutsheading' => get_string('home:shortcuts', 'local_oksigeniaaty'),
-            'opensoutside' => get_string('home:opensoutside', 'local_oksigeniaaty'),
+            'shortcutsheading' => get_string('home:shortcuts', 'local_tekoaty'),
+            'opensoutside' => get_string('home:opensoutside', 'local_tekoaty'),
         ]);
         $data['dayline'] = template::inert(self::day_line(
             $todo,
@@ -170,8 +170,8 @@ class mobile {
             $unsure
         ));
         $data['work'] = $work === null ? null : [
-            'heading' => template::inert(get_string('yourwork:heading', 'local_oksigeniaaty')),
-            'seeall' => template::inert(get_string('home:seeall', 'local_oksigeniaaty')),
+            'heading' => template::inert(get_string('yourwork:heading', 'local_tekoaty')),
+            'seeall' => template::inert(get_string('home:seeall', 'local_tekoaty')),
             // The doors' lines of state in whole parts, never cut with «…»; the whole lines are behind «See all».
             'short' => true,
         ] + $work;
@@ -193,7 +193,7 @@ class mobile {
         }
 
         // The shortcuts the tab bar does not have already, the plugins' tiles and writing to a course.
-        $shortcuts = template::inert(self::off_the_tabs(local_oksigeniaaty_get_shortcuts()));
+        $shortcuts = template::inert(self::off_the_tabs(local_tekoaty_get_shortcuts()));
         // A plugin with a door in «Your work» does not have its tile too: one way in, not two.
         $indoors = $work !== null ? array_flip($work['components']) : [];
         foreach ($cards as $card) {
@@ -204,14 +204,14 @@ class mobile {
         if ($familyonly) {
             // A family's own account cannot enter the site's web pages, from the site's shortcuts or from a plugin's tile:
             // only what leads outside it (the school's website) and the pages of the plugins in the app.
-            $shortcuts = \local_oksigeniaaty\local\familyaccount::outside_site($shortcuts);
+            $shortcuts = \local_tekoaty\local\familyaccount::outside_site($shortcuts);
         }
         // Whoever may post in a course's announcements, whatever their role is called.
         if (self::writable_classes(1)) {
-            $label = get_string('compose:title', 'local_oksigeniaaty');
+            $label = get_string('compose:title', 'local_tekoaty');
             $shortcuts[] = template::inert(['label' => $label, 'icon' => 'fas-pen-to-square']) + [
                 'ispage' => true,
-                'component' => 'local_oksigeniaaty',
+                'component' => 'local_tekoaty',
                 'method' => 'mobile_compose',
                 'pagetitle' => template::inert($label),
                 // Never through inert(): its braces are the object the template binds.
@@ -226,7 +226,7 @@ class mobile {
             'templates' => [
                 [
                     'id' => 'main',
-                    'html' => $OUTPUT->render_from_template('local_oksigeniaaty/mobile_home', $data),
+                    'html' => $OUTPUT->render_from_template('local_tekoaty/mobile_home', $data),
                 ],
             ],
             'javascript' => freshness::JS,
@@ -247,9 +247,9 @@ class mobile {
         $failed = false;
         $work = yourwork::for_user((int) $USER->id, $failed);
         $data = template::inert([
-            'alertsheading' => get_string('yourwork:alerts', 'local_oksigeniaaty'),
-            'servicesheading' => get_string('yourwork:services', 'local_oksigeniaaty'),
-            'none' => get_string($failed ? 'yourwork:unsure' : 'yourwork:none', 'local_oksigeniaaty'),
+            'alertsheading' => get_string('yourwork:alerts', 'local_tekoaty'),
+            'servicesheading' => get_string('yourwork:services', 'local_tekoaty'),
+            'none' => get_string($failed ? 'yourwork:unsure' : 'yourwork:none', 'local_tekoaty'),
         ]) + [
             'hasdoors' => $work !== null,
             'hasalerts' => $work !== null && $work['hasalerts'],
@@ -265,7 +265,7 @@ class mobile {
             'templates' => [
                 [
                     'id' => 'main',
-                    'html' => $OUTPUT->render_from_template('local_oksigeniaaty/mobile_work', $data),
+                    'html' => $OUTPUT->render_from_template('local_tekoaty/mobile_work', $data),
                 ],
             ],
             'javascript' => freshness::JS,
@@ -291,7 +291,7 @@ class mobile {
 
         $data = [
             'enabled' => !empty($CFG->enablecalendarexport),
-            'intro' => get_string('calendarapp:intro', 'local_oksigeniaaty', format_string(get_site()->shortname)),
+            'intro' => get_string('calendarapp:intro', 'local_tekoaty', format_string(get_site()->shortname)),
         ];
         if ($data['enabled']) {
             $feed = new \moodle_url('/calendar/export_execute.php', [
@@ -314,7 +314,7 @@ class mobile {
             'templates' => [
                 [
                     'id' => 'main',
-                    'html' => $OUTPUT->render_from_template('local_oksigeniaaty/mobile_calendar', $data),
+                    'html' => $OUTPUT->render_from_template('local_tekoaty/mobile_calendar', $data),
                 ],
             ],
             'javascript' => '',
@@ -349,8 +349,8 @@ class mobile {
     public static function links_init(array $args): array {
         global $CFG;
 
-        $script = (string) file_get_contents($CFG->dirroot . '/local/oksigeniaaty/app/mobile-links.js');
-        $paths = json_encode(\local_oksigeniaaty\local\browserpages::paths(), JSON_UNESCAPED_SLASHES);
+        $script = (string) file_get_contents($CFG->dirroot . '/local/tekoaty/app/mobile-links.js');
+        $paths = json_encode(\local_tekoaty\local\browserpages::paths(), JSON_UNESCAPED_SLASHES);
 
         return [
             'templates' => [],
@@ -369,7 +369,7 @@ class mobile {
     public static function mobile_channels(array $args): array {
         global $OUTPUT, $USER;
 
-        $component = 'local_oksigeniaaty';
+        $component = 'local_tekoaty';
         $data = template::inert([
             'intro' => get_string('channels:intro', $component, format_string(get_site()->shortname)),
             'rows' => channels::for_user($USER),
@@ -380,7 +380,7 @@ class mobile {
             'templates' => [
                 [
                     'id' => 'main',
-                    'html' => $OUTPUT->render_from_template('local_oksigeniaaty/mobile_channels', $data),
+                    'html' => $OUTPUT->render_from_template('local_tekoaty/mobile_channels', $data),
                 ],
             ],
             'javascript' => '',
@@ -398,7 +398,7 @@ class mobile {
         global $OUTPUT;
 
         $classes = self::writable_classes(100);
-        $component = 'local_oksigeniaaty';
+        $component = 'local_tekoaty';
         $data = template::inert([
             'hasclasses' => !empty($classes),
             'classes' => $classes,
@@ -416,7 +416,7 @@ class mobile {
             'templates' => [
                 [
                     'id' => 'main',
-                    'html' => $OUTPUT->render_from_template('local_oksigeniaaty/mobile_compose', $data),
+                    'html' => $OUTPUT->render_from_template('local_tekoaty/mobile_compose', $data),
                 ],
             ],
             'javascript' => '',
@@ -440,10 +440,10 @@ class mobile {
     public static function mobile_child(array $args): array {
         global $OUTPUT, $USER;
 
-        $component = 'local_oksigeniaaty';
+        $component = 'local_tekoaty';
         $childid = (int) ($args['childid'] ?? 0);
         $childkey = $childid > 0 ? '' : trim((string) ($args['childkey'] ?? ''));
-        $family = '\local_oksigeniafamily\api';
+        $family = '\local_tekofamily\api';
         if ($childkey !== '') {
             $allowed = method_exists($family, 'is_guardian_of_key') && $family::is_guardian_of_key((int) $USER->id, $childkey);
             $keyless = $allowed ? (self::keyless_children((int) $USER->id)[$childkey] ?? null) : null;
@@ -461,7 +461,7 @@ class mobile {
             $name = self::keyless_name($keyless);
             $group = trim(format_string((string) ($keyless->group ?? '')));
             // The centre of the adult who looks: the child has no account of their own.
-            $brand = \local_oksigeniaaty\local\brand::for_user((int) $USER->id);
+            $brand = \local_tekoaty\local\brand::for_user((int) $USER->id);
             $cards = homecards::for_child_key((int) $USER->id, $childkey, $failed);
         } else {
             $events = get_config($component, 'familyagenda') === '0' ? [] : self::child_events($childid);
@@ -469,7 +469,7 @@ class mobile {
             $user = \core_user::get_user($childid, '*', MUST_EXIST);
             $name = self::child_name($user);
             $group = self::child_group((int) $USER->id, $childid);
-            $brand = \local_oksigeniaaty\local\brand::for_user($childid);
+            $brand = \local_tekoaty\local\brand::for_user($childid);
             $cards = homecards::for_child((int) $USER->id, $childid, $failed);
         }
         $centre = $brand !== null ? (string) $brand['name'] : format_string(get_site()->fullname);
@@ -540,7 +540,7 @@ class mobile {
             'templates' => [
                 [
                     'id' => 'main',
-                    'html' => $OUTPUT->render_from_template('local_oksigeniaaty/mobile_child', $data),
+                    'html' => $OUTPUT->render_from_template('local_tekoaty/mobile_child', $data),
                 ],
             ],
             'javascript' => freshness::JS . "\n" . freshness::JS_RETURN,
@@ -566,11 +566,11 @@ class mobile {
         }
         // What is urgent comes first, in red, whichever plugin it is from.
         usort($facets, fn(array $a, array $b): int => (int) !empty($b['urgent']) - (int) !empty($a['urgent']));
-        if (get_config('local_oksigeniaaty', 'familyagenda') !== '0') {
+        if (get_config('local_tekoaty', 'familyagenda') !== '0') {
             $next = self::child_events($childid)[0] ?? null;
             if ($next !== null) {
                 $facets[] = template::inert([
-                    'text' => get_string('family:next', 'local_oksigeniaaty', (object) [
+                    'text' => get_string('family:next', 'local_tekoaty', (object) [
                         'when' => self::day_word((int) ($next['timestamp'] / 1000), time()),
                         'what' => $next['name'],
                     ]),
@@ -586,7 +586,7 @@ class mobile {
         // A plugin that failed: what is not said of this child is not nothing.
         if ($failed) {
             $facets[] = template::inert([
-                'text' => get_string('family:unsureshort', 'local_oksigeniaaty'),
+                'text' => get_string('family:unsureshort', 'local_tekoaty'),
                 'icon' => 'fas-circle-question',
                 'urgent' => false,
                 'hasmenu' => false,
@@ -607,13 +607,13 @@ class mobile {
     private static function day_word(int $time, int $now): string {
         $days = (int) round((usergetmidnight($time) - usergetmidnight($now)) / DAYSECS);
         if ($days <= 0) {
-            return get_string('family:today', 'local_oksigeniaaty');
+            return get_string('family:today', 'local_tekoaty');
         }
         if ($days === 1) {
-            return get_string('family:tomorrow', 'local_oksigeniaaty');
+            return get_string('family:tomorrow', 'local_tekoaty');
         }
         if ($days < 7) {
-            return get_string('family:onday', 'local_oksigeniaaty', \core_text::strtolower(userdate($time, '%A')));
+            return get_string('family:onday', 'local_tekoaty', \core_text::strtolower(userdate($time, '%A')));
         }
 
         return trim(userdate($time, get_string('strftimedateshort', 'langconfig')));
@@ -644,8 +644,8 @@ class mobile {
 
         $group = $DB->get_field_sql(
             "SELECT c.groupname
-               FROM {local_oksigeniafamily_child} c
-               JOIN {local_oksigeniafamily_adult} a ON a.familyid = c.familyid AND a.userid = :adult AND a.status = :aactive
+               FROM {local_tekofamily_child} c
+               JOIN {local_tekofamily_adult} a ON a.familyid = c.familyid AND a.userid = :adult AND a.status = :aactive
               WHERE c.userid = :child AND c.status = :cactive AND c.groupname IS NOT NULL",
             ['adult' => $adultuserid, 'aactive' => 'active', 'child' => $childid, 'cactive' => 'active'],
             IGNORE_MULTIPLE
@@ -663,7 +663,7 @@ class mobile {
      * @return array Days, each with letter, number, today, has and due.
      */
     private static function week_strip(array $events, int $now): array {
-        $letters = explode(',', get_string('family:weekdays', 'local_oksigeniaaty'));
+        $letters = explode(',', get_string('family:weekdays', 'local_tekoaty'));
         $day = usergetmidnight($now);
         $weekday = (int) userdate($day, '%u');
         $monday = $weekday >= 6 ? $day + (8 - $weekday) * DAYSECS : $day - ($weekday - 1) * DAYSECS;
@@ -717,7 +717,7 @@ JS;
     public static function mobile_family_add(array $args): array {
         global $OUTPUT;
 
-        $component = 'local_oksigeniaaty';
+        $component = 'local_tekoaty';
         $data = template::inert([
             'intro' => get_string('family:addintro', $component),
             'codelabel' => get_string('family:code', $component),
@@ -734,7 +734,7 @@ JS;
             'templates' => [
                 [
                     'id' => 'main',
-                    'html' => $OUTPUT->render_from_template('local_oksigeniaaty/mobile_family_add', $data),
+                    'html' => $OUTPUT->render_from_template('local_tekoaty/mobile_family_add', $data),
                 ],
             ],
             'javascript' => self::SCAN_JS,
@@ -750,15 +750,15 @@ JS;
     private static function children(): ?array {
         global $DB, $USER;
 
-        if (!class_exists(\local_oksigeniafamily\api::class) || !\local_oksigeniafamily\api::is_available()) {
+        if (!class_exists(\local_tekofamily\api::class) || !\local_tekofamily\api::is_available()) {
             return null;
         }
-        if (!$DB->record_exists('local_oksigeniafamily_adult', ['userid' => $USER->id, 'status' => 'active'])) {
+        if (!$DB->record_exists('local_tekofamily_adult', ['userid' => $USER->id, 'status' => 'active'])) {
             return null;
         }
 
         $children = [];
-        foreach (\local_oksigeniafamily\api::children_of_user((int) $USER->id) as $childid) {
+        foreach (\local_tekofamily\api::children_of_user((int) $USER->id) as $childid) {
             $user = \core_user::get_user((int) $childid);
             if ($user && !$user->deleted) {
                 // First name and surnames, as a family says it, whatever order the site uses for its lists.
@@ -817,7 +817,7 @@ JS;
      * @return array By key, each with sourcekey, firstname, lastname and group, as Oksigenia Family's household() gives it.
      */
     private static function keyless_children(int $adultuserid): array {
-        $family = '\local_oksigeniafamily\api';
+        $family = '\local_tekofamily\api';
         if (!method_exists($family, 'is_guardian_of_key') || !method_exists($family, 'families_of_user')) {
             return [];
         }
@@ -866,7 +866,7 @@ JS;
         $facets = array_slice($facets, 0, 4);
         if ($failed) {
             $facets[] = template::inert([
-                'text' => get_string('family:unsureshort', 'local_oksigeniaaty'),
+                'text' => get_string('family:unsureshort', 'local_tekoaty'),
                 'icon' => 'fas-circle-question',
                 'urgent' => false,
                 'hasmenu' => false,
@@ -928,9 +928,9 @@ JS;
                     continue;
                 }
                 $kind = 'home:event:' . $event->eventtype;
-                if (get_string_manager()->string_exists($kind, 'local_oksigeniaaty')) {
+                if (get_string_manager()->string_exists($kind, 'local_tekoaty')) {
                     $name = $instances[$event->instance]->get_formatted_name();
-                    $labels[] = get_string($kind, 'local_oksigeniaaty');
+                    $labels[] = get_string($kind, 'local_tekoaty');
                 }
             }
             $list[] = [
@@ -1100,8 +1100,8 @@ JS;
                 'time' => userdate($start, get_string('strftimetime', 'langconfig')),
                 'context' => $item['context'],
                 'when' => $minutes > 0
-                    ? get_string('home:inminutes', 'local_oksigeniaaty', $minutes)
-                    : get_string('home:now', 'local_oksigeniaaty'),
+                    ? get_string('home:inminutes', 'local_tekoaty', $minutes)
+                    : get_string('home:now', 'local_tekoaty'),
                 'joinurl' => $join['url'],
             ];
         }
@@ -1162,7 +1162,7 @@ JS;
      * @return bool
      */
     private static function is_family_adult(int $userid): bool {
-        $family = '\\local_oksigeniafamily\\api';
+        $family = '\\local_tekofamily\\api';
 
         return method_exists($family, 'families_of_user') && (bool) $family::families_of_user($userid);
     }
@@ -1175,12 +1175,12 @@ JS;
     private static function name_page(): string {
         global $CFG;
 
-        $family = '\\local_oksigeniafamily\\api';
-        if (!method_exists($family, 'use_name_of_user') || !file_exists($CFG->dirroot . '/local/oksigeniafamily/name.php')) {
+        $family = '\\local_tekofamily\\api';
+        if (!method_exists($family, 'use_name_of_user') || !file_exists($CFG->dirroot . '/local/tekofamily/name.php')) {
             return '';
         }
 
-        return (new \moodle_url('/local/oksigeniafamily/name.php'))->out(false);
+        return (new \moodle_url('/local/tekofamily/name.php'))->out(false);
     }
 
     /**
@@ -1196,8 +1196,8 @@ JS;
         // alternate name, which the school may fill for its staff («Mavi»), never a student's. Without Family, not the
         // alternate name: students write anything in it on their profile. Family 0.3.48 took it from any account, so
         // only 0.3.49 (2026120504) and later; Aty works without Family, so it is not a dependency.
-        $family = '\local_oksigeniafamily\api';
-        $recent = (int) get_config('local_oksigeniafamily', 'version') >= self::FAMILY_NAMES;
+        $family = '\local_tekofamily\api';
+        $recent = (int) get_config('local_tekofamily', 'version') >= self::FAMILY_NAMES;
         $use = $recent && method_exists($family, 'use_name_of_user') ? $family::use_name_of_user((int) $user->id) : '';
         if ($use !== '') {
             return format_string($use);
@@ -1208,7 +1208,7 @@ JS;
         }
         $words = [\core_text::strtolower(trim((string) $user->username))];
         foreach ([current_language(), 'en'] as $lang) {
-            $list = get_string_manager()->get_string('home:placeholdernames', 'local_oksigeniaaty', null, $lang);
+            $list = get_string_manager()->get_string('home:placeholdernames', 'local_tekoaty', null, $lang);
             $words = array_merge($words, array_map('trim', explode(',', \core_text::strtolower($list))));
         }
         foreach (role_fix_names(get_all_roles(), \context_system::instance(), ROLENAME_ORIGINAL) as $role) {
@@ -1250,7 +1250,7 @@ JS;
         $say = fn(string $id, $a = null) => preg_replace(
             '/([?!…])\.$/u',
             '$1',
-            get_string('home:day:' . $id, 'local_oksigeniaaty', $a)
+            get_string('home:day:' . $id, 'local_tekoaty', $a)
         );
         $some = fn(string $id, int $count) => $count === 1 ? $say($id . '1') : $say($id, $count);
 
@@ -1320,7 +1320,7 @@ JS;
             return $last;
         }
 
-        return get_string('home:day:and', 'local_oksigeniaaty', (object) ['first' => implode(', ', $parts), 'last' => $last]);
+        return get_string('home:day:and', 'local_tekoaty', (object) ['first' => implode(', ', $parts), 'last' => $last]);
     }
 
     /**
@@ -1394,7 +1394,7 @@ JS;
         }
         $seeall = null;
         if (count($mycourses) > count($items)) {
-            $seeall = template::inert(['label' => get_string('home:seeall', 'local_oksigeniaaty')]) + [
+            $seeall = template::inert(['label' => get_string('home:seeall', 'local_tekoaty')]) + [
                 'ispage' => false,
                 'url' => template::inert((new \moodle_url('/my/courses.php'))->out(false), true),
                 'browser' => true,
@@ -1403,7 +1403,7 @@ JS;
         }
 
         return [
-            'heading' => template::inert(get_string('home:mycourses', 'local_oksigeniaaty')),
+            'heading' => template::inert(get_string('home:mycourses', 'local_tekoaty')),
             'hasitems' => true,
             'items' => $items,
             'tile' => null,
@@ -1416,7 +1416,7 @@ JS;
      * messages, unless the site has turned that part of the app off. My courses stays off the shortcuts also where the app
      * has no tab for it: the home lists the courses then.
      *
-     * @param array $shortcuts From local_oksigeniaaty_get_shortcuts().
+     * @param array $shortcuts From local_tekoaty_get_shortcuts().
      * @return array
      */
     private static function off_the_tabs(array $shortcuts): array {
@@ -1502,7 +1502,7 @@ JS;
                 'name' => format_string($cm->name, true, ['context' => $cm->context]),
                 'context' => format_string($gradable[$candidate->course]->shortname),
                 'count' => $count,
-                'countlabel' => get_string($count === 1 ? 'home:submission' : 'home:submissions', 'local_oksigeniaaty'),
+                'countlabel' => get_string($count === 1 ? 'home:submission' : 'home:submissions', 'local_tekoaty'),
                 'viewurl' => (new \moodle_url('/mod/assign/view.php', ['id' => $cm->id]))->out(false),
             ];
             if (count($list) >= 5) {
@@ -1591,9 +1591,9 @@ JS;
             $name = $activity;
         } else if ($activity !== null && $event->eventtype === 'meeting_start') {
             $name = $activity;
-        } else if ($activity !== null && get_string_manager()->string_exists($label, 'local_oksigeniaaty')) {
+        } else if ($activity !== null && get_string_manager()->string_exists($label, 'local_tekoaty')) {
             $name = $activity;
-            $labels[] = get_string($label, 'local_oksigeniaaty');
+            $labels[] = get_string($label, 'local_tekoaty');
         }
         if ($activity === null) {
             $kind = '';
@@ -1611,7 +1611,7 @@ JS;
             'context' => implode(', ', $labels),
             'viewurl' => (new \moodle_url('/calendar/view.php', ['view' => 'day', 'time' => $event->timestart]))->out(false),
             'kind' => $kind,
-            'kindlabel' => $kind !== '' ? get_string('home:kind:' . $kind, 'local_oksigeniaaty') : '',
+            'kindlabel' => $kind !== '' ? get_string('home:kind:' . $kind, 'local_tekoaty') : '',
             'live' => self::join_link($event) !== null,
         ];
     }

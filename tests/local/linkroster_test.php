@@ -14,21 +14,21 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
-use local_oksigeniaaty\api;
-use local_oksigeniaaty\task\send_links;
+use local_tekoaty\api;
+use local_tekoaty\task\send_links;
 
 /**
  * Who can be sent the app, how each one stands, and how it goes out.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @category   test
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaaty\local\linkroster
- * @covers     \local_oksigeniaaty\local\linksender
- * @covers     \local_oksigeniaaty\task\send_links
+ * @covers     \local_tekoaty\local\linkroster
+ * @covers     \local_tekoaty\local\linksender
+ * @covers     \local_tekoaty\task\send_links
  */
 final class linkroster_test extends \advanced_testcase {
     /**
@@ -208,7 +208,7 @@ final class linkroster_test extends \advanced_testcase {
     public function test_the_mail(): void {
         $this->resetAfterTest();
         $this->setAdminUser();
-        set_config('brandcolour', '#17574c', 'local_oksigeniaaty');
+        set_config('brandcolour', '#17574c', 'local_tekoaty');
         $person = $this->getDataGenerator()->create_user(['firstname' => 'Ana']);
         $sink = $this->redirectEmails();
 
@@ -216,7 +216,7 @@ final class linkroster_test extends \advanced_testcase {
 
         $message = $sink->get_messages()[0];
         $raw = quoted_printable_decode($message->body);
-        $this->assertStringContainsString('local/oksigeniaaty/open.php', $raw);
+        $this->assertStringContainsString('local/tekoaty/open.php', $raw);
         if (commonmail::available()) {
             // In the common look of the organization, which takes its colour from Oksigenia Marandu (commonmail_test).
             $this->assertStringContainsString('Auto-Submitted: auto-generated', $message->header);

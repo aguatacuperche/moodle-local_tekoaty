@@ -14,17 +14,17 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\output;
+namespace local_tekoaty\output;
 
-use local_oksigeniaaty\external\post_to_class;
+use local_tekoaty\external\post_to_class;
 
 /**
  * Tests for the app's home.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \local_oksigeniaaty\output\mobile
+ * @covers \local_tekoaty\output\mobile
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(mobile::class)]
 final class mobile_test extends \advanced_testcase {
@@ -114,9 +114,9 @@ final class mobile_test extends \advanced_testcase {
 
         $this->setUser($student);
         $html = self::home();
-        $today = get_string('home:today', 'local_oksigeniaaty');
-        $upcoming = get_string('home:upcoming', 'local_oksigeniaaty');
-        $this->assertStringNotContainsString(get_string('home:unread', 'local_oksigeniaaty'), $html);
+        $today = get_string('home:today', 'local_tekoaty');
+        $upcoming = get_string('home:upcoming', 'local_tekoaty');
+        $this->assertStringNotContainsString(get_string('home:unread', 'local_tekoaty'), $html);
         // Unless the test runs in the last minute of the day.
         if (usergetmidnight(time() + 60) === usergetmidnight(time())) {
             $this->assertLessThan(strpos($html, 'Later today'), strpos($html, '>' . $today . '<'));
@@ -129,10 +129,10 @@ final class mobile_test extends \advanced_testcase {
             [(int) $other->id, (int) $student->id]
         );
         \core_message\api::send_message_to_conversation($other->id, $conversation->id, 'Hello', FORMAT_PLAIN);
-        $this->assertStringContainsString(get_string('home:unread', 'local_oksigeniaaty'), self::home());
+        $this->assertStringContainsString(get_string('home:unread', 'local_tekoaty'), self::home());
 
         set_config('disabledfeatures', 'CoreMainMenuDelegate_AddonMessages', 'tool_mobile');
-        $this->assertStringNotContainsString(get_string('home:unread', 'local_oksigeniaaty'), self::home());
+        $this->assertStringNotContainsString(get_string('home:unread', 'local_tekoaty'), self::home());
     }
 
     /**
@@ -188,45 +188,45 @@ final class mobile_test extends \advanced_testcase {
      */
     public function test_band(): void {
         $this->resetAfterTest();
-        set_config('homelogourl', 'https://example.org/logo.svg', 'local_oksigeniaaty');
-        set_config('homeheading', 'Academia Ejemplo', 'local_oksigeniaaty');
-        set_config('homeintro', 'Your week at a glance', 'local_oksigeniaaty');
+        set_config('homelogourl', 'https://example.org/logo.svg', 'local_tekoaty');
+        set_config('homeheading', 'Academia Ejemplo', 'local_tekoaty');
+        set_config('homeintro', 'Your week at a glance', 'local_tekoaty');
 
         $generator = $this->getDataGenerator();
         $this->setUser($generator->create_user(['firstname' => 'Lucía', 'alternatename' => '']));
         $html = self::home();
         $this->assertStringContainsString('<section class="aty-franja">', $html);
         $this->assertStringContainsString('<img class="aty-franja-logo" src="https://example.org/logo.svg" alt="">', $html);
-        $this->assertStringContainsString('>' . get_string('home:greeting', 'local_oksigeniaaty', 'Lucía') . '<', $html);
+        $this->assertStringContainsString('>' . get_string('home:greeting', 'local_tekoaty', 'Lucía') . '<', $html);
         // The name they go by, as the school gave it in its staff's alternate name: «Mavi», not «María Isabel»; never what
         // a student wrote in theirs («odio mates», seen in the aula).
-        if (method_exists('\\local_oksigeniafamily\\api', 'alternate_name')) {
+        if (method_exists('\\local_tekofamily\\api', 'alternate_name')) {
             $course = $generator->create_course();
             $mavi = ['firstname' => 'María Isabel', 'alternatename' => 'Mavi'];
             $this->setUser($generator->create_and_enrol($course, 'editingteacher', $mavi));
-            $said = '>' . get_string('home:greeting', 'local_oksigeniaaty', 'Mavi') . '<';
+            $said = '>' . get_string('home:greeting', 'local_tekoaty', 'Mavi') . '<';
             $this->assertStringContainsString($said, self::home());
             // A Family older than 0.3.49 took any account's alternate name: with one of those, the first name.
-            $version = get_config('local_oksigeniafamily', 'version');
-            set_config('version', 2026120503, 'local_oksigeniafamily');
-            $said = '>' . get_string('home:greeting', 'local_oksigeniaaty', 'María Isabel') . '<';
+            $version = get_config('local_tekofamily', 'version');
+            set_config('version', 2026120503, 'local_tekofamily');
+            $said = '>' . get_string('home:greeting', 'local_tekoaty', 'María Isabel') . '<';
             $this->assertStringContainsString($said, self::home());
-            set_config('version', $version, 'local_oksigeniafamily');
+            set_config('version', $version, 'local_tekofamily');
             $alexia = ['firstname' => 'Alexia', 'alternatename' => 'odio mates'];
             $this->setUser($generator->create_and_enrol($course, 'student', $alexia));
-            $said = '>' . get_string('home:greeting', 'local_oksigeniaaty', 'Alexia') . '<';
+            $said = '>' . get_string('home:greeting', 'local_tekoaty', 'Alexia') . '<';
             $this->assertStringContainsString($said, self::home());
-            $this->assertStringNotContainsString('/local/oksigeniafamily/name.php', self::home());
+            $this->assertStringNotContainsString('/local/tekofamily/name.php', self::home());
             // An adult of a family with an account of their own: a touch on the greeting says how to call them.
             $parent = $generator->create_user(['firstname' => 'Raquel María', 'alternatename' => '']);
-            $familyid = \local_oksigeniafamily\api::create_family();
-            $adultid = \local_oksigeniafamily\api::add_adult($familyid, ['firstname' => 'Raquel María',
+            $familyid = \local_tekofamily\api::create_family();
+            $adultid = \local_tekofamily\api::add_adult($familyid, ['firstname' => 'Raquel María',
                 'userid' => (int) $parent->id]);
-            \local_oksigeniafamily\api::update_adult($adultid, ['usename' => 'Raquel']);
+            \local_tekofamily\api::update_adult($adultid, ['usename' => 'Raquel']);
             $this->setUser($parent);
             $html = self::home();
-            $this->assertStringContainsString('/local/oksigeniafamily/name.php', $html);
-            $this->assertStringContainsString(get_string('home:greeting', 'local_oksigeniaaty', 'Raquel'), $html);
+            $this->assertStringContainsString('/local/tekofamily/name.php', $html);
+            $this->assertStringContainsString(get_string('home:greeting', 'local_tekoaty', 'Raquel'), $html);
         }
         $this->setUser($generator->create_user(['firstname' => 'Lucía', 'alternatename' => '']));
         $html = self::home();
@@ -235,7 +235,7 @@ final class mobile_test extends \advanced_testcase {
         $this->assertStringNotContainsString('Academia Ejemplo', $html);
         $this->assertStringNotContainsString('Your week at a glance', $html);
 
-        $hello = '>' . get_string('home:hello', 'local_oksigeniaaty') . '<';
+        $hello = '>' . get_string('home:hello', 'local_tekoaty') . '<';
         $placeholders = [
             ['firstname' => 'Student'],
             ['firstname' => 'Teacher'],
@@ -245,7 +245,7 @@ final class mobile_test extends \advanced_testcase {
             $this->setUser($generator->create_user($fields + ['alternatename' => '']));
             $html = self::home();
             $this->assertStringContainsString($hello, $html);
-            $this->assertStringNotContainsString(get_string('home:greeting', 'local_oksigeniaaty', $fields['firstname']), $html);
+            $this->assertStringNotContainsString(get_string('home:greeting', 'local_tekoaty', $fields['firstname']), $html);
         }
     }
 
@@ -259,7 +259,7 @@ final class mobile_test extends \advanced_testcase {
         $line = new \ReflectionMethod(mobile::class, 'day_line');
         $now = time();
         $midnight = usergetmidnight($now);
-        $say = fn(string $id, $a = null) => get_string('home:day:' . $id, 'local_oksigeniaaty', $a);
+        $say = fn(string $id, $a = null) => get_string('home:day:' . $id, 'local_tekoaty', $a);
         $row = fn(string $title) => ['title' => $title];
         $event = fn(string $kind, bool $live = false, int $at = 0) => ['kind' => $kind, 'live' => $live,
             'timestamp' => ($at ?: $now + 60) * 1000];
@@ -406,7 +406,7 @@ final class mobile_test extends \advanced_testcase {
         );
         $this->assertStringContainsString('<span class="aty-event-name">My neighbourhood</span>', $html);
         // The kind is next to the hour, not repeated next to the course.
-        $this->assertStringNotContainsString(', ' . get_string('home:event:due', 'local_oksigeniaaty') . '<', $html);
+        $this->assertStringNotContainsString(', ' . get_string('home:event:due', 'local_tekoaty') . '<', $html);
 
         // Due later today, unless the test runs in the last two hours of the day.
         if (usergetmidnight(time() + 2 * HOURSECS) === usergetmidnight(time())) {
@@ -437,18 +437,18 @@ final class mobile_test extends \advanced_testcase {
             . "Notices | {$CFG->wwwroot}/message/output/popup/notifications.php | fas-bell\n"
             . "Agenda | {$CFG->wwwroot}/calendar/view.php?view=upcoming | fas-calendar\n"
             . "Messages | {$CFG->wwwroot}/message/index.php | fas-comments";
-        set_config('homeshortcuts', $tabs, 'local_oksigeniaaty');
+        set_config('homeshortcuts', $tabs, 'local_tekoaty');
 
         $this->setUser($student);
         $html = self::home();
         $this->assertStringNotContainsString('aty-atajo', $html);
-        $this->assertStringNotContainsString('>' . get_string('home:shortcuts', 'local_oksigeniaaty') . '<', $html);
+        $this->assertStringNotContainsString('>' . get_string('home:shortcuts', 'local_tekoaty') . '<', $html);
         $this->assertStringNotContainsString('Natural sciences', $html);
 
         set_config('homeshortcuts', $tabs . "\nLibrary | https://library.example.org/ | fas-book\n"
-            . "Timetable | {$CFG->wwwroot}/mod/page/view.php?id=1 | fas-clock", 'local_oksigeniaaty');
+            . "Timetable | {$CFG->wwwroot}/mod/page/view.php?id=1 | fas-clock", 'local_tekoaty');
         $html = self::home();
-        $this->assertStringContainsString('>' . get_string('home:shortcuts', 'local_oksigeniaaty') . '<', $html);
+        $this->assertStringContainsString('>' . get_string('home:shortcuts', 'local_tekoaty') . '<', $html);
         $this->assertSame(2, substr_count($html, 'class="aty-atajo"'));
         $this->assertStringContainsString('Library', $html);
         $this->assertStringContainsString('Timetable', $html);
@@ -479,7 +479,7 @@ final class mobile_test extends \advanced_testcase {
         $CFG->enablecalendarexport = 0;
         $html = mobile::mobile_calendar([])['templates'][0]['html'];
         $this->assertStringNotContainsString('export_execute.php', $html);
-        $this->assertStringContainsString(get_string('calendarapp:disabled', 'local_oksigeniaaty'), $html);
+        $this->assertStringContainsString(get_string('calendarapp:disabled', 'local_tekoaty'), $html);
     }
 
     /**
@@ -497,7 +497,7 @@ final class mobile_test extends \advanced_testcase {
         $course = $generator->create_course(['fullname' => 'Natural sciences']);
         $generator->enrol_user($student->id, $course->id, 'student');
         $this->setUser($student);
-        $heading = '>' . get_string('home:mycourses', 'local_oksigeniaaty') . '<';
+        $heading = '>' . get_string('home:mycourses', 'local_tekoaty') . '<';
 
         // The tab is there: the home has no list of courses.
         $html = self::home();
@@ -541,12 +541,12 @@ final class mobile_test extends \advanced_testcase {
     public function test_not_allowed_page(): void {
         global $CFG, $OUTPUT;
         $this->resetAfterTest();
-        require_once($CFG->dirroot . '/local/oksigeniaaty/lib.php');
+        require_once($CFG->dirroot . '/local/tekoaty/lib.php');
         $user = $this->getDataGenerator()->create_user();
 
-        $this->assertTrue(local_oksigeniaaty_user_allowed((int) $user->id));
+        $this->assertTrue(local_tekoaty_user_allowed((int) $user->id));
 
-        $html = $OUTPUT->render_from_template('local_oksigeniaaty/mobile_notallowed', [
+        $html = $OUTPUT->render_from_template('local_tekoaty/mobile_notallowed', [
             'message' => 'Not in your plan',
             'url' => 'https://example.com',
         ]);
@@ -585,7 +585,7 @@ final class mobile_test extends \advanced_testcase {
 
         $this->assertTrue($result['disabled']);
         $this->assertStringStartsWith('var atyBrowserPaths = [', $result['javascript']);
-        $this->assertStringContainsString("this.name = 'local_oksigeniaaty_pages';", $result['javascript']);
+        $this->assertStringContainsString("this.name = 'local_tekoaty_pages';", $result['javascript']);
         $this->assertStringContainsString('openInAppWithAutoLogin', $result['javascript']);
         $this->assertSame([], $result['templates']);
     }

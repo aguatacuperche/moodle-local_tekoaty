@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 }}
 {{!
-    @template local_oksigeniaaty/mobile_child
+    @template local_tekoaty/mobile_child
 
     A child in the app of an adult of their family (15 November 2026): their head, what asks for
     something to do, and a block for each thing (the canteen, the library…, then the agenda), each in the same frame with
@@ -23,14 +23,14 @@
 
     Context variables required for this template:
     * name, initial, grouping - The head: the child's name, its initial and their group with the centre.
-    * hastodo, todoheading, todo - What asks for something to do (see local_oksigeniaaty/mobile_home_row).
+    * hastodo, todoheading, todo - What asks for something to do (see local_tekoaty/mobile_home_row).
     * blocks - title, icon, and one body: hashtml with html (the plugin's own), hasshelf with items (books: title, detail,
       urgent, hascover, cover), hasrows with items (rows), or isagenda with week (letter, number, today, has, due) and
       events (name, day, month, time, timestamp, context). And open: label and where it leads.
     * hasgrades, gradesheading, grades - The latest grades: grade, name, context.
     * empty, nothing - Whether there is nothing to show, and what to say then.
     * unsure - The line for when a plugin failed (may be empty).
-    * since - When the page was made (see local_oksigeniaaty/mobile_since).
+    * since - When the page was made (see local_tekoaty/mobile_since).
 
     Example context (json):
     {
@@ -40,7 +40,7 @@
     }
 }}
 <div class="aty-home aty-familia">
-    {{#since}}{{> local_oksigeniaaty/mobile_since }}{{/since}}
+    {{#since}}{{> local_tekoaty/mobile_since }}{{/since}}
     <div class="aty-ficha-cab">
         <span class="aty-hijo-foto" aria-hidden="true">{{initial}}</span>
         <div>
@@ -54,7 +54,7 @@
     <h2 class="aty-section">{{todoheading}}</h2>
     <div class="aty-agenda aty-ficha-hacer">
         {{#todo}}
-        {{> local_oksigeniaaty/mobile_home_row }}
+        {{> local_tekoaty/mobile_home_row }}
         {{/todo}}
     </div>
     {{/hastodo}}

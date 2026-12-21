@@ -14,17 +14,17 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\external;
+namespace local_tekoaty\external;
 
-use local_oksigeniaaty\local\pin;
+use local_tekoaty\local\pin;
 
 /**
  * Tests for setting the app's PIN: a first one with the token alone, a change only with the one there is.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \local_oksigeniaaty\external\set_pin
+ * @covers \local_tekoaty\external\set_pin
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(set_pin::class)]
 final class set_pin_test extends \advanced_testcase {
@@ -63,7 +63,7 @@ final class set_pin_test extends \advanced_testcase {
      * Neither the function nor the renewal can be called from a web page's JavaScript.
      */
     public function test_not_for_ajax(): void {
-        foreach (['local_oksigeniaaty_set_pin', 'local_oksigeniaaty_renew'] as $name) {
+        foreach (['local_tekoaty_set_pin', 'local_tekoaty_renew'] as $name) {
             $this->assertFalse((bool) \core_external\external_api::external_function_info($name)->allowed_from_ajax);
         }
     }

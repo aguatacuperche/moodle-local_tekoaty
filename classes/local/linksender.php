@@ -14,10 +14,10 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
-use local_oksigeniaaty\api;
-use local_oksigeniaaty\task\send_links;
+use local_tekoaty\api;
+use local_tekoaty\task\send_links;
 
 /**
  * Sends the app to people: a few at once, and a whole class through the site's scheduled tasks, so that the page does
@@ -25,7 +25,7 @@ use local_oksigeniaaty\task\send_links;
  *
  * Whoever sends only ever starts the e-mail. The link goes to each person's own address and is never shown to the sender.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

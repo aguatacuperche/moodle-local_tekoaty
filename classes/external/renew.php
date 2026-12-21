@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\external;
+namespace local_tekoaty\external;
 
 use core_external\external_api;
 use core_external\external_function_parameters;
@@ -30,7 +30,7 @@ use core_external\external_value;
  * link, no password. A set PIN is required (so a leaked token cannot extend its own life); a wrong one is reported in
  * the response (so the pad can shake), not thrown.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -62,7 +62,7 @@ class renew extends external_api {
 
         $isprivileged = is_siteadmin($USER) || has_capability('moodle/site:config', $context);
         if (isguestuser() || \core\session\manager::is_loggedinas() || $isprivileged) {
-            throw new \moodle_exception('signinfailed', 'local_oksigeniaaty');
+            throw new \moodle_exception('signinfailed', 'local_tekoaty');
         }
 
         $userid = (int) $USER->id;
@@ -77,25 +77,25 @@ class renew extends external_api {
         $current = (int) ($token->validuntil ?? 0);
 
         // A set PIN is required to renew; without one, a valid token is enough (the token is the only factor anyway).
-        if (\local_oksigeniaaty\local\pin::has_pin($userid)) {
+        if (\local_tekoaty\local\pin::has_pin($userid)) {
             $pinui = [
-                'title' => get_string('pintitleenter', 'local_oksigeniaaty'),
-                'ok' => get_string('pinokenter', 'local_oksigeniaaty'),
-                'cancel' => get_string('pincancel', 'local_oksigeniaaty'),
-                'biometric' => get_string('pinbiometric', 'local_oksigeniaaty'),
-                'shuffle' => get_string('pinshuffle', 'local_oksigeniaaty'),
-                'shufflehelp' => get_string('pinshufflehelp', 'local_oksigeniaaty'),
+                'title' => get_string('pintitleenter', 'local_tekoaty'),
+                'ok' => get_string('pinokenter', 'local_tekoaty'),
+                'cancel' => get_string('pincancel', 'local_tekoaty'),
+                'biometric' => get_string('pinbiometric', 'local_tekoaty'),
+                'shuffle' => get_string('pinshuffle', 'local_tekoaty'),
+                'shufflehelp' => get_string('pinshufflehelp', 'local_tekoaty'),
             ];
 
             if ($params['pin'] === '') {
                 return self::ask($pinui, '', $current);
             }
-            if (\local_oksigeniaaty\local\pin::is_locked($userid)) {
-                return self::ask($pinui, get_string('pinlocked', 'local_oksigeniaaty'), $current);
+            if (\local_tekoaty\local\pin::is_locked($userid)) {
+                return self::ask($pinui, get_string('pinlocked', 'local_tekoaty'), $current);
             }
-            if (!\local_oksigeniaaty\local\pin::verify($userid, $params['pin'])) {
-                $locked = \local_oksigeniaaty\local\pin::is_locked($userid);
-                return self::ask($pinui, get_string($locked ? 'pinlocked' : 'pinwrong', 'local_oksigeniaaty'), $current);
+            if (!\local_tekoaty\local\pin::verify($userid, $params['pin'])) {
+                $locked = \local_tekoaty\local\pin::is_locked($userid);
+                return self::ask($pinui, get_string($locked ? 'pinlocked' : 'pinwrong', 'local_tekoaty'), $current);
             }
         }
 

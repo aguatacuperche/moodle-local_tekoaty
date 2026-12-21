@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\external;
+namespace local_tekoaty\external;
 
 use core_external\external_api;
 use core_external\external_function_parameters;
@@ -27,7 +27,7 @@ use core_external\external_value;
  * The app calls this with its own token after the first passwordless sign-in (trust on first use), so the PIN is a
  * second factor for later sign-ins and for renewing an expiring token.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -63,22 +63,22 @@ class set_pin extends external_api {
         // session or an administrator-level account (which cannot use passwordless sign-in anyway).
         $isprivileged = is_siteadmin($USER) || has_capability('moodle/site:config', $context);
         if (isguestuser() || \core\session\manager::is_loggedinas() || $isprivileged) {
-            throw new \moodle_exception('signinfailed', 'local_oksigeniaaty');
+            throw new \moodle_exception('signinfailed', 'local_tekoaty');
         }
 
         // Changing a PIN takes the one there is: whoever holds the token alone must not put their own and then renew it.
         // A forgotten one is reset on the web (forgotpin.php, resetpin.php), and then there is none to give.
         $userid = (int) $USER->id;
-        if (\local_oksigeniaaty\local\pin::has_pin($userid)) {
-            if (\local_oksigeniaaty\local\pin::is_locked($userid)) {
-                throw new \moodle_exception('pinlocked', 'local_oksigeniaaty');
+        if (\local_tekoaty\local\pin::has_pin($userid)) {
+            if (\local_tekoaty\local\pin::is_locked($userid)) {
+                throw new \moodle_exception('pinlocked', 'local_tekoaty');
             }
-            if (!\local_oksigeniaaty\local\pin::verify($userid, $params['currentpin'])) {
-                throw new \moodle_exception('pinwrong', 'local_oksigeniaaty');
+            if (!\local_tekoaty\local\pin::verify($userid, $params['currentpin'])) {
+                throw new \moodle_exception('pinwrong', 'local_tekoaty');
             }
         }
 
-        \local_oksigeniaaty\local\pin::set($userid, $params['pin']);
+        \local_tekoaty\local\pin::set($userid, $params['pin']);
 
         return ['status' => true];
     }

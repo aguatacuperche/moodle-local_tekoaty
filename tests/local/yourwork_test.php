@@ -14,15 +14,15 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * Tests for «Your work» on the app's home.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \local_oksigeniaaty\local\yourwork
+ * @covers \local_tekoaty\local\yourwork
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(yourwork::class)]
 final class yourwork_test extends \advanced_testcase {
@@ -279,7 +279,7 @@ final class yourwork_test extends \advanced_testcase {
         $this->assertSame($says, end($full['alerts'])['text']);
         $this->assertSame('The whole list, on the web', $full['beyondlabel']);
 
-        $home = $OUTPUT->render_from_template('local_oksigeniaaty/mobile_home', [
+        $home = $OUTPUT->render_from_template('local_tekoaty/mobile_home', [
             'work' => ['heading' => 'Your work', 'seeall' => 'See all', 'short' => true] + $work,
         ]);
         $this->assertSame(1, substr_count($home, 'class="aty-puerta aty-callado"'));
@@ -290,7 +290,7 @@ final class yourwork_test extends \advanced_testcase {
         $one = yourwork::shape(['doors' => [$board['doors'][3]], 'alerts' => [$silent]]);
         $this->assertTrue($one['single']);
         $this->assertSame(0, $one['total']);
-        $html = $OUTPUT->render_from_template('local_oksigeniaaty/mobile_home_work', [
+        $html = $OUTPUT->render_from_template('local_tekoaty/mobile_home_work', [
             'work' => ['heading' => 'Your work', 'seeall' => 'See all'] + $one,
         ]);
         $this->assertStringContainsString('class="aty-puerta-abierta-aviso aty-nivel-unknown aty-callado"', $html);
@@ -338,7 +338,7 @@ final class yourwork_test extends \advanced_testcase {
         $now = time();
         $work = yourwork::shape($this->board($now));
 
-        $home = $OUTPUT->render_from_template('local_oksigeniaaty/mobile_home', [
+        $home = $OUTPUT->render_from_template('local_tekoaty/mobile_home', [
             'work' => ['heading' => 'Your work', 'seeall' => 'See all', 'short' => true] + $work,
         ]);
         $this->assertStringContainsString('method="mobile_work"', $home);
@@ -358,7 +358,7 @@ final class yourwork_test extends \advanced_testcase {
         $this->assertStringContainsString('12 screens on', $home);
         $this->assertStringNotContainsString('3 groups', $home);
 
-        $page = $OUTPUT->render_from_template('local_oksigeniaaty/mobile_work', [
+        $page = $OUTPUT->render_from_template('local_tekoaty/mobile_work', [
             'hasdoors' => true, 'hasalerts' => true, 'groups' => $work['groups'], 'doors' => $work['doors'],
             'alertsheading' => 'To sort out', 'servicesheading' => 'Your services',
         ]);
@@ -372,7 +372,7 @@ final class yourwork_test extends \advanced_testcase {
         $this->assertStringNotContainsString('capture="true"', $page);
 
         $this->assertStringNotContainsString('on the web', $page);
-        $beyond = $OUTPUT->render_from_template('local_oksigeniaaty/mobile_work', [
+        $beyond = $OUTPUT->render_from_template('local_tekoaty/mobile_work', [
             'hasdoors' => true, 'hasalerts' => true, 'groups' => $work['groups'], 'doors' => [],
             'beyondlabel' => 'The whole list, on the web', 'beyondurl' => 'https://example.org/my/',
         ]);
@@ -386,7 +386,7 @@ final class yourwork_test extends \advanced_testcase {
         $board['doors'][1] += ['badge' => 54, 'badgeurl' => ''];
         $board['doors'][0]['actions'][0] += ['countlabel' => '3'];
         $counted = yourwork::shape($board);
-        $home = $OUTPUT->render_from_template('local_oksigeniaaty/mobile_home', [
+        $home = $OUTPUT->render_from_template('local_tekoaty/mobile_home', [
             'work' => ['heading' => 'Your work', 'seeall' => 'See all', 'short' => true] + $counted,
         ]);
         $link = '<a class="aty-globito aty-globito-enlace aty-nivel-urgent aty-globito-urgente" core-link ' .
@@ -398,14 +398,14 @@ final class yourwork_test extends \advanced_testcase {
             '<span class="aty-globito aty-nivel-attend" role="img" aria-label="54 to sort out in Families',
             $home
         );
-        $page = $OUTPUT->render_from_template('local_oksigeniaaty/mobile_work', [
+        $page = $OUTPUT->render_from_template('local_tekoaty/mobile_work', [
             'hasdoors' => true, 'hasalerts' => false, 'alerts' => [], 'doors' => $counted['doors'],
             'servicesheading' => 'Your services',
         ]);
         $this->assertStringContainsString('<span class="aty-nuevo">New</span>', $page);
         $this->assertStringContainsString('<span aria-hidden="true">3</span><span class="sr-only">3 to sort out</span>', $page);
         // One door, opened: its number in its head.
-        $single = $OUTPUT->render_from_template('local_oksigeniaaty/mobile_home', [
+        $single = $OUTPUT->render_from_template('local_tekoaty/mobile_home', [
             'work' => ['heading' => 'Your work', 'seeall' => 'See all', 'short' => true]
                 + yourwork::shape(['doors' => [$board['doors'][0]], 'alerts' => [$board['alerts'][0]]]),
         ]);
@@ -413,7 +413,7 @@ final class yourwork_test extends \advanced_testcase {
         $this->assertStringContainsString('aria-label="7 to sort out in Canteen, something urgent"><span class="aty-signo"', $single);
         $this->assertMatchesRegularExpression('#</svg></span>\s*7</span>#', $single);
 
-        $none = $OUTPUT->render_from_template('local_oksigeniaaty/mobile_work', ['hasdoors' => false, 'none' => 'Nothing.']);
+        $none = $OUTPUT->render_from_template('local_tekoaty/mobile_work', ['hasdoors' => false, 'none' => 'Nothing.']);
         $this->assertStringContainsString('Nothing.', $none);
     }
 
@@ -448,7 +448,7 @@ final class yourwork_test extends \advanced_testcase {
         );
         $this->assertSame(['urgent:Urgent:1', 'attend:To attend to:3', 'review:To review:1'], $groups);
 
-        $page = $OUTPUT->render_from_template('local_oksigeniaaty/mobile_work', [
+        $page = $OUTPUT->render_from_template('local_tekoaty/mobile_work', [
             'hasdoors' => true, 'hasalerts' => true, 'groups' => $work['groups'], 'doors' => $work['doors'],
             'alertsheading' => 'To sort out', 'servicesheading' => 'Your services',
         ]);

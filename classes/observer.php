@@ -14,12 +14,12 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty;
+namespace local_tekoaty;
 
 /**
- * Event observers for local_oksigeniaaty.
+ * Event observers for local_tekoaty.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -47,8 +47,8 @@ class observer {
             return;
         }
 
-        require_once($CFG->dirroot . '/local/oksigeniaaty/lib.php');
-        local_oksigeniaaty_refresh_appcss();
+        require_once($CFG->dirroot . '/local/tekoaty/lib.php');
+        local_tekoaty_refresh_appcss();
     }
 
     /**
@@ -60,7 +60,7 @@ class observer {
      */
     public static function notification_sent(\core\event\notification_sent $event): void {
         try {
-            \local_oksigeniaaty\local\bell::sent((int) $event->objectid);
+            \local_tekoaty\local\bell::sent((int) $event->objectid);
         } catch (\Throwable $e) {
             debugging('Aty: the bell could not look at a notification: ' . $e->getMessage(), DEBUG_DEVELOPER);
         }
@@ -74,7 +74,7 @@ class observer {
      */
     public static function family_adult_removed(\core\event\base $event): void {
         if ($event->relateduserid) {
-            \local_oksigeniaaty\local\familyaccount::remove((int) $event->relateduserid);
+            \local_tekoaty\local\familyaccount::remove((int) $event->relateduserid);
         }
     }
 
@@ -86,7 +86,7 @@ class observer {
      * @return void
      */
     public static function family_adult_updated(\core\event\base $event): void {
-        \local_oksigeniaaty\local\familyaccount::rename((int) $event->objectid);
+        \local_tekoaty\local\familyaccount::rename((int) $event->objectid);
     }
 
     /**
@@ -96,6 +96,6 @@ class observer {
      * @return void
      */
     public static function user_deleted(\core\event\user_deleted $event): void {
-        \local_oksigeniaaty\local\pin::delete((int) $event->objectid);
+        \local_tekoaty\local\pin::delete((int) $event->objectid);
     }
 }

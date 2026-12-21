@@ -1,9 +1,25 @@
 # Changelog
 
-All notable changes to `local_oksigeniaaty` are listed here. The format follows
+All notable changes to `local_tekoaty` (until 21 December 2026, `local_oksigeniaaty`) are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the plugin follows Moodle's date-based versioning.
 
 ## [Unreleased]
+
+### Changed (0.6.20-dev)
+
+- The plugin is now `local_tekoaty`, a name without any company's: until 21 December 2026 it was `local_oksigeniaaty`.
+  On a site with the old plugin, the install moves everything to the new name, with the same ids: its tables (the PINs
+  among them), settings, files, tasks, user preferences, notifications, web service functions, capabilities in every
+  context and the keys of the sign-in links and QR codes already given; the app's CSS address in the site's settings
+  points to the new plugin. Then the old plugin is uninstalled.
+- Nothing the app on people's phones calls breaks: the web service functions answer to their old names
+  (`local_oksigeniaaty_renew` and the rest), a child's page opens by its old class, and the token's answer keeps
+  `oksigeniaatylaunch`, the URL scheme `oksigeniaaty` and the app's identifier.
+- While the other plugins move to their new names, nothing they call breaks either: the old classes are aliases of the
+  new ones, the callbacks are looked for with both suffixes (`_tekoaty_home_cards` and `_oksigeniaaty_home_cards`, and
+  the rest), each plugin once, and a notice sent with a plugin's old name is the same kind as with its new one. Aty calls
+  Marandu and the dashboard block by their new classes, or by the old ones on a site that still has them.
+- Its name in the site's lists is «Aty».
 
 ### Changed (0.6.19-dev)
 

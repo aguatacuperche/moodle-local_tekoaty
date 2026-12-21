@@ -1,4 +1,4 @@
-# Contributing to local_oksigeniaaty
+# Contributing to local_tekoaty
 
 Thanks for taking the time. The plugin is in alpha and changes fast; open an issue before a large PR so we can agree on
 the approach.
@@ -24,7 +24,7 @@ secret scan (Gitleaks) and the check of commit messages. To run the PHPUnit test
 
 ```bash
 php admin/tool/phpunit/cli/init.php
-vendor/bin/phpunit --testsuite local_oksigeniaaty_testsuite
+vendor/bin/phpunit --testsuite local_tekoaty_testsuite
 ```
 
 ## Pull requests

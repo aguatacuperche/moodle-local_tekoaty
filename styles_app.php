@@ -20,7 +20,7 @@
  * The app loads this before a user logs in, so the login screen carries the brand too; the script needs no session.
  * The URL carries a ?v= that changes whenever the design changes, so the response is cached hard.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -29,15 +29,15 @@ define('NO_MOODLE_COOKIES', true);
 define('NO_DEBUG_DISPLAY', true);
 
 require(__DIR__ . '/../../config.php');
-require_once($CFG->dirroot . '/local/oksigeniaaty/lib.php');
+require_once($CFG->dirroot . '/local/tekoaty/lib.php');
 
-$brand = (string) get_config('local_oksigeniaaty', 'brandcolour');
-$css = \local_oksigeniaaty\local\appcss::generate($brand);
+$brand = (string) get_config('local_tekoaty', 'brandcolour');
+$css = \local_tekoaty\local\appcss::generate($brand);
 
 // Append the client's own app CSS (Boost Union's mobilescss box or this plugin's extracss) after the brand skin, so a
 // site keeps its course styles and nothing is lost to a single mobilecssurl slot. The brand goes first; the client CSS
 // last, so a site can fine-tune on top.
-$clientcss = local_oksigeniaaty_client_css();
+$clientcss = local_tekoaty_client_css();
 if (trim($clientcss) !== '') {
     $css .= "\n\n/* Client app CSS (Boost Union mobilescss or plugin extracss). */\n" . $clientcss;
 }

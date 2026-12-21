@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 }}
 {{!
-    @template local_oksigeniaaty/mobile_family_add
+    @template local_tekoaty/mobile_family_add
 
     Another child's code, scanned from the letter's QR or typed, in the app. Scanning goes first and big, with the letter
     and its QR drawn: it showed only where the app can scan (a phone); its JavaScript, fixed,
@@ -53,7 +53,7 @@
     <ion-input class="aty-codigo-campo" aria-label="{{codelabel}}" placeholder="XXXX-XXXX" maxlength="9"
         autocapitalize="characters" autocomplete="off" [(ngModel)]="CONTENT_OTHERDATA.code"></ion-input>
     <p class="aty-codigo-donde">{{codewhere}}</p>
-    <ion-button expand="block" class="aty-codigo-anadir" core-site-plugins-call-ws name="local_oksigeniaaty_family_claim"
+    <ion-button expand="block" class="aty-codigo-anadir" core-site-plugins-call-ws name="local_tekoaty_family_claim"
         [params]="{code: CONTENT_OTHERDATA.code}"
         [preSets]="{getFromCache: 0, saveToCache: 0}"
         successMessage="{{sent}}" goBackOnSuccess="true"

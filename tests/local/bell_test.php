@@ -14,17 +14,17 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * The app's bell counts what reached the web's bell or the app, and nothing that went only by e-mail.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @category   test
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaaty\local\bell
- * @covers     \local_oksigeniaaty\observer
+ * @covers     \local_tekoaty\local\bell
+ * @covers     \local_tekoaty\observer
  */
 final class bell_test extends \advanced_testcase {
     /** @var string The preference of Moodle's «new sign-in» notice. */

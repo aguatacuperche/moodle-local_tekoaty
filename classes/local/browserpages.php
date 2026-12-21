@@ -14,19 +14,19 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * The pages of the site that work better in the phone's own browser than inside the app.
  *
  * Inside the app a page lives in its in-app browser, which has no share sheet, cannot save a file made on the page, does
  * not hand a calendar file or a WhatsApp or Telegram link to its app, and has less memory for a long video. A plugin
- * whose pages need that says which through `<component>_oksigeniaaty_browser_pages(): string[]` in its lib.php: paths
+ * whose pages need that says which through `<component>_tekoaty_browser_pages(): string[]` in its lib.php: paths
  * from the site's root, a page ('/local/example/share.php') or a whole folder ('/local/example/public/'). On those pages
  * the "open in the app" bar does not show, and a row, a tile or a shortcut of the app's home that leads to one opens it
  * in the phone's browser.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -45,7 +45,7 @@ class browserpages {
         }
 
         $paths = [];
-        foreach (get_plugins_with_function('oksigeniaaty_browser_pages') as $plugins) {
+        foreach (teko::plugins_with_function('tekoaty_browser_pages') as $plugins) {
             foreach ($plugins as $function) {
                 try {
                     $given = $function();
@@ -74,7 +74,7 @@ class browserpages {
     public static function matches(string $url, ?array $paths = null): bool {
         global $CFG;
 
-        $target = \local_oksigeniaaty\api::local_target($url);
+        $target = \local_tekoaty\api::local_target($url);
         if ($target === null) {
             return false;
         }

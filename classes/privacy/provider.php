@@ -17,12 +17,12 @@
 /**
  * Privacy provider.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace local_oksigeniaaty\privacy;
+namespace local_tekoaty\privacy;
 
 use context;
 use context_user;
@@ -33,11 +33,11 @@ use core_privacy\local\request\contextlist;
 use core_privacy\local\request\transform;
 use core_privacy\local\request\userlist;
 use core_privacy\local\request\writer;
-use local_oksigeniaaty\local\loginkey;
-use local_oksigeniaaty\local\mfagate;
-use local_oksigeniaaty\local\notes;
-use local_oksigeniaaty\local\pin;
-use local_oksigeniaaty\local\proposals;
+use local_tekoaty\local\loginkey;
+use local_tekoaty\local\mfagate;
+use local_tekoaty\local\notes;
+use local_tekoaty\local\pin;
+use local_tekoaty\local\proposals;
 
 /**
  * The plugin keeps the one-time sign-in keys it issues, the app PIN and, from «Suggestions», what a person proposed and
@@ -57,7 +57,7 @@ class provider implements
      * @return collection
      */
     public static function get_metadata(collection $collection): collection {
-        $collection->add_database_table('local_oksigeniaaty_pin', [
+        $collection->add_database_table('local_tekoaty_pin', [
             'userid' => 'privacy:metadata:pin:userid',
             'pinhash' => 'privacy:metadata:pin:pinhash',
             'fails' => 'privacy:metadata:pin:fails',
@@ -109,7 +109,7 @@ class provider implements
         global $DB;
 
         $contextlist = new contextlist();
-        $haspin = $DB->record_exists('local_oksigeniaaty_pin', ['userid' => $userid]);
+        $haspin = $DB->record_exists('local_tekoaty_pin', ['userid' => $userid]);
         [$insql, $params] = $DB->get_in_or_equal(self::KEYSCRIPTS);
         $params[] = $userid;
         $haskey = $DB->record_exists_select('user_private_key', "script $insql AND userid = ?", $params);
@@ -135,7 +135,7 @@ class provider implements
         }
 
         $userid = $context->instanceid;
-        $haspin = $DB->record_exists('local_oksigeniaaty_pin', ['userid' => $userid]);
+        $haspin = $DB->record_exists('local_tekoaty_pin', ['userid' => $userid]);
         [$insql, $params] = $DB->get_in_or_equal(self::KEYSCRIPTS);
         $params[] = $userid;
         $haskey = $DB->record_exists_select('user_private_key', "script $insql AND userid = ?", $params);
@@ -159,10 +159,10 @@ class provider implements
                 continue;
             }
 
-            $pinrecord = $DB->get_record('local_oksigeniaaty_pin', ['userid' => $user->id]);
+            $pinrecord = $DB->get_record('local_tekoaty_pin', ['userid' => $user->id]);
             if ($pinrecord) {
                 writer::with_context($context)->export_data(
-                    [get_string('privacy:metadata:pin', 'local_oksigeniaaty')],
+                    [get_string('privacy:metadata:pin', 'local_tekoaty')],
                     (object) [
                         'pinset' => transform::yesno(true),
                         'lockuntil' => $pinrecord->lockuntil ? transform::datetime($pinrecord->lockuntil) : '-',
@@ -183,7 +183,7 @@ class provider implements
                     ];
                 }
                 writer::with_context($context)->export_data(
-                    [get_string('privacy:metadata:loginkey', 'local_oksigeniaaty')],
+                    [get_string('privacy:metadata:loginkey', 'local_tekoaty')],
                     (object) ['keys' => $rows]
                 );
             }
@@ -202,7 +202,7 @@ class provider implements
             ], $DB->get_records(notes::TABLE, ['userid' => $user->id], 'id')));
             if ($proposals || $notes) {
                 writer::with_context($context)->export_data(
-                    [get_string('privacy:metadata:proposal', 'local_oksigeniaaty')],
+                    [get_string('privacy:metadata:proposal', 'local_tekoaty')],
                     (object) ['proposals' => $proposals, 'notes' => $notes]
                 );
             }
@@ -273,7 +273,7 @@ class provider implements
         foreach ($DB->get_fieldset_select(proposals::TABLE, 'id', 'userid = ?', [$userid]) as $proposalid) {
             get_file_storage()->delete_area_files(
                 \context_system::instance()->id,
-                'local_oksigeniaaty',
+                'local_tekoaty',
                 proposals::AREA,
                 (int) $proposalid
             );

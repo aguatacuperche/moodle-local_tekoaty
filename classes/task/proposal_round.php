@@ -16,15 +16,15 @@
 
 // Copied from Oksigenia Marandu by kit/proponer of hq: do not edit it here.
 
-namespace local_oksigeniaaty\task;
+namespace local_tekoaty\task;
 
-use local_oksigeniaaty\local\proposals;
+use local_tekoaty\local\proposals;
 
 /**
  * The hourly round of the suggestions: what waits to go to Oksigenia, what Oksigenia has, and the summary of the ideas
  * of the day.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -35,7 +35,7 @@ class proposal_round extends \core\task\scheduled_task {
      * @return string
      */
     public function get_name() {
-        return get_string('task:proposalround', 'local_oksigeniaaty');
+        return get_string('task:proposalround', 'local_tekoaty');
     }
 
     /**

@@ -14,17 +14,17 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\output;
+namespace local_tekoaty\output;
 
-use local_oksigeniaaty\local\linkroster;
-use local_oksigeniaaty\local\sendapp as logic;
+use local_tekoaty\local\linkroster;
+use local_tekoaty\local\sendapp as logic;
 
 /**
  * The page «Send the app» (13 November 2026): one search for a course, a person or a cohort; the courses under way
  * as cards, those with most people still without the app first; and, once one is chosen, a phone for each person, the
  * button for those still waiting, with its question in place, and the people by how they stand.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -71,7 +71,7 @@ class sendapp implements \renderable, \templatable {
     }
 
     /**
-     * The context of local_oksigeniaaty/sendapp.
+     * The context of local_tekoaty/sendapp.
      *
      * @param \renderer_base $output The renderer.
      * @return array
@@ -85,9 +85,9 @@ class sendapp implements \renderable, \templatable {
             $hint = $rights['cohorts'] ? 'sendapp:searchhintcohorts' : 'sendapp:searchhintcourses';
         }
         $context = [
-            'searchurl' => (new \moodle_url('/local/oksigeniaaty/sendapp.php'))->out(false),
+            'searchurl' => (new \moodle_url('/local/tekoaty/sendapp.php'))->out(false),
             'q' => $this->view->q,
-            'searchhint' => get_string($hint, 'local_oksigeniaaty'),
+            'searchhint' => get_string($hint, 'local_tekoaty'),
             'canmobile' => logic::app_on(),
             'sesskey' => sesskey(),
         ];
@@ -126,7 +126,7 @@ class sendapp implements \renderable, \templatable {
         $people = $this->people($list['rows'], false, $output);
 
         return [
-            'resultstitle' => get_string('sendapp:results', 'local_oksigeniaaty', $q),
+            'resultstitle' => get_string('sendapp:results', 'local_tekoaty', $q),
             'rescourses' => $courses,
             'hasrescourses' => (bool) $courses,
             'rescohorts' => $cohorts,
@@ -137,7 +137,7 @@ class sendapp implements \renderable, \templatable {
             'respeoplemoreurl' => $list['moreurl'],
             'respeoplemoretext' => $list['moretext'],
             'noresults' => !$courses && !$cohorts && !$people,
-            'noresultstext' => get_string('sendapp:noresults', 'local_oksigeniaaty', $q),
+            'noresultstext' => get_string('sendapp:noresults', 'local_tekoaty', $q),
             'truncated' => count($this->view->users) >= linkroster::MAX,
             'max' => linkroster::MAX,
         ];
@@ -150,7 +150,7 @@ class sendapp implements \renderable, \templatable {
      * @return array
      */
     protected function chosen(\renderer_base $output): array {
-        $component = 'local_oksigeniaaty';
+        $component = 'local_tekoaty';
         $counts = linkroster::counts($this->rows);
         $people = count($this->rows);
         $waiting = $counts[linkroster::WAITING];
@@ -201,7 +201,7 @@ class sendapp implements \renderable, \templatable {
         }
 
         return [
-            'backurl' => (new \moodle_url('/local/oksigeniaaty/sendapp.php'))->out(false),
+            'backurl' => (new \moodle_url('/local/tekoaty/sendapp.php'))->out(false),
             'name' => $name,
             'detail' => $detail,
             'groups' => $groups,
@@ -237,7 +237,7 @@ class sendapp implements \renderable, \templatable {
         $whole = $this->whole === $list;
         $shown = $whole ? $rows : array_slice($rows, 0, logic::PERLIST);
         $more = count($shown) < count($rows);
-        $moreurl = new \moodle_url($this->here, ['all' => $list], 'local-oksigeniaaty-send-' . $list);
+        $moreurl = new \moodle_url($this->here, ['all' => $list], 'local-tekoaty-send-' . $list);
 
         return [
             'rows' => $shown,
@@ -245,12 +245,12 @@ class sendapp implements \renderable, \templatable {
             'expanded' => $whole,
             'more' => $more,
             'moreurl' => $more ? $moreurl->out(false) : '',
-            'moretext' => $more ? get_string('sendapp:seeall', 'local_oksigeniaaty', count($rows)) : '',
+            'moretext' => $more ? get_string('sendapp:seeall', 'local_tekoaty', count($rows)) : '',
         ];
     }
 
     /**
-     * The rows of some people for local_oksigeniaaty/sendapp_row.
+     * The rows of some people for local_tekoaty/sendapp_row.
      *
      * @param array[] $rows The people, from linkroster::rows().
      * @param bool $short In a list of one state, whose title says it already: the short labels.
@@ -259,7 +259,7 @@ class sendapp implements \renderable, \templatable {
      * @return array[]
      */
     protected function people(array $rows, bool $short, \renderer_base $output, ?array $withpin = null): array {
-        $component = 'local_oksigeniaaty';
+        $component = 'local_tekoaty';
         $appon = logic::app_on();
         $canfix = has_capability('moodle/user:update', \context_system::instance());
         $withpin = $withpin ?? logic::with_pin(array_map(fn($row) => (int) $row['user']->id, $rows));
@@ -307,14 +307,14 @@ class sendapp implements \renderable, \templatable {
     }
 
     /**
-     * A course as a card for local_oksigeniaaty/sendapp_course.
+     * A course as a card for local_tekoaty/sendapp_course.
      *
      * @param \stdClass $course The course.
      * @param array[] $rows How its people stand.
      * @return array
      */
     protected function card(\stdClass $course, array $rows): array {
-        $component = 'local_oksigeniaaty';
+        $component = 'local_tekoaty';
         $counts = linkroster::counts($rows);
         $people = count($rows);
         $waiting = $counts[linkroster::WAITING];
@@ -322,7 +322,7 @@ class sendapp implements \renderable, \templatable {
 
         return [
             'id' => (int) $course->id,
-            'url' => (new \moodle_url('/local/oksigeniaaty/sendapp.php', ['courseid' => $course->id]))->out(false),
+            'url' => (new \moodle_url('/local/tekoaty/sendapp.php', ['courseid' => $course->id]))->out(false),
             'name' => format_string($course->fullname, true, ['context' => \context_course::instance($course->id)]),
             'detail' => get_string($people === 1 ? 'sendapp:coursedetailone' : 'sendapp:coursedetail', $component, $a),
             'waiting' => $waiting,
@@ -340,7 +340,7 @@ class sendapp implements \renderable, \templatable {
      */
     protected function chip(\stdClass $cohort): array {
         return [
-            'url' => (new \moodle_url('/local/oksigeniaaty/sendapp.php', ['cohortid' => $cohort->id]))->out(false),
+            'url' => (new \moodle_url('/local/tekoaty/sendapp.php', ['cohortid' => $cohort->id]))->out(false),
             'name' => format_string($cohort->name, true, ['context' => \context::instance_by_id($cohort->contextid)]),
             'total' => (int) $cohort->total,
         ];
@@ -363,10 +363,10 @@ class sendapp implements \renderable, \templatable {
             return [];
         }
         $context = \context_course::instance($course->id);
-        $url = new \moodle_url('/local/oksigeniaaty/sendapp.php', ['courseid' => $course->id]);
+        $url = new \moodle_url('/local/tekoaty/sendapp.php', ['courseid' => $course->id]);
         $chips = [[
             'url' => $url->out(false),
-            'name' => get_string($own === null ? 'sendapp:wholecourse' : 'sendapp:owngroups', 'local_oksigeniaaty'),
+            'name' => get_string($own === null ? 'sendapp:wholecourse' : 'sendapp:owngroups', 'local_tekoaty'),
             'current' => !$this->view->groupid,
         ]];
         foreach ($groups as $group) {

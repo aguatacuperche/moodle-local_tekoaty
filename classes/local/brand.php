@@ -14,15 +14,15 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * A user's own brand, on top of the site's: in a site shared by several schools or libraries (such as ayvurenda.com),
- * each person sees theirs. Other plugins say which, with a function `<component>_oksigeniaaty_user_brand(int $userid)`
+ * each person sees theirs. Other plugins say which, with a function `<component>_tekoaty_user_brand(int $userid)`
  * in their lib.php that returns null or an array with `name`, `colour` (#rrggbb) and, if they have them, `logo` (a URL),
  * `tagline` and `url`.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -35,7 +35,7 @@ class brand {
      *     picture, a photo or an illustration, fills the home's hero.
      */
     public static function for_user(int $userid): ?array {
-        foreach (get_plugins_with_function('oksigeniaaty_user_brand') as $plugins) {
+        foreach (teko::plugins_with_function('tekoaty_user_brand') as $plugins) {
             foreach ($plugins as $function) {
                 // One plugin that fails, or gives something odd, does not take the home, the sign-in style or the mails down.
                 try {

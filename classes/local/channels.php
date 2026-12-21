@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * "Where to get your notices": the places a site can reach someone, and how to connect the ones they do not use yet.
@@ -22,7 +22,7 @@ namespace local_oksigeniaaty\local;
  * WhatsApp and Telegram come from Oksigenia Marandu when the site has it. Which notice goes by which of them stays in
  * Moodle's notification preferences, which the app already shows.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -45,7 +45,8 @@ class channels {
      * @return array By channel, with name and ready; empty without Marandu.
      */
     private static function site_channels(): array {
-        return class_exists(\local_oksigeniamarandu\api::class) ? \local_oksigeniamarandu\api::channels() : [];
+        $api = teko::cls('\\local_tekomarandu\\api');
+        return $api ? $api::channels() : [];
     }
 
     /**
@@ -65,10 +66,10 @@ class channels {
         }
 
         return [
-            'heading' => get_string('channels:home', 'local_oksigeniaaty'),
+            'heading' => get_string('channels:home', 'local_tekoaty'),
             'rows' => $rows,
-            'connectlabel' => get_string('channels:connect', 'local_oksigeniaaty'),
-            'more' => get_string('channels:title', 'local_oksigeniaaty'),
+            'connectlabel' => get_string('channels:connect', 'local_tekoaty'),
+            'more' => get_string('channels:title', 'local_tekoaty'),
         ];
     }
 
@@ -84,18 +85,18 @@ class channels {
         $rows = [];
         if (!empty($CFG->airnotifieraccesskey) && $DB->get_field('message_processors', 'enabled', ['name' => 'airnotifier'])) {
             $rows[] = self::row(
-                get_string('channels:app', 'local_oksigeniaaty'),
+                get_string('channels:app', 'local_tekoaty'),
                 'fas-mobile-screen',
-                get_string('channels:appdetail', 'local_oksigeniaaty'),
+                get_string('channels:appdetail', 'local_tekoaty'),
                 true
             );
         }
         // An account of a family with no address of its own has an invented one, which is nobody's.
         if (!familyaccount::is_own($user) || validate_email((string) $user->email) && !self::invented((string) $user->email)) {
             $rows[] = self::row(
-                get_string('channels:email', 'local_oksigeniaaty'),
+                get_string('channels:email', 'local_tekoaty'),
                 'fas-envelope',
-                $user->emailstop ? get_string('channels:emailoff', 'local_oksigeniaaty') : (string) $user->email,
+                $user->emailstop ? get_string('channels:emailoff', 'local_tekoaty') : (string) $user->email,
                 !$user->emailstop
             );
         }
@@ -134,17 +135,20 @@ class channels {
         global $DB;
 
         $adultid = 0;
-        if (class_exists(\local_oksigeniafamily\api::class)) {
+        if (class_exists(\local_tekofamily\api::class)) {
             $adultid = (int) $DB->get_field(
-                'local_oksigeniafamily_adult',
+                'local_tekofamily_adult',
                 'id',
                 ['userid' => $userid, 'status' => 'active'],
                 IGNORE_MULTIPLE
             );
         }
 
-        return $adultid ? \local_oksigeniamarandu\api::adult_channels($adultid)
-            : \local_oksigeniamarandu\api::user_channels($userid);
+        $api = teko::cls('\\local_tekomarandu\\api');
+        if (!$api) {
+            return [];
+        }
+        return $adultid ? $api::adult_channels($adultid) : $api::user_channels($userid);
     }
 
     /**
@@ -164,7 +168,7 @@ class channels {
             'detail' => $detail,
             'on' => $on,
             'url' => $url,
-            'connect' => $url === '' ? '' : get_string('channels:connectname', 'local_oksigeniaaty', $name),
+            'connect' => $url === '' ? '' : get_string('channels:connectname', 'local_tekoaty', $name),
         ];
     }
 }

@@ -16,15 +16,15 @@
 
 // Copied from Oksigenia Marandu by kit/proponer of hq: do not edit it here.
 
-namespace local_oksigeniaaty\task;
+namespace local_tekoaty\task;
 
-use local_oksigeniaaty\local\proposals;
+use local_tekoaty\local\proposals;
 
 /**
  * A suggestion passed to Oksigenia goes to its receiver, a few seconds after it was passed: the time to undo. If the
  * receiver does not take it now, the hourly round tries again.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

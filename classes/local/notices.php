@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * The notices of the app in two: what asks something of the person, first, and what is only for knowing.
@@ -22,22 +22,22 @@ namespace local_oksigeniaaty\local;
  * A notification that asks something (approve, answer, give back a book, hand in a task) is one the person has to act
  * on; the others only tell. The app shows the first as cards, each with the button to the place where it is done, and
  * its bell counts only them. Which kinds ask is said here for Moodle's own and for the plugins of Oksigenia, and any
- * plugin may say it of its own with a function in its lib.php, <component>_oksigeniaaty_notices(), which returns
+ * plugin may say it of its own with a function in its lib.php, <component>_tekoaty_notices(), which returns
  * ['service' => its short name, 'asks' => [eventtype => the words for several, with {$a}, or null]]. A kind nobody
  * names is only for knowing: that is the safe side, it never lights the bell.
  *
  * A notice says that something waited when it was sent, and it stays unread after the thing is done somewhere else (on the
  * web, by someone else of the team): the app would go on asking for what nobody has to do any more. For the kinds whose
- * plugin says in «Your work» (<component>_oksigenia_work(), the dashboard block's contract) what waits now, and with a
+ * plugin says in «Your work» (<component>_teko_work(), the dashboard block's contract) what waits now, and with a
  * line to the very page the notice goes to, the notices close by themselves: once the plugin has no line to that page for
  * the person, they are marked as read, on opening the app and every ten minutes, so they leave the web's bell too. While
  * the thing waits, its card says what the plugin says now («1 sending waits for your approval»), not how many notices
  * came. A notice younger than twenty minutes is left alone, as a plugin may keep its figures for a while, and a plugin
  * that cannot say (no «Your work», a failure, no door of the person's) leaves its notices as they are: not knowing is not
  * the same as nothing waiting. Which kinds close so is said here for Oksigenia's, and a plugin may say it of its own with
- * 'settles' => [eventtype, ...] in <component>_oksigeniaaty_notices().
+ * 'settles' => [eventtype, ...] in <component>_tekoaty_notices().
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -52,25 +52,26 @@ class notices {
         'mod_assign' => ['assign_due_soon' => true, 'assign_overdue' => true, 'assign_due_digest' => false],
         'mod_quiz' => ['attempt_overdue' => false],
         'mod_feedback' => ['message' => false],
-        'local_oksigeniameals' => [
+        'local_tekomeals' => [
             'choosingopen' => true, 'choosingreminder' => true, 'dayrequest' => true, 'dietlist' => false,
             'familyanswers' => true, 'lightwaiting' => false, 'menumissing' => false, 'proposal' => true,
             'sendsheld' => true,
         ],
-        'local_oksigeniaeguahe' => [
+        'local_tekoeguahe' => [
             'detailsready' => true, 'listheld' => false, 'newfamily' => true, 'renewalasked' => false, 'proposal' => true,
         ],
-        'local_oksigeniaayvurenda' => [
+        'local_tekoayvurenda' => [
             'bankreturn' => false, 'holdready' => false, 'overdue' => true, 'readersheld' => false, 'stafftodo' => false,
             'yearreturn' => false, 'proposal' => true,
         ],
-        'local_oksigeniamarandu' => ['chat' => true, 'wachannel' => false, 'proposal' => true],
-        'local_oksigeniafamily' => ['consent' => true, 'consentconflict' => true, 'proposal' => true],
-        'local_oksigeniahechauka' => ['proposal' => true],
-        'local_oksigeniaaty' => ['proposal' => true],
+        'local_tekomarandu' => ['chat' => true, 'wachannel' => false, 'proposal' => true],
+        'local_tekofamily' => ['consent' => true, 'consentconflict' => true, 'proposal' => true],
+        'local_tekohechauka' => ['proposal' => true],
+        'local_tekoaty' => ['proposal' => true],
+        'local_tesape' => ['proposal' => true],
         'local_oksigeniatesape' => ['proposal' => true],
         'local_oksigeniaclasstools' => ['proposal' => true],
-        'block_oksigeniatembiapo' => ['proposal' => true],
+        'block_tekotembiapo' => ['proposal' => true],
         'block_oksigeniaaravo' => ['proposal' => true],
     ];
 
@@ -89,8 +90,8 @@ class notices {
      *     days asked for in the canteen, whose line opens only the first day.
      */
     private const SETTLE = [
-        'local_oksigeniameals' => ['familyanswers', 'sendsheld'],
-        'local_oksigeniaeguahe' => ['detailsready'],
+        'local_tekomeals' => ['familyanswers', 'sendsheld'],
+        'local_tekoeguahe' => ['detailsready'],
     ];
 
     /** @var int Seconds a notice is left alone before it can close by itself: a plugin may keep its figures a while. */
@@ -133,6 +134,13 @@ class notices {
                 $catalogue[$component][(string) $eventtype] = $many === null ? null : (string) $many;
             }
         }
+        // While the plugins move to their teko names, their notices come with either name: the ones sent before the move
+        // keep the old one. Each kind is known by both (shared/nombres-teko.md in hq).
+        foreach (array_keys($catalogue) as $component) {
+            foreach (teko::names((string) $component) as $name) {
+                $catalogue[$name] ??= $catalogue[$component];
+            }
+        }
 
         return self::$catalogue = array_filter($catalogue);
     }
@@ -149,7 +157,7 @@ class notices {
 
     /**
      * Who gives the doors of «Your work» in place of the plugins, in tests: a function of (component, userid) that
-     * returns the doors, as <component>_oksigenia_work() does.
+     * returns the doors, as <component>_teko_work() does.
      *
      * @param callable|null $source The function, or null for the plugins themselves.
      */
@@ -365,17 +373,17 @@ class notices {
 
     /**
      * Whether the notices of a kind close by themselves once their plugin no longer has them waiting: said here for
-     * Oksigenia's, or by the plugin with 'settles' in <component>_oksigeniaaty_notices(). Only for a kind that asks.
+     * Oksigenia's, or by the plugin with 'settles' in <component>_tekoaty_notices(). Only for a kind that asks.
      *
      * @param string $component The component that sent it.
      * @param string $eventtype Its name in the component.
      * @return bool
      */
     public static function settles(string $component, string $eventtype): bool {
-        $declared = self::declared()[$component] ?? null;
+        $declared = self::declared()[$component] ?? self::declared()[teko::new($component)] ?? null;
         $kinds = is_array($declared) && array_key_exists('settles', $declared)
             ? array_map('strval', array_values((array) $declared['settles']))
-            : (self::SETTLE[$component] ?? []);
+            : (self::SETTLE[teko::new($component)] ?? []);
 
         return in_array($eventtype, $kinds, true) && self::asks($component, $eventtype);
     }
@@ -399,9 +407,15 @@ class notices {
             if (self::$source !== null) {
                 $doors = (self::$source)($component, $userid);
             } else {
-                // Moodle 4.5 throws for a plugin that is not installed, where 5.x says there is no function.
-                $function = \core_component::get_component_directory($component)
-                    ? component_callback_exists($component, 'oksigenia_work') : false;
+                // Moodle 4.5 throws for a plugin that is not installed, where 5.x says there is no function. A notice sent
+                // before its plugin moved to its teko name names the old one; the block's contract is <component>_teko_work
+                // (until 21-12-2026, _oksigenia_work).
+                $installed = teko::installed($component);
+                $function = false;
+                if (\core_component::get_component_directory($installed)) {
+                    $function = component_callback_exists($installed, 'teko_work')
+                        ?: component_callback_exists($installed, 'oksigenia_work');
+                }
                 $doors = $function ? $function($userid) : null;
             }
         } catch (\Throwable $e) {
@@ -552,16 +566,17 @@ class notices {
      */
     public static function service(string $component, string $eventtype): string {
         $sm = get_string_manager();
-        $declared = self::declared()[$component]['service'] ?? null;
+        $declared = self::declared()[$component]['service'] ?? self::declared()[teko::new($component)]['service'] ?? null;
         if (is_string($declared) && trim($declared) !== '') {
             return trim($declared);
         }
         if ($component === 'moodle' || $component === 'core') {
-            return get_string('notices:service:core:' . (self::CORE_SERVICES[$eventtype] ?? 'site'), 'local_oksigeniaaty');
+            return get_string('notices:service:core:' . (self::CORE_SERVICES[$eventtype] ?? 'site'), 'local_tekoaty');
         }
-        if ($sm->string_exists('notices:service:' . $component, 'local_oksigeniaaty')) {
-            return get_string('notices:service:' . $component, 'local_oksigeniaaty');
+        if ($sm->string_exists('notices:service:' . teko::new($component), 'local_tekoaty')) {
+            return get_string('notices:service:' . teko::new($component), 'local_tekoaty');
         }
+        $component = teko::installed($component);
         if (str_starts_with($component, 'mod_') && $sm->string_exists('modulename', $component)) {
             return get_string('modulename', $component);
         }
@@ -569,7 +584,7 @@ class notices {
             return get_string('pluginname', $component);
         }
 
-        return get_string('notices:service:core:site', 'local_oksigeniaaty');
+        return get_string('notices:service:core:site', 'local_tekoaty');
     }
 
     /**
@@ -584,6 +599,7 @@ class notices {
         if ($component === 'moodle' || $component === 'core' || str_starts_with($component, 'mod_')) {
             return '';
         }
+        $component = teko::installed($component);
         $dir = \core_component::get_component_directory($component);
         if (!$dir || (!is_file($dir . '/pix/icon.svg') && !is_file($dir . '/pix/icon.png'))) {
             return '';
@@ -600,6 +616,7 @@ class notices {
      * @return string|null
      */
     private static function kind_name(string $component, string $eventtype): ?string {
+        $component = teko::installed($component);
         if (!get_string_manager()->string_exists('messageprovider:' . $eventtype, $component)) {
             return null;
         }
@@ -615,12 +632,13 @@ class notices {
      * @return string|null
      */
     private static function many_string(string $component, string $eventtype): ?string {
-        $identifier = $eventtype === 'proposal' ? 'notices:many:proposal' : 'notices:many:' . $component . ':' . $eventtype;
-        if (!get_string_manager()->string_exists($identifier, 'local_oksigeniaaty')) {
+        $identifier = $eventtype === 'proposal' ? 'notices:many:proposal'
+            : 'notices:many:' . teko::new($component) . ':' . $eventtype;
+        if (!get_string_manager()->string_exists($identifier, 'local_tekoaty')) {
             return null;
         }
 
-        return get_string($identifier, 'local_oksigeniaaty', '{$a}');
+        return get_string($identifier, 'local_tekoaty', '{$a}');
     }
 
     /**
@@ -633,14 +651,14 @@ class notices {
             return self::$declared;
         }
         $declared = [];
-        foreach (get_plugins_with_function('oksigeniaaty_notices') as $plugintype => $plugins) {
+        foreach (teko::plugins_with_function('tekoaty_notices') as $plugintype => $plugins) {
             foreach ($plugins as $pluginname => $function) {
                 try {
                     $said = $function();
                 } catch (\Throwable $e) {
                     // One plugin that fails does not take the notices down.
                     debugging(
-                        'oksigeniaaty_notices of ' . $plugintype . '_' . $pluginname . ': ' . $e->getMessage(),
+                        'tekoaty_notices of ' . $plugintype . '_' . $pluginname . ': ' . $e->getMessage(),
                         DEBUG_DEVELOPER
                     );
                     continue;

@@ -21,39 +21,39 @@
  * key signs in without the PIN. Here, signed in as the account (in the app, or on the web), the key it asked for in the
  * last half hour goes on to the sign-in bridge, which opens the app to set a new PIN. Without one, it says so.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 require(__DIR__ . '/../../config.php');
-require_once($CFG->dirroot . '/local/oksigeniaaty/lib.php');
+require_once($CFG->dirroot . '/local/tekoaty/lib.php');
 
 require_login(null, false);
 
 // Never for the guest, nor for an impersonated session: that would hand over the impersonated user's key.
 if (isguestuser() || \core\session\manager::is_loggedinas()) {
-    throw new moodle_exception('signinfailed', 'local_oksigeniaaty');
+    throw new moodle_exception('signinfailed', 'local_tekoaty');
 }
 
 $PAGE->set_context(context_system::instance());
-$PAGE->set_url(new moodle_url('/local/oksigeniaaty/newpin.php'));
+$PAGE->set_url(new moodle_url('/local/tekoaty/newpin.php'));
 $PAGE->set_pagelayout('standard');
-$PAGE->set_title(get_string('forgotpin:emailheading', 'local_oksigeniaaty'));
-$PAGE->set_heading(get_string('forgotpin:emailheading', 'local_oksigeniaaty'));
+$PAGE->set_title(get_string('forgotpin:emailheading', 'local_tekoaty'));
+$PAGE->set_heading(get_string('forgotpin:emailheading', 'local_tekoaty'));
 
 header('Referrer-Policy: no-referrer');
 
-$key = \local_oksigeniaaty\local\loginkey::live_reset((int) $USER->id);
+$key = \local_tekoaty\local\loginkey::live_reset((int) $USER->id);
 if ($key !== null) {
-    redirect(new moodle_url('/local/oksigeniaaty/open.php', ['key' => $key]));
+    redirect(new moodle_url('/local/tekoaty/open.php', ['key' => $key]));
 }
 
 echo $OUTPUT->header();
-echo html_writer::tag('p', get_string('newpin:gone', 'local_oksigeniaaty'));
+echo html_writer::tag('p', get_string('newpin:gone', 'local_tekoaty'));
 echo html_writer::link(
-    new moodle_url('/local/oksigeniaaty/forgotpin.php'),
-    get_string('newpin:again', 'local_oksigeniaaty'),
+    new moodle_url('/local/tekoaty/forgotpin.php'),
+    get_string('newpin:again', 'local_tekoaty'),
     ['class' => 'btn btn-primary']
 );
 echo $OUTPUT->footer();

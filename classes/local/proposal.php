@@ -14,13 +14,13 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * «Suggestions» (Oksigenia's common kit) on the screens where the centre's staff work with the app's tools: the
  * person marks on a picture of what they see what they would change, and the people the site chose hear of it.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -34,8 +34,8 @@ class proposal {
      * @return string Its HTML, in its own line.
      */
     public static function button(string $screen): string {
-        $button = proposals::button('local_oksigeniaaty', $screen);
+        $button = proposals::button('local_tekoaty', $screen);
 
-        return $button === '' ? '' : \html_writer::div($button, 'local-oksigeniaaty-propose');
+        return $button === '' ? '' : \html_writer::div($button, 'local-tekoaty-propose');
     }
 }

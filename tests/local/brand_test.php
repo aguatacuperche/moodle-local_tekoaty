@@ -14,16 +14,16 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * Tests for a user's own brand in a shared site.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \local_oksigeniaaty\local\brand
- * @covers \local_oksigeniaaty\external\get_user_style
+ * @covers \local_tekoaty\local\brand
+ * @covers \local_tekoaty\external\get_user_style
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(brand::class)]
 final class brand_test extends \advanced_testcase {
@@ -105,6 +105,6 @@ final class brand_test extends \advanced_testcase {
         $this->resetAfterTest();
 
         $this->setUser($this->getDataGenerator()->create_user());
-        $this->assertSame(['css' => ''], \local_oksigeniaaty\external\get_user_style::execute());
+        $this->assertSame(['css' => ''], \local_tekoaty\external\get_user_style::execute());
     }
 }

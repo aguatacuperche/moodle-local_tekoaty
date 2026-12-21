@@ -17,12 +17,12 @@
 /**
  * Generates the remote CSS the app loads (mobilecssurl) from the plugin settings.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * The brand of a site, turned into the app's CSS variables for light and dark.
@@ -45,7 +45,7 @@ class appcss {
         $brand = self::parse($brandhex);
         if ($brand === null) {
             // A malformed colour yields no brand variables, but the home layout still ships (it uses var() fallbacks).
-            return "/* local_oksigeniaaty: no valid brand colour set. */\n" . self::homecss();
+            return "/* local_tekoaty: no valid brand colour set. */\n" . self::homecss();
         }
 
         [$h, $s, $l] = self::torgbhsl($brand);
@@ -113,7 +113,7 @@ class appcss {
      */
     public static function family(): string {
         global $CFG;
-        $file = $CFG->dirroot . '/local/oksigeniafamily/app/mobile.css';
+        $file = $CFG->dirroot . '/local/tekofamily/app/mobile.css';
         return is_readable($file) ? "\n/* Oksigenia Family. */\n" . (string) file_get_contents($file) : '';
     }
 

@@ -14,15 +14,15 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\task;
+namespace local_tekoaty\task;
 
-use local_oksigeniaaty\local\linkroster;
-use local_oksigeniaaty\local\linksender;
+use local_tekoaty\local\linkroster;
+use local_tekoaty\local\linksender;
 
 /**
  * Sends the app to a group of people. It looks again at how each one stands, so nobody gets it twice.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -33,7 +33,7 @@ class send_links extends \core\task\adhoc_task {
      * @return string
      */
     public function get_name() {
-        return get_string('sendapp:task', 'local_oksigeniaaty');
+        return get_string('sendapp:task', 'local_tekoaty');
     }
 
     /**

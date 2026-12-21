@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * Lets the app play the site's H5P content on the phone itself.
@@ -26,7 +26,7 @@ namespace local_oksigeniaaty\local;
  * can play it, offline too. Content that shows its action bar is left as it is, since there turning download on would
  * add a button that the teacher did not choose.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -43,11 +43,11 @@ class h5pinapp {
      * @return bool
      */
     public static function enabled(): bool {
-        return (string) get_config('local_oksigeniaaty', 'h5pinapp') !== '0';
+        return (string) get_config('local_tekoaty', 'h5pinapp') !== '0';
     }
 
     /** @var string The table of what apply() changed. */
-    private const CHANGED = 'local_oksigeniaaty_h5pdl';
+    private const CHANGED = 'local_tekoaty_h5pdl';
 
     /**
      * Turn download on for every H5P with its action bar hidden: the deployed content, and the H5P activities, whose own

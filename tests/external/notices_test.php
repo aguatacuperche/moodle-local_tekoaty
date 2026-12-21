@@ -14,19 +14,19 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\external;
+namespace local_tekoaty\external;
 
 use core_external\external_api;
 
 /**
  * The app's two calls on the notices: what asks something and the bell, and a notice back to unread.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @category   test
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaaty\external\get_notices
- * @covers     \local_oksigeniaaty\external\mark_notice_unread
+ * @covers     \local_tekoaty\external\get_notices
+ * @covers     \local_tekoaty\external\mark_notice_unread
  */
 final class notices_test extends \advanced_testcase {
     /**
@@ -53,7 +53,7 @@ final class notices_test extends \advanced_testcase {
      */
     public function test_get_notices(): void {
         $this->resetAfterTest();
-        \local_oksigeniaaty\local\notices::reset();
+        \local_tekoaty\local\notices::reset();
         $user = $this->getDataGenerator()->create_user();
         $this->held($user);
         $this->held($this->getDataGenerator()->create_user());

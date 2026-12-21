@@ -14,16 +14,16 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * The notices in two: what asks something, by kind and with where it is done, and the rest; the bell counts the first.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @category   test
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_oksigeniaaty\local\notices
+ * @covers     \local_tekoaty\local\notices
  */
 final class notices_test extends \advanced_testcase {
     /** @var int A clock for the notices, so that their order is known. */
@@ -294,7 +294,7 @@ final class notices_test extends \advanced_testcase {
         $this->assertTrue(notices::settles('local_oksigeniameals', 'familyanswers'));
         $this->assertTrue(notices::settles('local_oksigeniaeguahe', 'detailsready'));
         $this->assertFalse(notices::settles('local_oksigeniameals', 'dayrequest'));
-        $this->assertFalse(notices::settles('local_oksigeniafamily', 'consent'));
+        $this->assertFalse(notices::settles('local_tekofamily', 'consent'));
         $this->assertFalse(notices::settles('moodle', 'newlogin'));
     }
 

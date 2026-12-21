@@ -16,7 +16,7 @@
 
 // Copied from Oksigenia Marandu by kit/proponer of hq: do not edit it here.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * Proposals of improvement: a person, on a screen of a tool, marks with a picture of it what they would change and says
@@ -25,13 +25,13 @@ namespace local_oksigeniaaty\local;
  * each by Telegram with the picture; and whoever looks after them reads them and closes them, here or from the command
  * line (cli/proposals.php).
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class proposals {
     /** @var string The table. */
-    public const TABLE = 'local_oksigeniaaty_proposal';
+    public const TABLE = 'local_tekoaty_proposal';
 
     /** @var string The area of the files of the pictures. */
     public const AREA = 'proposal';
@@ -49,10 +49,17 @@ class proposals {
     public const REMOTE_BYTES = 1000000;
 
     /** @var string The plugin. */
-    private const COMPONENT = 'local_oksigeniaaty';
+    private const COMPONENT = 'local_tekoaty';
 
-    /** @var string Marandu, written so that a copy of this class in another plugin keeps pointing at it. */
-    private const MARANDU = '\\local_oksigenia' . 'marandu';
+    /**
+     * Marandu, with its new name or, on a site that still has it, the old one; written so that a copy of this class in
+     * another plugin keeps pointing at it.
+     *
+     * @return string Its namespace, with the first backslash.
+     */
+    private static function marandu_ns(): string {
+        return class_exists('\\local_teko' . 'marandu\\api') ? '\\local_teko' . 'marandu' : '\\local_oksigenia' . 'marandu';
+    }
 
     /**
      * What each mark rounds, as the page sent it, kept clean: at most five pieces, each with its common name, its words,
@@ -129,7 +136,7 @@ class proposals {
      * Keeps a proposal and leaves to a task its line and the notice to the people who receive them.
      *
      * @param int $userid Who proposes it.
-     * @param string $component The tool, such as local_oksigeniameals.
+     * @param string $component The tool, such as local_tekomeals.
      * @param string $screen The screen, as the tool names it.
      * @param string $url The address of the page.
      * @param string $body What they would change.
@@ -204,7 +211,7 @@ class proposals {
                 'userid' => $userid,
             ], $bytes);
         }
-        $task = new \local_oksigeniaaty\task\proposal_received();
+        $task = new \local_tekoaty\task\proposal_received();
         $task->set_custom_data(['id' => $id]);
         \core\task\manager::queue_adhoc_task($task);
         return $id;
@@ -375,7 +382,7 @@ class proposals {
      * @return \stdClass[]
      */
     public static function site_people(): array {
-        foreach (array_unique([self::COMPONENT, ltrim(self::MARANDU, '\\')]) as $component) {
+        foreach (array_unique([self::COMPONENT, ltrim(self::marandu_ns(), '\\')]) as $component) {
             $list = self::users(explode(',', (string)get_config($component, 'proposalpeople')));
             if ($list) {
                 return $list;
@@ -451,7 +458,7 @@ class proposals {
                 return true;
             }
         }
-        return has_capability('local/oksigeniaaty:proposals', \context_system::instance(), $userid);
+        return has_capability('local/tekoaty:proposals', \context_system::instance(), $userid);
     }
 
     /**
@@ -542,7 +549,8 @@ class proposals {
         $tools = ['core' => get_string('proposal:platform', self::COMPONENT)];
         foreach (\core_plugin_manager::instance()->get_plugins() as $plugins) {
             foreach ($plugins as $plugin) {
-                if (strpos((string)$plugin->name, 'oksigenia') === 0 && $plugin->is_installed_and_upgraded()) {
+                $ours = strpos((string)$plugin->name, 'oksigenia') === 0 || strpos((string)$plugin->name, 'teko') === 0;
+                if ($ours && $plugin->is_installed_and_upgraded()) {
                     $tools[$plugin->component] = format_string($plugin->displayname);
                 }
             }
@@ -658,7 +666,7 @@ class proposals {
             $count += self::telegram(
                 [$tool . ': ' . $line],
                 new \moodle_url(
-                    '/local/oksigeniaaty/proposals.php',
+                    '/local/tekoaty/proposals.php',
                     $record->kind === 'doubt' ? ['tab' => 'doubts'] : [],
                     'p' . $record->id
                 ),
@@ -789,7 +797,7 @@ class proposals {
                 $byperson[(int)$person->id]['lines'][] = $line;
             }
         }
-        $url = new \moodle_url('/local/oksigeniaaty/proposals.php');
+        $url = new \moodle_url('/local/tekoaty/proposals.php');
         foreach ($byperson as $one) {
             $lines = $one['lines'];
             $key = count($lines) === 1 ? 'proposal:digest:one' : 'proposal:digest:many';
@@ -833,7 +841,7 @@ class proposals {
             'note' => \core_text::substr(trim($note), 0, self::MAX_TEXT),
             'outcomerelease' => \core_text::substr(trim(clean_param($release, PARAM_TEXT)), 0, 50) ?: null,
             'doneby' => $userid ?: null, 'timedone' => $now, 'timetold' => null, 'timemodified' => $now]);
-        $task = new \local_oksigeniaaty\task\proposal_tell();
+        $task = new \local_tekoaty\task\proposal_tell();
         $task->set_custom_data(['id' => $id, 'time' => $now]);
         $task->set_next_run_time($now + ($userid ? self::UNDO : 0));
         \core\task\manager::queue_adhoc_task($task);
@@ -883,7 +891,7 @@ class proposals {
         }
         $DB->update_record(self::TABLE, (object)['id' => $id, 'status' => 'away', 'remotestate' => 'sending',
             'remoteby' => $userid ?: null, 'timeremote' => $now, 'timeasked' => null, 'timemodified' => $now]);
-        $task = new \local_oksigeniaaty\task\proposal_forward();
+        $task = new \local_tekoaty\task\proposal_forward();
         $task->set_custom_data(['id' => $id]);
         $task->set_next_run_time($now + self::UNDO);
         \core\task\manager::queue_adhoc_task($task);
@@ -1163,7 +1171,7 @@ class proposals {
     public static function assets(): ?array {
         global $CFG;
         $system = \context_system::instance();
-        if (!isloggedin() || isguestuser() || !has_capability('local/oksigeniaaty:propose', $system)) {
+        if (!isloggedin() || isguestuser() || !has_capability('local/tekoaty:propose', $system)) {
             return null;
         }
         $strings = [];
@@ -1182,8 +1190,8 @@ class proposals {
         $version = ['v' => (string)get_config(self::COMPONENT, 'version')];
         $config = ['wwwroot' => $CFG->wwwroot, 'sesskey' => sesskey()];
         return [
-            'js' => (new \moodle_url('/local/oksigeniaaty/proposal/proposal.js', $version))->out(false),
-            'css' => (new \moodle_url('/local/oksigeniaaty/proposal/proposal.css', $version))->out(false),
+            'js' => (new \moodle_url('/local/tekoaty/proposal/proposal.js', $version))->out(false),
+            'css' => (new \moodle_url('/local/tekoaty/proposal/proposal.css', $version))->out(false),
             'strings' => $strings,
             'config' => $config,
             'data' => json_encode(['strings' => $strings, 'config' => $config, 'version' => $version['v'],
@@ -1196,7 +1204,7 @@ class proposals {
      * word in the header; on a phone, the icon alone. It carries the name and the version of the tool, which go with what
      * does not work.
      *
-     * @param string $component The tool, such as local_oksigeniameals.
+     * @param string $component The tool, such as local_tekomeals.
      * @param string $screen The screen, as the tool names it (such as «the week of a diner»).
      * @param string $class More classes for the button.
      * @return string Its HTML; empty for an account that may not propose.
@@ -1244,7 +1252,7 @@ class proposals {
         if (!self::marandu()) {
             return 0;
         }
-        $api = self::MARANDU . '\\api';
+        $api = self::marandu_ns() . '\\api';
         try {
             return (int)$api::notify(
                 self::COMPONENT,
@@ -1273,7 +1281,7 @@ class proposals {
      * @return bool
      */
     private static function marandu(): bool {
-        return class_exists(self::MARANDU . '\\api');
+        return class_exists(self::marandu_ns() . '\\api');
     }
 
     /**
@@ -1299,7 +1307,7 @@ class proposals {
      */
     private static function org(): string {
         global $SITE;
-        $cards = self::MARANDU . '\\local\\cards';
+        $cards = self::marandu_ns() . '\\local\\cards';
         if (class_exists($cards)) {
             return $cards::org();
         }
@@ -1343,7 +1351,7 @@ class proposals {
     }
 
     /**
-     * A suggestion as the page of whoever receives them shows it (local_oksigeniaaty/proposal_card).
+     * A suggestion as the page of whoever receives them shows it (local_tekoaty/proposal_card).
      *
      * @param \stdClass $record
      * @param int $now
@@ -1385,7 +1393,7 @@ class proposals {
             'marked' => self::marked($record),
             'image' => $image ? $image->out(false) : '',
             'portrait' => $portrait,
-            'formurl' => (new \moodle_url('/local/oksigeniaaty/proposals.php'))->out(false),
+            'formurl' => (new \moodle_url('/local/tekoaty/proposals.php'))->out(false),
             'sesskey' => sesskey(),
             'open' => false,
             'seal' => false,
@@ -1431,7 +1439,7 @@ class proposals {
         $line = $record->summary ?: \core_text::substr(preg_replace('/\s+/u', ' ', $record->body), 0, 150);
         $doubt = $record->kind === 'doubt';
         $url = new \moodle_url(
-            '/local/oksigeniaaty/proposals.php',
+            '/local/tekoaty/proposals.php',
             $doubt ? ['tab' => 'doubts'] : [],
             'p' . $record->id
         );
@@ -1487,7 +1495,7 @@ class proposals {
         }
         if (self::marandu()) {
             // The mail in the common look of the tools, by the way of the site.
-            $api = self::MARANDU . '\\api';
+            $api = self::marandu_ns() . '\\api';
             $api::mail_notice($message, $pieces);
         }
         try {

@@ -14,14 +14,14 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\check;
+namespace local_tekoaty\check;
 
 use core\check\result;
 
 /**
  * The login form in the app against the one on the web.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -48,7 +48,7 @@ final class loginform_test extends \advanced_testcase {
 
         $result = (new loginform())->get_result();
         $this->assertSame(result::OK, $result->get_status());
-        $this->assertSame(get_string('check:loginform_hidden', 'local_oksigeniaaty'), $result->get_summary());
+        $this->assertSame(get_string('check:loginform_hidden', 'local_tekoaty'), $result->get_summary());
     }
 
     /**

@@ -14,12 +14,12 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\event;
+namespace local_tekoaty\event;
 
 /**
  * A wrong PIN of the app for a user: one try of several in a row may be someone guessing, which the logs now show.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -38,7 +38,7 @@ class pin_failed extends \core\event\base {
      * @return string
      */
     public static function get_name() {
-        return get_string('event:pinfailed', 'local_oksigeniaaty');
+        return get_string('event:pinfailed', 'local_tekoaty');
     }
 
     /**

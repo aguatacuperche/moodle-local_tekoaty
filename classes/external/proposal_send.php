@@ -16,19 +16,19 @@
 
 // Copied from Oksigenia Marandu by kit/proponer of hq: do not edit it here.
 
-namespace local_oksigeniaaty\external;
+namespace local_tekoaty\external;
 
 use core_external\external_api;
 use core_external\external_function_parameters;
 use core_external\external_single_structure;
 use core_external\external_value;
-use local_oksigeniaaty\local\proposals;
+use local_tekoaty\local\proposals;
 
 /**
  * A proposal of improvement from the screen of a tool: what the person would change and the picture of the screen
  * with their marks.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -40,7 +40,7 @@ class proposal_send extends external_api {
      */
     public static function execute_parameters(): external_function_parameters {
         return new external_function_parameters([
-            'component' => new external_value(PARAM_COMPONENT, 'The tool, such as local_oksigeniameals'),
+            'component' => new external_value(PARAM_COMPONENT, 'The tool, such as local_tekomeals'),
             'screen' => new external_value(PARAM_TEXT, 'The screen, as the tool names it', VALUE_DEFAULT, ''),
             'url' => new external_value(PARAM_URL, 'The address of the page', VALUE_DEFAULT, ''),
             'text' => new external_value(PARAM_TEXT, 'What the person would change'),
@@ -91,7 +91,7 @@ class proposal_send extends external_api {
         if (isguestuser()) {
             throw new \require_login_exception('A guest does not propose');
         }
-        require_capability('local/oksigeniaaty:propose', $context);
+        require_capability('local/tekoaty:propose', $context);
         return ['id' => proposals::save(
             (int)$USER->id,
             $params['component'],

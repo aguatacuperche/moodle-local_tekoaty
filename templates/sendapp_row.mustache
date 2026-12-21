@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 }}
 {{!
-    @template local_oksigeniaaty/sendapp_row
+    @template local_tekoaty/sendapp_row
 
     A person: their picture, their name, how they stand and, if a link can go to them, its button, which sends at once.
     Under the name, small, «Clear the PIN» for someone with a PIN who forgot it and cannot get it back by e-mail.
@@ -43,14 +43,14 @@
     }
 }}
     {{{picture}}}
-    <div class="local-oksigeniaaty-send-who">
-        <b id="local-oksigeniaaty-send-u{{sendto}}">{{name}}</b>
-        {{#label}}<span class="local-oksigeniaaty-send-state">{{label}}</span>{{/label}}
+    <div class="local-tekoaty-send-who">
+        <b id="local-tekoaty-send-u{{sendto}}">{{name}}</b>
+        {{#label}}<span class="local-tekoaty-send-state">{{label}}</span>{{/label}}
         {{#haspin}}
-        <form method="post" action="{{sendurl}}" class="local-oksigeniaaty-send-pin">
+        <form method="post" action="{{sendurl}}" class="local-tekoaty-send-pin">
             <input type="hidden" name="resetpin" value="{{sendto}}">
             <input type="hidden" name="sesskey" value="{{sesskey}}">
-            <button type="submit" class="btn btn-link" aria-describedby="local-oksigeniaaty-send-u{{sendto}}">{{#str}} sendapp:clearpin, local_oksigeniaaty {{/str}}</button>
+            <button type="submit" class="btn btn-link" aria-describedby="local-tekoaty-send-u{{sendto}}">{{#str}} sendapp:clearpin, local_tekoaty {{/str}}</button>
         </form>
         {{/haspin}}
     </div>
@@ -58,7 +58,7 @@
     <form method="post" action="{{sendurl}}">
         <input type="hidden" name="sendto" value="{{sendto}}">
         <input type="hidden" name="sesskey" value="{{sesskey}}">
-        <button type="submit" class="btn btn-sm {{#again}}btn-outline-secondary{{/again}}{{^again}}btn-outline-primary{{/again}}" aria-describedby="local-oksigeniaaty-send-u{{sendto}}">{{sendtext}}</button>
+        <button type="submit" class="btn btn-sm {{#again}}btn-outline-secondary{{/again}}{{^again}}btn-outline-primary{{/again}}" aria-describedby="local-tekoaty-send-u{{sendto}}">{{sendtext}}</button>
     </form>
     {{/cansend}}
-    {{#fixurl}}<a class="local-oksigeniaaty-send-fix" href="{{fixurl}}">{{fixtext}}</a>{{/fixurl}}
+    {{#fixurl}}<a class="local-tekoaty-send-fix" href="{{fixurl}}">{{fixtext}}</a>{{/fixurl}}

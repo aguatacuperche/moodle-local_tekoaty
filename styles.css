@@ -2,7 +2,7 @@
    This file only styles what the plugin adds to the web pages. */
 
 /* "Open this page in the app": a slim bar at the foot of the page, on Android phones, in the theme's colours. */
-.local-oksigeniaaty-bar {
+.local-tekoaty-bar {
     position: fixed;
     right: 0;
     bottom: 0;
@@ -12,7 +12,7 @@
     gap: .75rem;
     align-items: center;
     box-sizing: border-box;
-    min-height: var(--local-oksigeniaaty-bar-height);
+    min-height: var(--local-tekoaty-bar-height);
     padding: .625rem 1rem calc(.625rem + env(safe-area-inset-bottom, 0px));
     color: var(--bs-body-color, #1d2125);
     background: var(--bs-body-bg, #fff);
@@ -20,12 +20,12 @@
     box-shadow: 0 -4px 16px rgba(0, 0, 0, .08);
 }
 
-.local-oksigeniaaty-bar-text {
+.local-tekoaty-bar-text {
     flex: 1 1 auto;
     line-height: 1.3;
 }
 
-.local-oksigeniaaty-bar-hide {
+.local-tekoaty-bar-hide {
     flex: none;
     padding: .25rem .5rem;
     font-size: 1.5rem;
@@ -35,57 +35,57 @@
 }
 
 /* The bar has one height, so that everything can make room for it, and the end of the page stays clear of it. */
-body:has(.local-oksigeniaaty-bar) {
-    --local-oksigeniaaty-bar-height: calc(4rem + env(safe-area-inset-bottom, 0px));
-    padding-bottom: var(--local-oksigeniaaty-bar-height);
+body:has(.local-tekoaty-bar) {
+    --local-tekoaty-bar-height: calc(4rem + env(safe-area-inset-bottom, 0px));
+    padding-bottom: var(--local-tekoaty-bar-height);
 }
 
 /* Moodle's sticky footer goes on top of the bar, whatever its height: with completion it can take two rows, which Moodle's
    variable for its height does not count. */
-body.hasstickyfooter:has(.local-oksigeniaaty-bar) .stickyfooter {
-    bottom: var(--local-oksigeniaaty-bar-height);
+body.hasstickyfooter:has(.local-tekoaty-bar) .stickyfooter {
+    bottom: var(--local-tekoaty-bar-height);
 }
 
 /* What floats at the foot of the page rises as much, from wherever each one is in each case: hence a margin. */
-body:has(.local-oksigeniaaty-bar) .btn-footer-popover,
-body:has(.local-oksigeniaaty-bar) .btn-footer-communication,
-body:has(.local-oksigeniaaty-bar) .maintenancewarning,
-body:has(.local-oksigeniaaty-bar) #boost-union-footer-buttons {
-    margin-bottom: var(--local-oksigeniaaty-bar-height);
+body:has(.local-tekoaty-bar) .btn-footer-popover,
+body:has(.local-tekoaty-bar) .btn-footer-communication,
+body:has(.local-tekoaty-bar) .maintenancewarning,
+body:has(.local-tekoaty-bar) #boost-union-footer-buttons {
+    margin-bottom: var(--local-tekoaty-bar-height);
 }
 
 /* The button of Oksigenia Access: above the bar, and above a sticky footer of up to two rows. */
 /* stylelint-disable-next-line selector-type-no-unknown */
-html body:has(.local-oksigeniaaty-bar) oksigenia-access-panel {
-    --oks-bottom-offset: var(--local-oksigeniaaty-bar-height);
+html body:has(.local-tekoaty-bar) oksigenia-access-panel {
+    --oks-bottom-offset: var(--local-tekoaty-bar-height);
 }
 
 /* stylelint-disable-next-line selector-type-no-unknown */
-html body.hasstickyfooter:has(.local-oksigeniaaty-bar) oksigenia-access-panel {
-    --oks-bottom-offset: calc(var(--local-oksigeniaaty-bar-height) + var(--sticky-footer-total-height, 4rem) + 1.5rem);
+html body.hasstickyfooter:has(.local-tekoaty-bar) oksigenia-access-panel {
+    --oks-bottom-offset: calc(var(--local-tekoaty-bar-height) + var(--sticky-footer-total-height, 4rem) + 1.5rem);
 }
 
 /* On a phone, the buttons that open the course index and the blocks hang from the top of the screen: they rise with the
    sticky footer, which would cover them, and Access stays above them. */
 @media (max-width: 767.98px) {
-    body.hasstickyfooter:has(.local-oksigeniaaty-bar) .drawer-toggler {
-        margin-top: calc(var(--local-oksigeniaaty-bar-height) * -1);
+    body.hasstickyfooter:has(.local-tekoaty-bar) .drawer-toggler {
+        margin-top: calc(var(--local-tekoaty-bar-height) * -1);
     }
 
     /* stylelint-disable-next-line selector-type-no-unknown */
-    html body:has(.local-oksigeniaaty-bar):has(#page.drawers:not(.scroll-down) .drawer-toggler) oksigenia-access-panel {
+    html body:has(.local-tekoaty-bar):has(#page.drawers:not(.scroll-down) .drawer-toggler) oksigenia-access-panel {
         --oks-bottom-offset: calc(1vh + 142px);
     }
 
     /* stylelint-disable-next-line selector-type-no-unknown */
-    body.hasstickyfooter:has(.local-oksigeniaaty-bar):has(#page.drawers:not(.scroll-down) .drawer-toggler) oksigenia-access-panel {
-        --oks-bottom-offset: calc(1vh + 142px + var(--local-oksigeniaaty-bar-height));
+    body.hasstickyfooter:has(.local-tekoaty-bar):has(#page.drawers:not(.scroll-down) .drawer-toggler) oksigenia-access-panel {
+        --oks-bottom-offset: calc(1vh + 142px + var(--local-tekoaty-bar-height));
     }
 }
 
 /* «Propose an improvement» of Oksigenia Marandu, at the top right of the staff's screens (23 Nov 2026). */
 
-.local-oksigeniaaty-propose {
+.local-tekoaty-propose {
     display: flex;
     justify-content: flex-end;
     margin-bottom: .75rem;
@@ -96,21 +96,21 @@ html body.hasstickyfooter:has(.local-oksigeniaaty-bar) oksigenia-access-panel {
    person, and the people by how they stand. Chrome 93 and Firefox 98: no :has(), no color-mix(). States, always in this
    order, left to right: in the app, link on its way, still waiting, cannot be sent one. */
 
-.local-oksigeniaaty-send {
+.local-tekoaty-send {
     margin-top: 1.25rem;
 }
 
-.local-oksigeniaaty-send-block {
+.local-tekoaty-send-block {
     margin-top: 2rem;
 }
 
-.local-oksigeniaaty-send-title {
+.local-tekoaty-send-title {
     margin: 0 0 .25rem;
     font-size: 1.25rem;
     font-weight: 600;
 }
 
-.local-oksigeniaaty-send-subtitle {
+.local-tekoaty-send-subtitle {
     display: inline-flex;
     gap: .5rem;
     align-items: center;
@@ -119,7 +119,7 @@ html body.hasstickyfooter:has(.local-oksigeniaaty-bar) oksigenia-access-panel {
     font-weight: 600;
 }
 
-.local-oksigeniaaty-send-subtitle span {
+.local-tekoaty-send-subtitle span {
     padding: 0 .5rem;
     font-size: .875rem;
     font-weight: 600;
@@ -127,12 +127,12 @@ html body.hasstickyfooter:has(.local-oksigeniaaty-bar) oksigenia-access-panel {
     border-radius: 999px;
 }
 
-.local-oksigeniaaty-send-lead {
+.local-tekoaty-send-lead {
     margin: 0 0 1rem;
     color: var(--bs-secondary-color, #6c757d);
 }
 
-.local-oksigeniaaty-send-empty {
+.local-tekoaty-send-empty {
     padding: 1.25rem 1.5rem;
     color: var(--bs-secondary-color, #6c757d);
     border: 1px dashed var(--bs-border-color, #dee2e6);
@@ -140,18 +140,18 @@ html body.hasstickyfooter:has(.local-oksigeniaaty-bar) oksigenia-access-panel {
 }
 
 /* ---------- The search: one field for a course, a person or a cohort ---------- */
-.local-oksigeniaaty-send-ask {
+.local-tekoaty-send-ask {
     display: block;
     margin: 0;
     font-size: 1.25rem;
     font-weight: 600;
 }
 
-.local-oksigeniaaty-send-search .local-oksigeniaaty-send-lead {
+.local-tekoaty-send-search .local-tekoaty-send-lead {
     margin-bottom: .625rem;
 }
 
-.local-oksigeniaaty-send-field {
+.local-tekoaty-send-field {
     display: flex;
     align-items: center;
     padding: .3125rem .3125rem .3125rem 1rem;
@@ -160,17 +160,17 @@ html body.hasstickyfooter:has(.local-oksigeniaaty-bar) oksigenia-access-panel {
     border-radius: 999px;
 }
 
-.local-oksigeniaaty-send-field:focus-within {
+.local-tekoaty-send-field:focus-within {
     border-color: var(--bs-primary, #0f6cbf);
     box-shadow: 0 0 0 .25rem rgba(var(--bs-primary-rgb, 15, 108, 191), .25);
 }
 
-.local-oksigeniaaty-send-lupa {
+.local-tekoaty-send-lupa {
     flex: none;
     color: var(--bs-secondary-color, #6c757d);
 }
 
-.local-oksigeniaaty-send-field input {
+.local-tekoaty-send-field input {
     flex: 1 1 auto;
     min-width: 0;
     height: 2.75rem;
@@ -182,7 +182,7 @@ html body.hasstickyfooter:has(.local-oksigeniaaty-bar) oksigenia-access-panel {
     outline: 0;
 }
 
-.local-oksigeniaaty-send-field .btn {
+.local-tekoaty-send-field .btn {
     flex: none;
     min-height: 2.75rem;
     padding: 0 1.25rem;
@@ -190,7 +190,7 @@ html body.hasstickyfooter:has(.local-oksigeniaaty-bar) oksigenia-access-panel {
 }
 
 /* ---------- The courses: the app's own tiles ---------- */
-.local-oksigeniaaty-send-courses {
+.local-tekoaty-send-courses {
     display: grid;
     /* min() keeps a narrow phone in one column; csstree does not know it inside minmax(). */
     /* stylelint-disable-next-line csstree/validator */
@@ -201,7 +201,7 @@ html body.hasstickyfooter:has(.local-oksigeniaaty-bar) oksigenia-access-panel {
     list-style: none;
 }
 
-.local-oksigeniaaty-send-course {
+.local-tekoaty-send-course {
     position: relative;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
@@ -215,29 +215,29 @@ html body.hasstickyfooter:has(.local-oksigeniaaty-bar) oksigenia-access-panel {
     box-shadow: 0 1px 2px rgba(0, 0, 0, .05);
 }
 
-.local-oksigeniaaty-send-course:focus-within {
+.local-tekoaty-send-course:focus-within {
     border-color: var(--bs-primary, #0f6cbf);
     box-shadow: 0 4px 14px rgba(0, 0, 0, .1);
 }
 
 @media (hover: hover) {
-    .local-oksigeniaaty-send-course:hover {
+    .local-tekoaty-send-course:hover {
         border-color: var(--bs-primary, #0f6cbf);
         box-shadow: 0 4px 14px rgba(0, 0, 0, .1);
     }
 }
 
-.local-oksigeniaaty-send-course:focus-within {
+.local-tekoaty-send-course:focus-within {
     outline: 3px solid rgba(var(--bs-primary-rgb, 15, 108, 191), .45);
     outline-offset: 2px;
 }
 
-.local-oksigeniaaty-send-course .stretched-link:focus {
+.local-tekoaty-send-course .stretched-link:focus {
     outline: 0;
     box-shadow: none;
 }
 
-.local-oksigeniaaty-send-badge {
+.local-tekoaty-send-badge {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -248,34 +248,34 @@ html body.hasstickyfooter:has(.local-oksigeniaaty-bar) oksigenia-access-panel {
     border-radius: .875rem;
 }
 
-.local-oksigeniaaty-send-badge b {
+.local-tekoaty-send-badge b {
     font-size: 1.625rem;
     line-height: 1;
 }
 
-.local-oksigeniaaty-send-badge small {
+.local-tekoaty-send-badge small {
     margin-top: .1875rem;
     font-size: .75rem;
     font-weight: 700;
 }
 
-.local-oksigeniaaty-send-badge[data-state="waiting"] {
+.local-tekoaty-send-badge[data-state="waiting"] {
     color: var(--bs-warning-text-emphasis, #60451f);
     background: var(--bs-warning-bg-subtle, #fcefdc);
 }
 
-.local-oksigeniaaty-send-badge[data-state="inapp"] {
+.local-tekoaty-send-badge[data-state="inapp"] {
     color: var(--bs-success-text-emphasis, #153114);
     background: var(--bs-success-bg-subtle, #d7e4d6);
 }
 
-.local-oksigeniaaty-send-course-text a {
+.local-tekoaty-send-course-text a {
     display: block;
     font-weight: 600;
     line-height: 1.3;
 }
 
-.local-oksigeniaaty-send-course-text span {
+.local-tekoaty-send-course-text span {
     display: block;
     margin-top: .125rem;
     font-size: .875rem;
@@ -283,7 +283,7 @@ html body.hasstickyfooter:has(.local-oksigeniaaty-bar) oksigenia-access-panel {
 }
 
 /* The thin bar of how its people stand: a share for each state. */
-.local-oksigeniaaty-send-bar {
+.local-tekoaty-send-bar {
     display: flex;
     grid-column: 1 / -1;
     gap: 2px;
@@ -293,19 +293,19 @@ html body.hasstickyfooter:has(.local-oksigeniaaty-bar) oksigenia-access-panel {
     border-radius: 3px;
 }
 
-.local-oksigeniaaty-send-bar i {
+.local-tekoaty-send-bar i {
     flex: 1 1 0;
     min-width: 3px;
 }
 
-.local-oksigeniaaty-send-bar-big {
+.local-tekoaty-send-bar-big {
     height: 14px;
     margin: 1rem 0 0;
     border-radius: 7px;
 }
 
 /* ---------- The cohorts and the groups: chips ---------- */
-.local-oksigeniaaty-send-chips {
+.local-tekoaty-send-chips {
     display: flex;
     flex-wrap: wrap;
     gap: .5rem;
@@ -315,7 +315,7 @@ html body.hasstickyfooter:has(.local-oksigeniaaty-bar) oksigenia-access-panel {
 }
 
 /* A chip is one of the theme's buttons (so the theme does not underline it in dark), with the look of a chip. */
-.local-oksigeniaaty-send .local-oksigeniaaty-send-chip {
+.local-tekoaty-send .local-tekoaty-send-chip {
     --bs-btn-padding-x: 1rem;
     --bs-btn-padding-y: .25rem;
     --bs-btn-color: var(--bs-body-color, #1d2125);
@@ -334,12 +334,12 @@ html body.hasstickyfooter:has(.local-oksigeniaaty-bar) oksigenia-access-panel {
     min-height: 2.5rem;
 }
 
-.local-oksigeniaaty-send-chip span {
+.local-tekoaty-send-chip span {
     font-size: .875rem;
     color: var(--bs-secondary-color, #6c757d);
 }
 
-.local-oksigeniaaty-send .local-oksigeniaaty-send-chip[aria-current="page"] {
+.local-tekoaty-send .local-tekoaty-send-chip[aria-current="page"] {
     --bs-btn-color: #fff;
     --bs-btn-bg: var(--bs-primary, #0f6cbf);
     --bs-btn-border-color: var(--bs-primary, #0f6cbf);
@@ -348,39 +348,39 @@ html body.hasstickyfooter:has(.local-oksigeniaaty-bar) oksigenia-access-panel {
 }
 
 /* ---------- What was chosen: its phones, the button and the people ---------- */
-.local-oksigeniaaty-send-back {
+.local-tekoaty-send-back {
     margin: 0 0 .75rem;
 }
 
-.local-oksigeniaaty-send > .local-oksigeniaaty-send-block:first-child {
+.local-tekoaty-send > .local-tekoaty-send-block:first-child {
     margin-top: 0;
 }
 
-.local-oksigeniaaty-send-panel {
+.local-tekoaty-send-panel {
     padding: 1.5rem;
     background: var(--bs-tertiary-bg, #f8f9fa);
     border: 1px solid var(--bs-border-color, #dee2e6);
     border-radius: 1rem;
 }
 
-.local-oksigeniaaty-send-name {
+.local-tekoaty-send-name {
     margin: 0;
     font-size: 1.5rem;
     font-weight: 600;
 }
 
-.local-oksigeniaaty-send-detail {
+.local-tekoaty-send-detail {
     margin: .125rem 0 1rem;
     color: var(--bs-secondary-color, #6c757d);
 }
 
-.local-oksigeniaaty-send-panel .local-oksigeniaaty-send-chips {
+.local-tekoaty-send-panel .local-tekoaty-send-chips {
     margin-bottom: 1.25rem;
 }
 
 /* A phone for each person: full in the app, pale with its link on the way, amber still waiting, dashed if no link can
    reach them. */
-.local-oksigeniaaty-send-phones {
+.local-tekoaty-send-phones {
     display: flex;
     flex-wrap: wrap;
     gap: 7px;
@@ -389,9 +389,9 @@ html body.hasstickyfooter:has(.local-oksigeniaaty-bar) oksigenia-access-panel {
     list-style: none;
 }
 
-.local-oksigeniaaty-send-phones li,
-.local-oksigeniaaty-send-legend li::before,
-.local-oksigeniaaty-send-subtitle i {
+.local-tekoaty-send-phones li,
+.local-tekoaty-send-legend li::before,
+.local-tekoaty-send-subtitle i {
     position: relative;
     flex: none;
     width: 16px;
@@ -400,8 +400,8 @@ html body.hasstickyfooter:has(.local-oksigeniaaty-bar) oksigenia-access-panel {
     border-radius: 4px;
 }
 
-.local-oksigeniaaty-send-phones li::before,
-.local-oksigeniaaty-send-subtitle i::before {
+.local-tekoaty-send-phones li::before,
+.local-tekoaty-send-subtitle i::before {
     position: absolute;
     top: 2px;
     left: 50%;
@@ -413,7 +413,7 @@ html body.hasstickyfooter:has(.local-oksigeniaaty-bar) oksigenia-access-panel {
     border-radius: 1px;
 }
 
-.local-oksigeniaaty-send-legend li::before {
+.local-tekoaty-send-legend li::before {
     display: inline-block;
     width: 10px;
     height: 16px;
@@ -423,61 +423,61 @@ html body.hasstickyfooter:has(.local-oksigeniaaty-bar) oksigenia-access-panel {
     border-radius: 3px;
 }
 
-.local-oksigeniaaty-send-subtitle i {
+.local-tekoaty-send-subtitle i {
     width: 13px;
     height: 21px;
 }
 
-.local-oksigeniaaty-send-group[data-state="inapp"] .local-oksigeniaaty-send-subtitle i,
-.local-oksigeniaaty-send-phones li[data-state="inapp"],
-.local-oksigeniaaty-send-legend li[data-state="inapp"]::before {
+.local-tekoaty-send-group[data-state="inapp"] .local-tekoaty-send-subtitle i,
+.local-tekoaty-send-phones li[data-state="inapp"],
+.local-tekoaty-send-legend li[data-state="inapp"]::before {
     color: var(--bs-body-bg, #fff);
     background: var(--bs-success, #357a32);
     border-color: var(--bs-success, #357a32);
 }
 
-.local-oksigeniaaty-send-group[data-state="sent"] .local-oksigeniaaty-send-subtitle i,
-.local-oksigeniaaty-send-phones li[data-state="sent"],
-.local-oksigeniaaty-send-legend li[data-state="sent"]::before {
+.local-tekoaty-send-group[data-state="sent"] .local-tekoaty-send-subtitle i,
+.local-tekoaty-send-phones li[data-state="sent"],
+.local-tekoaty-send-legend li[data-state="sent"]::before {
     color: var(--bs-primary, #0f6cbf);
     background: var(--bs-primary-bg-subtle, #cfe2f2);
     border-color: var(--bs-primary, #0f6cbf);
 }
 
-.local-oksigeniaaty-send-group[data-state="waiting"] .local-oksigeniaaty-send-subtitle i,
-.local-oksigeniaaty-send-phones li[data-state="waiting"],
-.local-oksigeniaaty-send-legend li[data-state="waiting"]::before {
+.local-tekoaty-send-group[data-state="waiting"] .local-tekoaty-send-subtitle i,
+.local-tekoaty-send-phones li[data-state="waiting"],
+.local-tekoaty-send-legend li[data-state="waiting"]::before {
     color: var(--bs-warning-text-emphasis, #60451f);
     background: var(--bs-warning, #f0ad4e);
     border-color: var(--bs-warning-text-emphasis, #60451f);
 }
 
-.local-oksigeniaaty-send-group[data-state="blocked"] .local-oksigeniaaty-send-subtitle i,
-.local-oksigeniaaty-send-phones li[data-state="blocked"],
-.local-oksigeniaaty-send-legend li[data-state="blocked"]::before {
+.local-tekoaty-send-group[data-state="blocked"] .local-tekoaty-send-subtitle i,
+.local-tekoaty-send-phones li[data-state="blocked"],
+.local-tekoaty-send-legend li[data-state="blocked"]::before {
     color: var(--bs-secondary-color, #6c757d);
     background: transparent;
     border-color: var(--bs-secondary-color, #6c757d);
     border-style: dashed;
 }
 
-.local-oksigeniaaty-send-bar i[data-state="inapp"] {
+.local-tekoaty-send-bar i[data-state="inapp"] {
     background: var(--bs-success, #357a32);
 }
 
-.local-oksigeniaaty-send-bar i[data-state="sent"] {
+.local-tekoaty-send-bar i[data-state="sent"] {
     background: var(--bs-primary, #0f6cbf);
 }
 
-.local-oksigeniaaty-send-bar i[data-state="waiting"] {
+.local-tekoaty-send-bar i[data-state="waiting"] {
     background: var(--bs-warning, #f0ad4e);
 }
 
-.local-oksigeniaaty-send-bar i[data-state="blocked"] {
+.local-tekoaty-send-bar i[data-state="blocked"] {
     background: var(--bs-secondary-color, #6c757d);
 }
 
-.local-oksigeniaaty-send-legend {
+.local-tekoaty-send-legend {
     display: flex;
     flex-wrap: wrap;
     gap: .25rem 1.25rem;
@@ -486,32 +486,32 @@ html body.hasstickyfooter:has(.local-oksigeniaaty-bar) oksigenia-access-panel {
     list-style: none;
 }
 
-.local-oksigeniaaty-send-legend b {
+.local-tekoaty-send-legend b {
     font-weight: 700;
 }
 
 /* Send to all who are missing: the button opens its question in place, and «Yes» sends. */
-.local-oksigeniaaty-send-all {
+.local-tekoaty-send-all {
     margin-top: 1.25rem;
 }
 
-.local-oksigeniaaty-send-all > summary {
+.local-tekoaty-send-all > summary {
     display: inline-flex;
     gap: .625rem;
     align-items: center;
     list-style: none;
 }
 
-.local-oksigeniaaty-send-all > summary::-webkit-details-marker {
+.local-tekoaty-send-all > summary::-webkit-details-marker {
     display: none;
 }
 
-.local-oksigeniaaty-send-all[open] > summary {
+.local-tekoaty-send-all[open] > summary {
     color: var(--bs-link-color, #0f6cbf);
     background: transparent;
 }
 
-.local-oksigeniaaty-send-confirm {
+.local-tekoaty-send-confirm {
     padding: 1rem 1.25rem;
     margin-top: .75rem;
     background: var(--bs-body-bg, #fff);
@@ -519,15 +519,15 @@ html body.hasstickyfooter:has(.local-oksigeniaaty-bar) oksigenia-access-panel {
     border-radius: .5rem;
 }
 
-.local-oksigeniaaty-send-confirm p {
+.local-tekoaty-send-confirm p {
     margin: 0 0 .75rem;
 }
 
-.local-oksigeniaaty-send-confirm form {
+.local-tekoaty-send-confirm form {
     margin: 0;
 }
 
-.local-oksigeniaaty-send-done {
+.local-tekoaty-send-done {
     display: flex;
     gap: .5rem;
     align-items: center;
@@ -539,12 +539,12 @@ html body.hasstickyfooter:has(.local-oksigeniaaty-bar) oksigenia-access-panel {
     border-radius: .75rem;
 }
 
-.local-oksigeniaaty-send-done svg {
+.local-tekoaty-send-done svg {
     flex: none;
 }
 
 /* ---------- The people, by how they stand ---------- */
-.local-oksigeniaaty-send-group > summary {
+.local-tekoaty-send-group > summary {
     display: flex;
     gap: .5rem;
     align-items: center;
@@ -552,11 +552,11 @@ html body.hasstickyfooter:has(.local-oksigeniaaty-bar) oksigenia-access-panel {
     cursor: pointer;
 }
 
-.local-oksigeniaaty-send-group > summary::-webkit-details-marker {
+.local-tekoaty-send-group > summary::-webkit-details-marker {
     display: none;
 }
 
-.local-oksigeniaaty-send-group > summary::after {
+.local-tekoaty-send-group > summary::after {
     width: .5rem;
     height: .5rem;
     margin: 1.5rem 0 .5rem .25rem;
@@ -566,12 +566,12 @@ html body.hasstickyfooter:has(.local-oksigeniaaty-bar) oksigenia-access-panel {
     transform: rotate(-45deg);
 }
 
-.local-oksigeniaaty-send-group[open] > summary::after {
+.local-tekoaty-send-group[open] > summary::after {
     transform: rotate(45deg);
 }
 
 /* The people in columns on a wide screen, so that each button stays near its name. */
-.local-oksigeniaaty-send-list {
+.local-tekoaty-send-list {
     display: grid;
     /* min() keeps a narrow phone in one column; csstree does not know it inside minmax(). */
     /* stylelint-disable-next-line csstree/validator */
@@ -582,7 +582,7 @@ html body.hasstickyfooter:has(.local-oksigeniaaty-bar) oksigenia-access-panel {
     list-style: none;
 }
 
-.local-oksigeniaaty-send-row {
+.local-tekoaty-send-row {
     display: flex;
     flex-wrap: wrap;
     gap: .5rem .875rem;
@@ -591,74 +591,74 @@ html body.hasstickyfooter:has(.local-oksigeniaaty-bar) oksigenia-access-panel {
     border-top: 1px solid var(--bs-border-color, #dee2e6);
 }
 
-.local-oksigeniaaty-send-row .userpicture,
-.local-oksigeniaaty-send-row .userinitials {
+.local-tekoaty-send-row .userpicture,
+.local-tekoaty-send-row .userinitials {
     flex: none;
     margin: 0;
 }
 
-.local-oksigeniaaty-send-who {
+.local-tekoaty-send-who {
     flex: 1 1 12rem;
     min-width: 0;
 }
 
-.local-oksigeniaaty-send-who b {
+.local-tekoaty-send-who b {
     display: block;
     font-weight: 600;
 }
 
-.local-oksigeniaaty-send-state {
+.local-tekoaty-send-state {
     display: block;
     font-size: .875rem;
     color: var(--bs-secondary-color, #6c757d);
 }
 
-.local-oksigeniaaty-send-row form {
+.local-tekoaty-send-row form {
     margin: 0;
 }
 
-.local-oksigeniaaty-send-row .btn {
+.local-tekoaty-send-row .btn {
     min-height: 2.25rem;
 }
 
-.local-oksigeniaaty-send-fix {
+.local-tekoaty-send-fix {
     font-size: .875rem;
 }
 
 @media (max-width: 575.98px) {
-    .local-oksigeniaaty-send-panel {
+    .local-tekoaty-send-panel {
         padding: 1rem;
     }
 
-    .local-oksigeniaaty-send-name {
+    .local-tekoaty-send-name {
         font-size: 1.25rem;
     }
 
-    .local-oksigeniaaty-send-all > summary {
+    .local-tekoaty-send-all > summary {
         justify-content: center;
         width: 100%;
     }
 
-    .local-oksigeniaaty-send-field .btn {
+    .local-tekoaty-send-field .btn {
         padding: 0 1rem;
     }
 
-    .local-oksigeniaaty-send-phones {
+    .local-tekoaty-send-phones {
         gap: 6px;
     }
 
-    .local-oksigeniaaty-send-phones li {
+    .local-tekoaty-send-phones li {
         width: 14px;
         height: 24px;
     }
 }
 
 /* «Clear the PIN», small under the name, for someone who forgot it and cannot get it back by e-mail. */
-.local-oksigeniaaty-send-pin {
+.local-tekoaty-send-pin {
     margin: 0;
 }
 
-.local-oksigeniaaty-send-row .local-oksigeniaaty-send-pin .btn {
+.local-tekoaty-send-row .local-tekoaty-send-pin .btn {
     min-height: 1.5rem;
     padding: 0;
     font-size: .8125rem;
@@ -668,6 +668,6 @@ html body.hasstickyfooter:has(.local-oksigeniaaty-bar) oksigenia-access-panel {
 }
 
 /* A long list shows its first people, and a link to all of them. */
-.local-oksigeniaaty-send-more {
+.local-tekoaty-send-more {
     margin: .75rem 0 0;
 }

@@ -17,17 +17,17 @@
 /**
  * Tests for the app CSS generator.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * Tests for the app CSS generator.
  *
- * @covers \local_oksigeniaaty\local\appcss
+ * @covers \local_tekoaty\local\appcss
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(appcss::class)]
 final class appcss_test extends \basic_testcase {

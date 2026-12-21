@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 }}
 {{!
-    @template local_oksigeniaaty/mobile_home
+    @template local_tekoaty/mobile_home
 
     The per-site home tab shown in the app, from top to bottom: a low band of the brand with the greeting and a line that
     says the day; the children of an adult of a family; "Today", first what is about to start (with "Join"), then what
@@ -38,7 +38,7 @@
     * familyonly, saludo - A family's own account: a greeting in a line instead of the band ({ hello, day, nameurl and
       namechange: a touch on the name says how they want to be called }, each in its
       own piece), and «To do» before the children.
-    * childrenheading - The heading of the children's cards (see local_oksigeniaaty/mobile_home_children).
+    * childrenheading - The heading of the children's cards (see local_tekoaty/mobile_home_children).
     * hasfamily, familyheading, children, familyaddname - For an adult of a family: their children as cards (id, name,
       label, initial, argsjson) and the way to add another with their code.
     * todayheading, hastoday - "Today".
@@ -46,7 +46,7 @@
     * todo - The rows of other plugins with something to do (mobile_home_row), with their button.
     * today - What is left of today: { name, timestamp, day, month, time, context, viewurl, kind, kindlabel }.
     * hasunread, unread, unreadlabel, messagesname, messagesurl - The unread conversations, among today's things.
-    * work - «Your work», for whoever runs something (see local_oksigeniaaty/mobile_home_work); none for anyone else.
+    * work - «Your work», for whoever runs something (see local_tekoaty/mobile_home_work); none for anyone else.
     * gradingheading, grading, hasgrading - For teachers: the assignments waiting for a grade (name, context, count,
       countlabel, viewurl).
     * cards - Sections other plugins add for this user: { heading, items (mobile_home_row), seeall }. Their "See all" has
@@ -55,7 +55,7 @@
     * shortcutsheading, hasshortcuts, shortcuts - The shortcuts that are not in the tab bar, and the plugins' tiles:
       { label, icon, external; and url, or ispage, component, method, pagetitle, argsjson }.
     * opensoutside - Accessible label for the "opens outside the app" marker.
-    * since - When the page was made (see local_oksigeniaaty/mobile_since).
+    * since - When the page was made (see local_tekoaty/mobile_since).
 
     Example context (json):
     {
@@ -65,7 +65,7 @@
     }
 }}
 <div class="aty-home{{#familyonly}} aty-familia{{/familyonly}}" {{#since}}[class.aty-vieja]="CoreTime?.timestamp?.() >= {{due}}"{{/since}}>
-    {{#since}}{{> local_oksigeniaaty/mobile_since }}{{/since}}
+    {{#since}}{{> local_tekoaty/mobile_since }}{{/since}}
     {{#familyonly}}{{#saludo}}<p class="aty-saludo">{{#nameurl}}<a class="aty-saludo-nombre" core-link href="{{nameurl}}" capture="false" inApp="true">{{hello}}<ion-icon name="fas-pen" aria-hidden="true"></ion-icon><span class="sr-only"> {{namechange}}</span></a>{{/nameurl}}{{^nameurl}}<span>{{hello}}</span>{{/nameurl}} <span class="aty-saludo-dia">{{day}}</span></p>{{/saludo}}{{/familyonly}}
     {{#unsure}}<p class="aty-sin-saber"><span class="aty-duda" aria-hidden="true">?</span>{{unsure}}</p>{{/unsure}}
     {{^familyonly}}
@@ -77,7 +77,7 @@
         </div>
     </section>
     {{/familyonly}}
-    {{^familyonly}}{{> local_oksigeniaaty/mobile_home_children }}{{/familyonly}}
+    {{^familyonly}}{{> local_tekoaty/mobile_home_children }}{{/familyonly}}
     {{#hastoday}}
     <h2 class="aty-section">{{todayheading}}</h2>
     <div class="aty-agenda">
@@ -95,7 +95,7 @@
         </div>
         {{/starting}}
         {{#todo}}
-        {{> local_oksigeniaaty/mobile_home_row }}
+        {{> local_tekoaty/mobile_home_row }}
         {{/todo}}
         {{#today}}
         <a class="aty-event" core-link href="{{viewurl}}" capture="true">
@@ -130,8 +130,8 @@
         {{/hasunread}}
     </div>
     {{/hastoday}}
-    {{> local_oksigeniaaty/mobile_home_work }}
-    {{#familyonly}}{{> local_oksigeniaaty/mobile_home_children }}{{/familyonly}}
+    {{> local_tekoaty/mobile_home_work }}
+    {{#familyonly}}{{> local_tekoaty/mobile_home_children }}{{/familyonly}}
     {{#hasgrading}}
     <h2 class="aty-section">{{gradingheading}}</h2>
     <div class="aty-agenda">
@@ -159,7 +159,7 @@
     </div>
     <div class="aty-agenda">
         {{#items}}
-        {{> local_oksigeniaaty/mobile_home_row }}
+        {{> local_tekoaty/mobile_home_row }}
         {{/items}}
     </div>
     {{/cards}}

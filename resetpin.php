@@ -20,44 +20,44 @@
  * It needs a full web login (the password), so a stolen magic link cannot reset the PIN: that is what keeps the PIN
  * meaningful against an intercepted link. After resetting, the next passwordless sign-in sets a fresh PIN.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 require(__DIR__ . '/../../config.php');
-require_once($CFG->dirroot . '/local/oksigeniaaty/lib.php');
+require_once($CFG->dirroot . '/local/tekoaty/lib.php');
 
 require_login();
 
 // Never for the guest, nor for an impersonated session (that would reset the impersonated user's PIN).
 if (isguestuser() || \core\session\manager::is_loggedinas()) {
-    throw new moodle_exception('signinfailed', 'local_oksigeniaaty');
+    throw new moodle_exception('signinfailed', 'local_tekoaty');
 }
 
 $context = context_system::instance();
 
 $PAGE->set_context($context);
-$PAGE->set_url(new moodle_url('/local/oksigeniaaty/resetpin.php'));
+$PAGE->set_url(new moodle_url('/local/tekoaty/resetpin.php'));
 $PAGE->set_pagelayout('standard');
-$PAGE->set_title(get_string('resetpin:heading', 'local_oksigeniaaty'));
-$PAGE->set_heading(get_string('resetpin:heading', 'local_oksigeniaaty'));
+$PAGE->set_title(get_string('resetpin:heading', 'local_tekoaty'));
+$PAGE->set_heading(get_string('resetpin:heading', 'local_tekoaty'));
 
 $profileurl = new moodle_url('/user/profile.php');
 
 if (optional_param('confirm', 0, PARAM_BOOL) && confirm_sesskey()) {
-    \local_oksigeniaaty\local\pin::delete((int) $USER->id);
+    \local_tekoaty\local\pin::delete((int) $USER->id);
 
-    redirect($profileurl, get_string('resetpin:done', 'local_oksigeniaaty'), null, \core\output\notification::NOTIFY_SUCCESS);
+    redirect($profileurl, get_string('resetpin:done', 'local_tekoaty'), null, \core\output\notification::NOTIFY_SUCCESS);
 }
 
 echo $OUTPUT->header();
 
-if (\local_oksigeniaaty\local\pin::has_pin((int) $USER->id)) {
-    $confirmurl = new moodle_url('/local/oksigeniaaty/resetpin.php', ['confirm' => 1, 'sesskey' => sesskey()]);
-    echo $OUTPUT->confirm(get_string('resetpin:confirm', 'local_oksigeniaaty'), $confirmurl, $profileurl);
+if (\local_tekoaty\local\pin::has_pin((int) $USER->id)) {
+    $confirmurl = new moodle_url('/local/tekoaty/resetpin.php', ['confirm' => 1, 'sesskey' => sesskey()]);
+    echo $OUTPUT->confirm(get_string('resetpin:confirm', 'local_tekoaty'), $confirmurl, $profileurl);
 } else {
-    echo html_writer::tag('p', get_string('resetpin:nopin', 'local_oksigeniaaty'));
+    echo html_writer::tag('p', get_string('resetpin:nopin', 'local_tekoaty'));
     echo html_writer::link($profileurl, get_string('continue'), ['class' => 'btn btn-primary']);
 }
 

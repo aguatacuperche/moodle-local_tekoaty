@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<XMLDB PATH="local/oksigeniaaty/db" VERSION="20261114" COMMENT="XMLDB file for Moodle local/oksigeniaaty"
+<XMLDB PATH="local/tekoaty/db" VERSION="20261114" COMMENT="XMLDB file for Moodle local/tekoaty"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:noNamespaceSchemaLocation="../../../lib/xmldb/xmldb.xsd"
 >
   <TABLES>
-    <TABLE NAME="local_oksigeniaaty_pin" COMMENT="Per-user app sign-in PIN (hashed) with brute-force throttling.">
+    <TABLE NAME="local_tekoaty_pin" COMMENT="Per-user app sign-in PIN (hashed) with brute-force throttling.">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="The user the PIN belongs to."/>
@@ -18,7 +18,7 @@
         <KEY NAME="userid" TYPE="foreign-unique" FIELDS="userid" REFTABLE="user" REFFIELDS="id"/>
       </KEYS>
     </TABLE>
-    <TABLE NAME="local_oksigeniaaty_h5pdl" COMMENT="H5P content and activities whose download this plugin turned on, to turn it off again if the site turns the setting off.">
+    <TABLE NAME="local_tekoaty_h5pdl" COMMENT="H5P content and activities whose download this plugin turned on, to turn it off again if the site turns the setting off.">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="tablename" TYPE="char" LENGTH="20" NOTNULL="true" SEQUENCE="false" COMMENT="h5p or h5pactivity."/>
@@ -32,7 +32,7 @@
         <INDEX NAME="tableitem" UNIQUE="true" FIELDS="tablename, itemid"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="local_oksigeniaaty_proposal" COMMENT="Proposals of improvement of a tool, with a picture of the screen: who, where and what they would change">
+    <TABLE NAME="local_tekoaty_proposal" COMMENT="Proposals of improvement of a tool, with a picture of the screen: who, where and what they would change">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false" COMMENT="Who proposes it"/>
@@ -77,7 +77,7 @@
         <INDEX NAME="remotestate" UNIQUE="false" FIELDS="remotestate"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="local_oksigeniaaty_note" COMMENT="Notes pinned on a piece of a screen: of the centre, or the answer to doubts">
+    <TABLE NAME="local_tekoaty_note" COMMENT="Notes pinned on a piece of a screen: of the centre, or the answer to doubts">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="component" TYPE="char" LENGTH="100" NOTNULL="true" SEQUENCE="false" COMMENT="The tool"/>
@@ -104,7 +104,7 @@
         <INDEX NAME="component" UNIQUE="false" FIELDS="component"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="local_oksigeniaaty_help" COMMENT="The help of a piece made from an answer, and how often the help of a piece made it clear">
+    <TABLE NAME="local_tekoaty_help" COMMENT="The help of a piece made from an answer, and how often the help of a piece made it clear">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="component" TYPE="char" LENGTH="100" NOTNULL="true" SEQUENCE="false" COMMENT="The tool"/>

@@ -14,16 +14,16 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace local_oksigeniaaty\local;
+namespace local_tekoaty\local;
 
 /**
  * Tests for what other plugins add to the app's home.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers \local_oksigeniaaty\local\homecards
- * @covers \local_oksigeniaaty\local\template
+ * @covers \local_tekoaty\local\homecards
+ * @covers \local_tekoaty\local\template
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(homecards::class)]
 #[\PHPUnit\Framework\Attributes\CoversClass(template::class)]
@@ -213,7 +213,7 @@ final class homecards_test extends \advanced_testcase {
             'items' => [['title' => 'A book', 'date' => 1800000000, 'method' => 'mobile_record_view', 'args' => ['id' => 3]]],
             'tile' => ['label' => 'Library', 'icon' => 'fas-book-open', 'method' => 'mobile_library_view'],
         ], 'local_x');
-        $html = $OUTPUT->render_from_template('local_oksigeniaaty/mobile_home', [
+        $html = $OUTPUT->render_from_template('local_tekoaty/mobile_home', [
             'heading' => 'Home', 'cards' => [$card], 'hasshortcuts' => true, 'shortcuts' => [$card['tile']],
         ]);
 
@@ -248,7 +248,7 @@ final class homecards_test extends \advanced_testcase {
         $hour = userdate($date, get_string('strftimetime', 'langconfig'));
         $this->assertSame('｛｛ Sign ｝｝', $sign['actionlabel']);
         $this->assertSame('due', $sign['kind']);
-        $this->assertSame(get_string('home:kind:due', 'local_oksigeniaaty'), $sign['kindlabel']);
+        $this->assertSame(get_string('home:kind:due', 'local_tekoaty'), $sign['kindlabel']);
         $this->assertSame($hour, $sign['hour']);
         $this->assertSame('', $tutorial['kind']);
         $this->assertSame($hour, $tutorial['hour']);
@@ -264,7 +264,7 @@ final class homecards_test extends \advanced_testcase {
         // A "See all" with no label says so; one that opens nothing is none.
         $card = homecards::clean(['heading' => 'Books', 'items' => [['title' => 'A', 'url' => 'https://example.org/a']],
             'seeall' => ['url' => 'https://example.org/all']], 'local_x');
-        $this->assertSame(get_string('home:seeall', 'local_oksigeniaaty'), $card['seeall']['label']);
+        $this->assertSame(get_string('home:seeall', 'local_tekoaty'), $card['seeall']['label']);
         $this->assertSame('https://example.org/all', $card['seeall']['url']);
         $card = homecards::clean(['heading' => 'Books', 'items' => [['title' => 'A', 'url' => 'https://example.org/a']],
             'seeall' => ['label' => 'All', 'url' => 'javascript:alert(1)']], 'local_x');
@@ -314,7 +314,7 @@ final class homecards_test extends \advanced_testcase {
         $this->assertTrue($shown[0]['items'][0]['hashour']);
         $this->assertSame('All of them', $shown[0]['seeall']['label']);
         $this->assertSame(['Row 1', 'Row 2'], array_column($shown[1]['items'], 'title'));
-        $this->assertSame(get_string('home:seeall', 'local_oksigeniaaty'), $shown[1]['seeall']['label']);
+        $this->assertSame(get_string('home:seeall', 'local_tekoaty'), $shown[1]['seeall']['label']);
         $this->assertSame('https://example.org/canteen', $shown[1]['seeall']['url']);
         $this->assertFalse($shown[1]['items'][0]['hashour']);
         // Rows left out and nothing to see them with: two rows, never "and 1 more".
@@ -343,7 +343,7 @@ final class homecards_test extends \advanced_testcase {
             'seeall' => ['label' => 'All of them', 'url' => 'https://example.org/all'],
         ], 'local_x');
         [$shown, $todo] = homecards::on_home([$card], time());
-        $html = $OUTPUT->render_from_template('local_oksigeniaaty/mobile_home', [
+        $html = $OUTPUT->render_from_template('local_tekoaty/mobile_home', [
             'hastoday' => true, 'todo' => $todo, 'cards' => $shown,
         ]);
 
@@ -357,7 +357,7 @@ final class homecards_test extends \advanced_testcase {
             . 'inApp="true">All of them</a>', $html);
         $this->assertStringNotContainsString('Old row', $html);
         // A row without the new fields opens whole, as before.
-        $html = $OUTPUT->render_from_template('local_oksigeniaaty/mobile_home', ['cards' => [homecards::clean([
+        $html = $OUTPUT->render_from_template('local_tekoaty/mobile_home', ['cards' => [homecards::clean([
             'heading' => 'Books',
             'items' => [['title' => 'A book', 'date' => 1800000000, 'url' => 'https://example.org/b']],
         ], 'local_x')]]);
@@ -385,7 +385,7 @@ final class homecards_test extends \advanced_testcase {
         $this->assertFalse($card['items'][0]['ispage']);
         $this->assertArrayNotHasKey('method', $card['items'][0]);
 
-        $html = $OUTPUT->render_from_template('local_oksigeniaaty/mobile_child', ['blocks' => [
+        $html = $OUTPUT->render_from_template('local_tekoaty/mobile_child', ['blocks' => [
             ['title' => 'In the library', 'icon' => 'fas-book', 'hasrows' => true, 'items' => $card['items']],
         ]]);
         $this->assertStringContainsString('<div class="aty-event">', $html);
@@ -405,18 +405,18 @@ final class homecards_test extends \advanced_testcase {
 
         $mine = [];
         foreach (\tool_mobile\api::get_plugins_supporting_mobile() as $plugin) {
-            if ($plugin['component'] === 'local_oksigeniaaty') {
-                $mine[] = 'sitePlugin_local_oksigeniaaty_' . $plugin['addon'];
+            if ($plugin['component'] === 'local_tekoaty') {
+                $mine[] = 'sitePlugin_local_tekoaty_' . $plugin['addon'];
             }
         }
         $this->assertNotEmpty($mine);
 
         set_config('disabledfeatures', implode(',', array_merge(['CoreMainMenuDelegate_AddonMessages'], $mine)), 'tool_mobile');
-        $this->assertArrayHasKey('local_oksigeniaaty', homecards::off_in_app());
+        $this->assertArrayHasKey('local_tekoaty', homecards::off_in_app());
 
         // Another feature off is not this plugin off.
         set_config('disabledfeatures', 'CoreMainMenuDelegate_AddonMessages', 'tool_mobile');
-        $this->assertArrayNotHasKey('local_oksigeniaaty', homecards::off_in_app());
+        $this->assertArrayNotHasKey('local_tekoaty', homecards::off_in_app());
     }
 
     /**
@@ -451,7 +451,7 @@ final class homecards_test extends \advanced_testcase {
         $spines = homecards::clean($shelf, 'local_x', true);
         $this->assertTrue($spines['hascovers']);
         $this->assertTrue($spines['items'][0]['pickup']);
-        $html = $OUTPUT->render_from_template('local_oksigeniaaty/mobile_child', ['blocks' => [
+        $html = $OUTPUT->render_from_template('local_tekoaty/mobile_child', ['blocks' => [
             ['title' => 'Library', 'icon' => 'fas-book', 'hasshelf' => true, 'spines' => true, 'items' => $spines['items']],
         ]]);
         $this->assertStringContainsString('<ul class="aty-estante aty-estante-lomos">', $html);
@@ -515,7 +515,7 @@ final class homecards_test extends \advanced_testcase {
         $this->assertStringContainsString('info&#64;school.example', $out);
         $this->assertStringContainsString('&amp;', $out);
 
-        $html = $OUTPUT->render_from_template('local_oksigeniaaty/mobile_child', [
+        $html = $OUTPUT->render_from_template('local_tekoaty/mobile_child', [
             'name' => 'Leo Ruiz', 'initial' => 'L',
             'blocks' => [
                 ['title' => 'Canteen', 'icon' => 'fas-utensils', 'hashtml' => true, 'html' => $block['block']['html'],

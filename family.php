@@ -18,12 +18,12 @@
  * Takes an adult of a family into the app: the claim page leads here. Their account is made now, not before, and the link
  * goes on to the page that opens the app or invites to install it. Once they have a PIN, the link alone no longer signs in.
  *
- * @package    local_oksigeniaaty
+ * @package    local_tekoaty
  * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-use local_oksigeniaaty\local\familyaccount;
+use local_tekoaty\local\familyaccount;
 
 define('NO_MOODLE_COOKIES', true);
 
@@ -39,16 +39,16 @@ $userid = $adultid === null ? null : familyaccount::ensure($adultid);
 // The link takes the adult into the app once. After that it opens nothing: it lives in an address (a shared computer's
 // history, a forwarded message) for a month, and whoever had it would get in as the adult.
 if ($userid !== null && familyaccount::in_app($userid)) {
-    $title = s(get_string('family:linktitle', 'local_oksigeniaaty'));
-    $text = s(get_string('family:linkused', 'local_oksigeniaaty'));
-    \local_oksigeniaaty\local\bridgepage::output($title, "<h1>$title</h1><p>$text</p>");
+    $title = s(get_string('family:linktitle', 'local_tekoaty'));
+    $text = s(get_string('family:linkused', 'local_tekoaty'));
+    \local_tekoaty\local\bridgepage::output($title, "<h1>$title</h1><p>$text</p>");
     exit;
 }
 if ($userid === null) {
-    $title = s(get_string('family:linktitle', 'local_oksigeniaaty'));
-    $text = s(get_string('family:linkgone', 'local_oksigeniaaty'));
-    \local_oksigeniaaty\local\bridgepage::output($title, "<h1>$title</h1><p>$text</p>");
+    $title = s(get_string('family:linktitle', 'local_tekoaty'));
+    $text = s(get_string('family:linkgone', 'local_tekoaty'));
+    \local_tekoaty\local\bridgepage::output($title, "<h1>$title</h1><p>$text</p>");
     exit;
 }
 
-redirect(\local_oksigeniaaty\api::issue_link($userid, 1)['url']);
+redirect(\local_tekoaty\api::issue_link($userid, 1)['url']);
