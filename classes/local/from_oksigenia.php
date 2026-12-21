@@ -139,8 +139,11 @@ final class from_oksigenia {
             $count++;
         }
         $like = $DB->sql_like('name', ':name');
-        $rows = $DB->get_records_select('config_plugins', "plugin = 'message' AND $like",
-            ['name' => '%' . $DB->sql_like_escape('_provider_' . $old . '_') . '%']);
+        $rows = $DB->get_records_select(
+            'config_plugins',
+            "plugin = 'message' AND $like",
+            ['name' => '%' . $DB->sql_like_escape('_provider_' . $old . '_') . '%']
+        );
         foreach ($rows as $row) {
             set_config(str_replace('_provider_' . $old . '_', '_provider_' . $new . '_', $row->name), $row->value, 'message');
             $count++;
@@ -189,8 +192,14 @@ final class from_oksigenia {
             $DB->update_record('files', (object) [
                 'id' => $file->id,
                 'component' => $new,
-                'pathnamehash' => \file_storage::get_pathname_hash((int) $file->contextid, $new, $file->filearea,
-                    (int) $file->itemid, $file->filepath, $file->filename),
+                'pathnamehash' => \file_storage::get_pathname_hash(
+                    (int) $file->contextid,
+                    $new,
+                    $file->filearea,
+                    (int) $file->itemid,
+                    $file->filepath,
+                    $file->filename
+                ),
             ]);
             $count++;
         }
@@ -210,8 +219,13 @@ final class from_oksigenia {
         global $DB;
         $count = 0;
         $like = $DB->sql_like('name', ':name');
-        $rs = $DB->get_recordset_select('user_preferences', $like, ['name' => '%' . $DB->sql_like_escape($old) . '%'],
-            'id', 'id, userid, name');
+        $rs = $DB->get_recordset_select(
+            'user_preferences',
+            $like,
+            ['name' => '%' . $DB->sql_like_escape($old) . '%'],
+            'id',
+            'id, userid, name'
+        );
         foreach ($rs as $pref) {
             $name = str_replace($old, $new, $pref->name);
             if ($DB->record_exists('user_preferences', ['userid' => $pref->userid, 'name' => $name])) {
