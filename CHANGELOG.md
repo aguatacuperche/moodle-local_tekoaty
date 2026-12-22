@@ -5,6 +5,11 @@ All notable changes to `local_tekoaty` (until 21 December 2026, `local_oksigenia
 
 ## [Unreleased]
 
+### Changed (0.6.23-dev)
+
+- Classtools is `local_tekoclasstools` (until 22 December 2026, `local_oksigeniaclasstools`): its notices of suggestions
+  keep their service, «Board», under either name.
+
 ### Fixed (0.6.22-dev)
 
 - Signing in to the app where the site asks for a second factor works again with the app on people's phones: since the

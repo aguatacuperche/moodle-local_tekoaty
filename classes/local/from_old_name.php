@@ -44,7 +44,7 @@ final class from_old_name {
         'local_oksigeniameals', 'local_oksigeniaeguahe', 'local_oksigeniaeguahearte', 'local_oksigeniamarandu',
         'message_oksigeniamarandu', 'local_oksigeniahechauka', 'local_oksigeniamitamichi', 'local_oksigeniafamily',
         'local_oksigeniaayvurenda', 'local_oksigeniaayvurendaarte', 'block_oksigeniaayvurenda', 'local_oksigeniaaty',
-        'factor_oksigeniaaty', 'block_oksigeniatembiapo',
+        'factor_oksigeniaaty', 'block_oksigeniatembiapo', 'local_oksigeniaclasstools',
     ];
 
     /** @var string[] Tables of Moodle with a component column whose rows are the plugin's own and keep working. */

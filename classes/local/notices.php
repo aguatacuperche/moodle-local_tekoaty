@@ -70,7 +70,7 @@ class notices {
         'local_tekoaty' => ['proposal' => true],
         'local_tesape' => ['proposal' => true],
         'local_oksigeniatesape' => ['proposal' => true],
-        'local_oksigeniaclasstools' => ['proposal' => true],
+        'local_tekoclasstools' => ['proposal' => true],
         'block_tekotembiapo' => ['proposal' => true],
         'block_oksigeniaaravo' => ['proposal' => true],
     ];
