@@ -20,7 +20,7 @@ namespace local_tekoaty\local;
  * The pages that open in the phone's browser rather than inside the app.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(browserpages::class)]

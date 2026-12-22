@@ -20,7 +20,7 @@ namespace local_tekoaty\event;
  * The app's PIN of a user was locked after too many wrong tries.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class pin_locked extends \core\event\base {

@@ -23,7 +23,7 @@ use local_tekoaty\local\h5pinapp;
  * settings Moodle copies back when a teacher opens it.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class h5p_in_app extends \core\task\scheduled_task {

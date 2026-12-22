@@ -19,7 +19,7 @@
  * sees who has entered already. The links go to each person's own address and never show here.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 

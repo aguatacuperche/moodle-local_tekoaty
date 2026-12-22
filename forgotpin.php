@@ -23,7 +23,7 @@
  * stops it being used to flood an inbox.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -45,7 +45,7 @@ $PAGE->set_heading(get_string('forgotpin:heading', 'local_tekoaty'));
 header('Referrer-Policy: no-referrer');
 
 if ($submitted && confirm_sesskey() && $search !== '') {
-    // Exactly one active account, by username, e-mail or, with Oksigenia Family, mobile number. Never say whether we found it.
+    // Exactly one active account, by username, e-mail or, with Family, mobile number. Never say whether we found it.
     $user = \local_tekoaty\local\pinreset::find_user($search);
 
     if ($user && !isguestuser($user)) {

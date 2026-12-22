@@ -18,7 +18,7 @@
  * Self-service page: shows the current user their own one-time link to open and sign in to the Aty app.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 

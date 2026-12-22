@@ -14,15 +14,15 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-// Copied from Oksigenia Marandu by kit/proponer of hq: do not edit it here.
+// Copied from Marandu by kit/proponer: do not edit it here.
 
 /**
  * «Sugerencias», the page of whoever receives them (the people chosen and whoever has the capability): what does not
  * work first, then the ideas, each with its picture and its marks, who, when and where; and three ways out, saved as
- * they are made: done in a version, not and why, or to Oksigenia. «Deshacer» while the person has not heard it.
+ * they are made: done in a version, not and why, or to the developers. «Deshacer» while the person has not heard it.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -61,7 +61,7 @@ $tab = optional_param('tab', 'new', PARAM_ALPHA);
 $tab = in_array($tab, ['new', 'doubts', 'away', 'done'], true) ? $tab : 'new';
 $baseurl = new moodle_url('/local/tekoaty/proposals.php', $tab === 'new' ? [] : ['tab' => $tab]);
 
-// The doubts of a piece answered, passed to Oksigenia, or notes without a place taken away: a whole form, then the tab.
+// The doubts of a piece answered, passed to the developers, or notes without a place taken away: a whole form, then the tab.
 $action = optional_param('action', '', PARAM_ALPHA);
 if (in_array($action, ['answer', 'undoanswer', 'forwarddoubts', 'removenotes'], true) && confirm_sesskey()) {
     $ids = optional_param_array('ids', [], PARAM_INT);
@@ -142,8 +142,14 @@ $counts = [
 $placeless = notes::placeless($now, $scopes);
 $counts['doubts'] += count($placeless);
 $tabs = [];
+// Without a receiver, nothing can be away: its tab only while something passed before is still there.
+$canforward = \local_tekoaty\local\proposal_receiver::on();
 foreach (['new', 'doubts', 'away', 'done'] as $status) {
-    $tabs[] = ['label' => get_string('proposals:tab:' . $status, $component), 'count' => $counts[$status],
+    if ($status === 'away' && !$canforward && !$counts['away']) {
+        continue;
+    }
+    $label = $status === 'away' ? proposals::away_text('proposals:tab:away') : get_string('proposals:tab:' . $status, $component);
+    $tabs[] = ['label' => $label, 'count' => $counts[$status],
         'url' => (new moodle_url(
             '/local/tekoaty/proposals.php',
             $status === 'new' ? [] : ['tab' => $status]
@@ -196,7 +202,7 @@ if ($tab === 'doubts') {
         foreach ($group['doubts'] as $doubt) {
             $asker = core_user::get_user((int)$doubt->userid);
             if ($asker) {
-                $askers[(int)$doubt->userid] = (string)$asker->firstname;
+                $askers[(int)$doubt->userid] = proposals::call_name($asker);
             }
         }
         $doubts[] = [
@@ -204,7 +210,7 @@ if ($tab === 'doubts') {
             'label' => $group['label'],
             'where' => proposals::tool_name($group['component'])
                 . ($group['screen'] !== '' ? ', «' . $group['screen'] . '»' : ''),
-            'url' => $group['url'] !== '' ? (new moodle_url($group['url'], [], 'oks-pieza'))->out(false) : '',
+            'url' => $group['url'] !== '' ? (new moodle_url($group['url'], [], 'sg-pieza'))->out(false) : '',
             'many' => $count > 1 ? get_string('notes:asked:many', $component, $count) : get_string('notes:asked:one', $component),
             'questions' => array_map(function ($doubt) use ($now) {
                 $who = core_user::get_user((int)$doubt->userid);
@@ -230,7 +236,7 @@ if ($tab === 'doubts') {
             'ids' => array_map(fn($id) => ['id' => $id], $ids),
             'move' => get_string(count($ids) > 1 ? 'notes:move' : 'notes:move:one', $component),
             'remove' => get_string(count($ids) > 1 ? 'notes:remove' : 'notes:remove:one', $component),
-            'moveurl' => (new moodle_url($group['path'], [], 'oks-mover-' . implode('-', $ids)))->out(false),
+            'moveurl' => (new moodle_url($group['path'], [], 'sg-mover-' . implode('-', $ids)))->out(false),
             'sesskey' => sesskey(),
             'formurl' => $baseurl->out(false),
         ];
@@ -243,6 +249,9 @@ echo $OUTPUT->render_from_template('local_tekoaty/proposals', [
     'doubts' => $doubts,
     'lost' => $lost,
     'sealed' => $sealed,
-    'none' => $groups || $doubts || $lost || $sealed ? '' : get_string('proposals:none:' . $tab, $component),
+    'none' => $groups || $doubts || $lost || $sealed ? '' : ($tab === 'away' ? proposals::away_text('proposals:none:away')
+        : get_string('proposals:none:' . $tab, $component)),
+    'canforward' => $canforward,
+    'forwardlabel' => proposals::away_text('notes:todev'),
 ]);
 echo $OUTPUT->footer();

@@ -15,13 +15,13 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Administration: the design each site shows in the Oksigenia Aty app (and in the official Moodle app).
+ * Administration: the design each site shows in the Aty app (and in the official Moodle app).
  *
  * These settings feed the per-site home tab and the remote CSS. Nothing here is tied to a single client: each hosted
  * Moodle keeps its own values, and the one app dresses itself with them.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -128,7 +128,7 @@ if ($hassiteconfig) {
         $h5pinapp->set_updatedcallback('local_tekoaty_h5pinapp_changed');
         $settings->add($h5pinapp);
 
-        // What the families' page shows, for sites with Oksigenia Family.
+        // What the families' page shows, for sites with Family.
         $settings->add(new admin_setting_heading(
             'local_tekoaty/family',
             new lang_string('settings:family', 'local_tekoaty'),
@@ -182,7 +182,16 @@ if ($hassiteconfig) {
             'local_tekoaty/iosstoreurl',
             new lang_string('settings:iosstoreurl', 'local_tekoaty'),
             new lang_string('settings:iosstoreurl_desc', 'local_tekoaty'),
-            'https://apps.apple.com/app/oksigenia-aty/id6833200207',
+            'https://apps.apple.com/app/id6833200207',
+            PARAM_URL
+        ));
+
+        // The list of the sites the app opens, for the status check «Aty app» to see that this one is on it.
+        $settings->add(new admin_setting_configtext(
+            'local_tekoaty/sitelisturl',
+            new lang_string('settings:sitelisturl', 'local_tekoaty'),
+            new lang_string('settings:sitelisturl_desc', 'local_tekoaty'),
+            '',
             PARAM_URL
         ));
 

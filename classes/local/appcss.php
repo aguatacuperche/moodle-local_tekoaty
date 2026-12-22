@@ -18,7 +18,7 @@
  * Generates the remote CSS the app loads (mobilecssurl) from the plugin settings.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -105,7 +105,7 @@ class appcss {
     }
 
     /**
-     * Oksigenia Family's own sheet for the app, when the site has it. The app loads a plugin's sheet only with a handler
+     * Family's own sheet for the app, when the site has it. The app loads a plugin's sheet only with a handler
      * of it that is on for the person, and Family's menu entries are off for a family's adults, who reach its pages (a
      * request for consent) from this home: without this, those pages would have no style of their own.
      *
@@ -114,7 +114,7 @@ class appcss {
     public static function family(): string {
         global $CFG;
         $file = $CFG->dirroot . '/local/tekofamily/app/mobile.css';
-        return is_readable($file) ? "\n/* Oksigenia Family. */\n" . (string) file_get_contents($file) : '';
+        return is_readable($file) ? "\n/* Family. */\n" . (string) file_get_contents($file) : '';
     }
 
     /**
@@ -270,7 +270,7 @@ button.aty-atajo { border: 0; font-family: inherit; font-size: inherit; }
 .aty-atajo .aty-atajo-icono { color: var(--primary); font-size: 18px; }
 .aty-atajo .aty-atajo-fuera { color: var(--ion-color-medium); font-size: 12px; }
 
-/* --- «Your work»: what is waiting, then a door into each service (the dashboard block of the Oksigenia plugins) ------ */
+/* --- «Your work»: what is waiting, then a door into each service (the dashboard block of the teko plugins) ------ */
 /* A logo keeps the colours of its brand, so it sits on a plate that is always light, in light and in dark, as in the
    block. */
 .aty-servicio-logo { flex: 0 0 auto; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 12px;

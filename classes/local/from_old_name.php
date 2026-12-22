@@ -35,10 +35,10 @@ namespace local_tekoaty\local;
  * namespace, in local_tekoaty, local_tekofamily and factor_tekoaty.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-final class from_oksigenia {
+final class from_old_name {
     /** @var string[] The plugins that move to teko (hq, docs/decisiones.md, 21-12-2026), as their components store them. */
     public const TEKO = [
         'local_oksigeniameals', 'local_oksigeniaeguahe', 'local_oksigeniaeguahearte', 'local_oksigeniamarandu',

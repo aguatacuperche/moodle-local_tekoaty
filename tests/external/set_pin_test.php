@@ -22,7 +22,7 @@ use local_tekoaty\local\pin;
  * Tests for setting the app's PIN: a first one with the token alone, a change only with the one there is.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \local_tekoaty\external\set_pin
  */

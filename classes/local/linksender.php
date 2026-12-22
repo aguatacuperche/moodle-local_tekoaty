@@ -26,7 +26,7 @@ use local_tekoaty\task\send_links;
  * Whoever sends only ever starts the e-mail. The link goes to each person's own address and is never shown to the sender.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class linksender {

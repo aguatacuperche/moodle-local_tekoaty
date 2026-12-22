@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-// Copied from Oksigenia Marandu by kit/proponer of hq: do not edit it here.
+// Copied from Marandu by kit/proponer: do not edit it here.
 
 namespace local_tekoaty\local;
 
@@ -26,7 +26,7 @@ namespace local_tekoaty\local;
  * line (cli/proposals.php).
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class proposals {
@@ -36,30 +36,35 @@ class proposals {
     /** @var string The area of the files of the pictures. */
     public const AREA = 'proposal';
 
-    /** @var int The most bytes of a picture. */
-    public const MAX_BYTES = 6 * 1024 * 1024;
+    /** @var int The most bytes of a picture (the page sends a JPEG of 2,200 px wide at most: some hundreds of KB). */
+    public const MAX_BYTES = 3 * 1024 * 1024;
+
+    /** @var int The longest side of a picture, in pixels. */
+    public const MAX_SIDE = 6000;
+
+    /** @var int The most pixels of a picture, so that reading it does not take the memory of the server. */
+    public const MAX_PIXELS = 16000000;
+
+    /** @var int The most proposals and doubts of a person in an hour. */
+    public const PER_HOUR = 10;
+
+    /** @var int The most proposals and doubts of a person in a day. */
+    public const PER_DAY = 30;
 
     /** @var int The most characters of what the person writes. */
     public const MAX_TEXT = 4000;
 
-    /** @var int Seconds before whoever proposed it hears how it ended, or it goes to Oksigenia: the time to undo. */
+    /** @var int Seconds before whoever proposed it hears how it ended, or it goes to the receiver: the time to undo. */
     public const UNDO = 10;
 
-    /** @var int The largest picture that goes to Oksigenia, in bytes. */
+    /** @var int The largest picture that goes to the receiver, in bytes. */
     public const REMOTE_BYTES = 1000000;
 
     /** @var string The plugin. */
     private const COMPONENT = 'local_tekoaty';
 
-    /**
-     * Marandu, with its new name or, on a site that still has it, the old one; written so that a copy of this class in
-     * another plugin keeps pointing at it.
-     *
-     * @return string Its namespace, with the first backslash.
-     */
-    private static function marandu_ns(): string {
-        return class_exists('\\local_teko' . 'marandu\\api') ? '\\local_teko' . 'marandu' : '\\local_oksigenia' . 'marandu';
-    }
+    /** @var string Marandu, written so that a copy in another plugin keeps it. */
+    private const MARANDU = '\\local_teko' . 'marandu';
 
     /**
      * What each mark rounds, as the page sent it, kept clean: at most five pieces, each with its common name, its words,
@@ -90,7 +95,7 @@ class proposals {
     }
 
     /**
-     * What the marks rounded, in the words of the receiver of Oksigenia: nombre, texto, css and etiqueta.
+     * What the marks rounded, in the words of the receiver: nombre, texto, css and etiqueta.
      *
      * @param \stdClass $record
      * @return array
@@ -148,6 +153,7 @@ class proposals {
      * @param string $anchors What each mark rounds on the page, in JSON: name, text, css and tag of each piece.
      * @return int Its id.
      * @throws \invalid_parameter_exception If it says nothing, or the picture is not a picture.
+     * @throws \moodle_exception If the person has sent too many in a while (proposal:toomany).
      */
     public static function save(
         int $userid,
@@ -163,9 +169,10 @@ class proposals {
     ): int {
         global $DB;
         $component = clean_param($component, PARAM_COMPONENT);
-        if ($component === '') {
+        if ($component === '' || ($component !== 'core' && self::installed_as($component) === null)) {
             throw new \invalid_parameter_exception('A proposal needs its tool');
         }
+        self::check_pace($userid);
         $body = trim(\core_text::substr(str_replace(["\r\n", "\r"], "\n", clean_param($body, PARAM_TEXT)), 0, self::MAX_TEXT));
         if ($body === '') {
             throw new \invalid_parameter_exception('A proposal says what to change');
@@ -228,12 +235,37 @@ class proposals {
         if ($component === 'core') {
             return (string)$CFG->release;
         }
-        $info = \core_plugin_manager::instance()->get_plugin_info($component);
+        $info = \core_plugin_manager::instance()->get_plugin_info(self::installed_as($component) ?? $component);
         return $info ? (string)($info->release ?? '') : '';
     }
 
     /**
-     * The picture as it came: its bytes and its kind, checked.
+     * Whether a person may send one more: a few in an hour and in a day, counted in the table (proposals and doubts).
+     *
+     * @param int $userid
+     * @param int|null $now
+     * @throws \moodle_exception proposal:toomany, with words for the person.
+     */
+    public static function check_pace(int $userid, ?int $now = null): void {
+        global $DB;
+        $now = $now ?? time();
+        $since = $DB->get_fieldset_select(
+            self::TABLE,
+            'timecreated',
+            'userid = :userid AND timecreated > :day',
+            ['userid' => $userid, 'day' => $now - DAYSECS]
+        );
+        $hour = count(array_filter($since, function ($t) use ($now) {
+            return (int)$t > $now - HOURSECS;
+        }));
+        if (count($since) >= self::PER_DAY || $hour >= self::PER_HOUR) {
+            throw new \moodle_exception('proposal:toomany', self::COMPONENT);
+        }
+    }
+
+    /**
+     * The picture as it came, checked whole and drawn again, so that what is kept is only a picture: its bytes and its
+     * kind.
      *
      * @param string $image Base64, with or without its data: prefix; empty for none.
      * @return array The bytes and the extension; two empty strings for none.
@@ -244,17 +276,39 @@ class proposals {
         if ($image === '') {
             return ['', ''];
         }
+        $bad = 'The picture of a proposal is a JPEG or a PNG of 3 MB at most';
         $bytes = base64_decode($image, true);
         if ($bytes === false || strlen($bytes) > self::MAX_BYTES) {
-            throw new \invalid_parameter_exception('The picture of a proposal is a JPEG or a PNG of 6 MB at most');
+            throw new \invalid_parameter_exception($bad);
         }
-        if (strncmp($bytes, "\xFF\xD8\xFF", 3) === 0) {
-            return [$bytes, 'jpg'];
+        $info = @getimagesizefromstring($bytes);
+        $type = $info ? (int)$info[2] : 0;
+        if (
+            !in_array($type, [IMAGETYPE_JPEG, IMAGETYPE_PNG], true) || $info[0] < 1 || $info[1] < 1 ||
+            max($info[0], $info[1]) > self::MAX_SIDE || $info[0] * $info[1] > self::MAX_PIXELS
+        ) {
+            throw new \invalid_parameter_exception($bad);
         }
-        if (strncmp($bytes, "\x89PNG\r\n\x1A\n", 8) === 0) {
-            return [$bytes, 'png'];
+        $extension = $type === IMAGETYPE_JPEG ? 'jpg' : 'png';
+        if (!function_exists('imagecreatefromstring')) {
+            return [$bytes, $extension];
         }
-        throw new \invalid_parameter_exception('The picture of a proposal is a JPEG or a PNG of 6 MB at most');
+        // Read whole and drawn again: whatever came after or inside the picture that is not the picture stays out.
+        $picture = @imagecreatefromstring($bytes);
+        if (!$picture) {
+            throw new \invalid_parameter_exception($bad);
+        }
+        ob_start();
+        if ($type === IMAGETYPE_JPEG) {
+            imagejpeg($picture, null, 88);
+        } else {
+            imagepng($picture, null, 6);
+        }
+        $clean = (string)ob_get_clean();
+        if ($clean === '') {
+            throw new \invalid_parameter_exception($bad);
+        }
+        return [$clean, $extension];
     }
 
     /**
@@ -294,7 +348,7 @@ class proposals {
     }
 
     /**
-     * The scope of a page for a person, as the tool says it: its <plugin>_oks_ambito(int $userid, string $pagina), which
+     * The scope of a page for a person, as the tool says it: its <plugin>_sg_ambito(int $userid, string $pagina), which
      * answers, checked in the server, the part of the site the page belongs to (a centre of a site that several share, say).
      * '' is the whole site, as for a tool without it. The notes, the help learnt from answers and the suggestions keep
      * their scope, and only the people of that scope receive them.
@@ -309,7 +363,7 @@ class proposals {
             return '';
         }
         try {
-            $scope = component_callback($component, 'oks_ambito', [$userid, $url], '');
+            $scope = self::tool_says(self::installed_as($component), 'ambito', [$userid, $url], '');
         } catch (\Throwable $e) {
             debugging('The scope of ' . $component . ' does not load: ' . $e->getMessage(), DEBUG_DEVELOPER);
             return '';
@@ -326,7 +380,45 @@ class proposals {
     private static function installed(string $component): bool {
         $component = clean_param($component, PARAM_COMPONENT);
         return $component !== '' && $component !== 'core' && strpos($component, 'core_') !== 0
-            && \core_component::get_component_directory($component) !== null;
+            && self::installed_as($component) !== null;
+    }
+
+    /**
+     * What a tool says of itself by one of the functions of the piece: <plugin>_sg_<name>(), or <plugin>_oks_<name>(),
+     * the name they had before 22-12-2026, while a tool still declares it so.
+     *
+     * @param string $component The tool, as the site has it.
+     * @param string $name ayudas, ambito or personas.
+     * @param array $args What it gets.
+     * @param mixed $default What it is without the function.
+     * @return mixed
+     */
+    public static function tool_says(string $component, string $name, array $args, $default) {
+        foreach (['sg_', 'oks_'] as $prefix) {
+            if (component_callback_exists($component, $prefix . $name)) {
+                return component_callback($component, $prefix . $name, $args, $default);
+            }
+        }
+        return $default;
+    }
+
+    /**
+     * The name the site has a plugin under: the tool itself, if the site has it.
+     *
+     * @param string $component The tool.
+     * @return string|null Null if the site does not have it.
+     */
+    public static function installed_as(string $component): ?string {
+        return \core_component::get_component_directory($component) !== null ? $component : null;
+    }
+
+    /**
+     * Marandu.
+     *
+     * @return string Its namespace, with the leading backslash.
+     */
+    private static function marandu_ns(): string {
+        return self::MARANDU;
     }
 
     /**
@@ -350,8 +442,45 @@ class proposals {
     }
 
     /**
+     * What to call a person, as the answers greet them and the cards name them: as Family says it (0.3.48 or
+     * later); without it, the alternate name of the account of a person of the staff (a role of teacher, non-editing
+     * teacher, manager or course creator; anybody else may have written anything in it); else the first name. Here and
+     * not shared, so that the piece works in any plugin.
+     *
+     * @param \stdClass|null $user The account, with id, firstname and, if it has it, alternatename.
+     * @return string Empty without an account.
+     */
+    public static function call_name(?\stdClass $user): string {
+        global $DB;
+        if (!$user || empty($user->id)) {
+            return '';
+        }
+        // The common record of families.
+        $family = method_exists('\\local_tekofamily\\api', 'call_name_of_user') ? '\\local_tekofamily\\api' : '';
+        if ($family !== '') {
+            $name = $family::call_name_of_user((int)$user->id);
+            if ($name !== '') {
+                return $name;
+            }
+        } else {
+            $alternate = trim((string)($user->alternatename ?? ''));
+            $staff = $alternate !== '' && $DB->record_exists_sql(
+                "SELECT 1
+                   FROM {role_assignments} ra
+                   JOIN {role} r ON r.id = ra.roleid
+                  WHERE ra.userid = :userid AND r.archetype IN ('editingteacher', 'teacher', 'manager', 'coursecreator')",
+                ['userid' => (int)$user->id]
+            );
+            if ($staff) {
+                return $alternate;
+            }
+        }
+        return trim((string)($user->firstname ?? ''));
+    }
+
+    /**
      * The people who receive the suggestions and the doubts of a scope and answer them: those the tool names for it (its
-     * <plugin>_oks_personas(string $ambito), the user ids), and without them, those of the whole site (site_people()).
+     * <plugin>_sg_personas(string $ambito), the user ids), and without them, those of the whole site (site_people()).
      *
      * @param string $scope The scope; '' for the whole site.
      * @param string $component The tool whose scope it is; this plugin if empty.
@@ -361,7 +490,7 @@ class proposals {
         $component = $component !== '' ? $component : self::COMPONENT;
         if (self::installed($component)) {
             try {
-                $ids = component_callback($component, 'oks_personas', [$scope], []);
+                $ids = self::tool_says(self::installed_as($component), 'personas', [$scope], []);
             } catch (\Throwable $e) {
                 debugging('The people of a scope of ' . $component . ' do not load: ' . $e->getMessage(), DEBUG_DEVELOPER);
                 $ids = [];
@@ -376,7 +505,7 @@ class proposals {
 
     /**
      * The people who receive the proposals of the whole site: those the site chose for this tool (proposalpeople), in its
-     * order; with nobody chosen, those chosen in Oksigenia Marandu, if it is on the site; and with nobody there either, the
+     * order; with nobody chosen, those chosen in Marandu, if it is on the site; and with nobody there either, the
      * administrators of the site. What does not work never reaches nobody, also where nobody set it up.
      *
      * @return \stdClass[]
@@ -388,7 +517,8 @@ class proposals {
                 return $list;
             }
         }
-        return array_values(array_filter(get_admins(), fn($user) => !$user->suspended));
+        // Without the accounts nobody reads: suspended, or that cannot log in (that of the server, which the cron runs as).
+        return array_values(array_filter(get_admins(), fn($user) => !$user->suspended && $user->auth !== 'nologin'));
     }
 
     /**
@@ -541,7 +671,8 @@ class proposals {
     }
 
     /**
-     * The tools of the site a proposal can be about: the plugins of Oksigenia installed, and the platform itself.
+     * The tools of the site a proposal can be about: the plugins of the house installed, always the one that carries this
+     * copy of the piece whatever its name (mod_example), and the platform itself.
      *
      * @return string[] Their names, by component.
      */
@@ -549,13 +680,25 @@ class proposals {
         $tools = ['core' => get_string('proposal:platform', self::COMPONENT)];
         foreach (\core_plugin_manager::instance()->get_plugins() as $plugins) {
             foreach ($plugins as $plugin) {
-                $ours = strpos((string)$plugin->name, 'oksigenia') === 0 || strpos((string)$plugin->name, 'teko') === 0;
+                $name = (string)$plugin->name;
+                $ours = strpos($name, 'teko') === 0 || $plugin->component === self::COMPONENT;
                 if ($ours && $plugin->is_installed_and_upgraded()) {
                     $tools[$plugin->component] = format_string($plugin->displayname);
                 }
             }
         }
         return $tools;
+    }
+
+    /**
+     * A text about where a suggestion goes: to whoever develops the tool, without naming anyone.
+     *
+     * @param string $key
+     * @param mixed $a
+     * @return string
+     */
+    public static function away_text(string $key, $a = null): string {
+        return get_string($key, self::COMPONENT, $a);
     }
 
     /**
@@ -820,13 +963,13 @@ class proposals {
 
     /**
      * Closes a suggestion with how it ended: done (in a version) or not (and why). Whoever proposed it hears it a few
-     * seconds later (UNDO), unless it is undone before; an answer of Oksigenia is told at once.
+     * seconds later (UNDO), unless it is undone before; an answer of the receiver is told at once.
      *
      * @param int $id
      * @param string $outcome done or no.
      * @param string $note Why not; or what was done.
      * @param string $release The version it is done in.
-     * @param int $userid Who closes it; 0 for Oksigenia.
+     * @param int $userid Who closes it; 0 for the receiver.
      * @param int|null $now
      * @return bool Whether it was open.
      */
@@ -850,7 +993,7 @@ class proposals {
 
     /**
      * Undoes the last gesture on a suggestion, while whoever proposed it has not heard it: a close, or the pass to
-     * Oksigenia before it went.
+     * the receiver before it went.
      *
      * @param int $id
      * @return bool Whether it was undone.
@@ -874,7 +1017,7 @@ class proposals {
     }
 
     /**
-     * Passes a suggestion to Oksigenia: it is about the tool, not about the organization. It goes a few seconds later
+     * Passes a suggestion to the developers: it is about the tool, not about the organization. It goes a few seconds later
      * (UNDO), and then the hourly task tries again while the receiver does not take it, for a day.
      *
      * @param int $id
@@ -886,7 +1029,7 @@ class proposals {
         global $DB;
         $now = $now ?? time();
         $record = $DB->get_record(self::TABLE, ['id' => $id]);
-        if (!$record || $record->status !== 'new') {
+        if (!$record || $record->status !== 'new' || !proposal_receiver::on()) {
             return false;
         }
         $DB->update_record(self::TABLE, (object)['id' => $id, 'status' => 'away', 'remotestate' => 'sending',
@@ -899,7 +1042,7 @@ class proposals {
     }
 
     /**
-     * Sends a suggestion passed to Oksigenia to its receiver, without the name or the mail of the person.
+     * Sends a suggestion passed to the developers to the receiver, without the name or the mail of the person.
      *
      * @param int $id
      * @param int|null $now
@@ -911,6 +1054,12 @@ class proposals {
         $now = $now ?? time();
         $record = $DB->get_record(self::TABLE, ['id' => $id]);
         if (!$record || $record->status !== 'away' || $record->remotestate !== 'sending') {
+            return '';
+        }
+        if (!proposal_receiver::on()) {
+            // The site has no receiver any more: it comes back to be attended here, as if it had not been passed.
+            $DB->update_record(self::TABLE, (object)['id' => $id, 'status' => 'new', 'remotestate' => null, 'remoteby' => null,
+                'timeremote' => null, 'timeasked' => null, 'timemodified' => $now]);
             return '';
         }
         $author = \core_user::get_user((int)$record->userid);
@@ -957,7 +1106,7 @@ class proposals {
     }
 
     /**
-     * Asks the receiver of Oksigenia how a suggestion goes; when it is done or turned down, closes it with its answer
+     * Asks the receiver how a suggestion goes; when it is done or turned down, closes it with its answer
      * and whoever proposed it hears it.
      *
      * @param int $id
@@ -968,7 +1117,7 @@ class proposals {
         global $DB;
         $now = $now ?? time();
         $record = $DB->get_record(self::TABLE, ['id' => $id]);
-        if (!$record || $record->status !== 'away' || $record->remotestate !== 'received') {
+        if (!$record || $record->status !== 'away' || $record->remotestate !== 'received' || !proposal_receiver::on()) {
             return '';
         }
         [$status, $answer] = proposal_receiver::ask((string)$record->remoteid, (string)$record->remotekey);
@@ -991,7 +1140,7 @@ class proposals {
     }
 
     /**
-     * The hourly round: what waits to go to Oksigenia (a try an hour, for a day), what Oksigenia has (asked once a day),
+     * The hourly round: what waits to go to the receiver (a try an hour, for a day), what the receiver has (asked once a day),
      * and, from 8:00 once a day, the summary of the ideas.
      *
      * @param int|null $now
@@ -1019,8 +1168,7 @@ class proposals {
             'id'
         );
         foreach ($away as $record) {
-            self::ask((int)$record->id, $now);
-            $counts['asked']++;
+            $counts['asked'] += self::ask((int)$record->id, $now) === '' ? 0 : 1;
         }
         $today = userdate($now, '%Y%m%d', \core_date::get_server_timezone());
         $hour = (int)userdate($now, '%H', \core_date::get_server_timezone());
@@ -1033,7 +1181,7 @@ class proposals {
 
     /**
      * Tells whoever proposed it how it ended: in the bell and by mail, in the common look, with what they proposed and
-     * their picture, signed by whoever closed it (or the team of the tool, when Oksigenia answered).
+     * their picture, signed by whoever closed it (or the team of the tool, when the developers answered).
      *
      * @param int $id
      * @param int $time When it was closed: if it was undone and closed again since, the later one tells.
@@ -1082,14 +1230,14 @@ class proposals {
             : $say('proposal:tell:no:heading');
         $when = userdate((int)$record->timecreated, $say('proposal:tell:dateformat'), \core_date::get_user_timezone($to));
         $proposed = $say('proposal:tell:' . $what . ':proposed', $when);
-        $oksigenia = !$record->doneby && $record->remotestate === 'received';
+        $makers = !$record->doneby && $record->remotestate === 'received';
         $closer = $record->doneby ? \core_user::get_user((int)$record->doneby) : null;
         $blocks = [];
         // Where the person proposed it, as they know it («Panel de avisos»); the tool, if the screen has no name.
         $place = (string)$record->screen !== '' ? (string)$record->screen : $tool;
         if ($done) {
             $blocks[] = ['paragraph' => $say('proposal:tell:' . $what . ':line', $place)];
-            if (trim((string)$record->note) !== '' && $oksigenia) {
+            if (trim((string)$record->note) !== '' && $makers) {
                 $blocks[] = ['paragraph' => trim((string)$record->note)];
             }
         } else {
@@ -1117,12 +1265,12 @@ class proposals {
             'preheader' => $done ? \core_text::substr(preg_replace('/\s+/u', ' ', (string)$record->body), 0, 120)
                 : trim((string)$record->note),
             'heading' => $heading,
-            'hello' => $say('proposal:tell:hello', $to->firstname),
+            'hello' => $say('proposal:tell:hello', self::call_name($to)),
             'blocks' => $blocks,
             'signature' => [
                 'signoff' => $say($issue ? 'proposal:tell:signoff:issue' : 'proposal:tell:signoff:idea'),
-                'signer' => $oksigenia ? $say('proposal:tell:team', $tool) : ($closer ? fullname($closer) : self::org()),
-                'signrole' => $oksigenia ? $say('proposal:tell:makers', $tool) : $say('proposal:tell:role'),
+                'signer' => $makers ? $say('proposal:tell:team', $tool) : ($closer ? fullname($closer) : self::org()),
+                'signrole' => $makers ? $say('proposal:tell:makers', $tool) : $say('proposal:tell:role'),
             ],
             'reason' => $say('proposal:tell:reason'),
         ];
@@ -1183,7 +1331,7 @@ class proposals {
             'backtopage', 'captured', 'sentwithidea', 'sentwithissue', 'browserin', 'dark', 'light', 'dunno', 'dunnodesc',
             'pinhere', 'pinheredesc', 'roundhint', 'roundpin', 'roundmove', 'exit', 'notwhat', 'notwhattext', 'rounded', 'nohelp',
             'helpok', 'helpno', 'whatdunno', 'goesdoubt', 'senddoubt', 'doubtsent', 'doubtsenttext', 'pinlead', 'pinplaceholder',
-            'pin', 'removenote', 'shownotes', 'hidenotes', 'notehere', 'gone', 'seeguide', 'seesteps', 'escexit'];
+            'pin', 'removenote', 'shownotes', 'hidenotes', 'notehere', 'gone', 'seeguide', 'seesteps', 'escexit', 'toomany'];
         foreach ($keys as $key) {
             $strings[$key] = get_string('proposal:js:' . $key, self::COMPONENT);
         }
@@ -1308,7 +1456,7 @@ class proposals {
     private static function org(): string {
         global $SITE;
         $cards = self::marandu_ns() . '\\local\\cards';
-        if (class_exists($cards)) {
+        if (class_exists($cards) && is_callable([$cards, 'org'])) {
             return $cards::org();
         }
         return html_entity_decode(
@@ -1360,13 +1508,14 @@ class proposals {
     public static function card(\stdClass $record, int $now): array {
         $c = self::COMPONENT;
         $author = \core_user::get_user((int)$record->userid);
-        $first = $author ? (string)$author->firstname : '';
+        $first = self::call_name($author ?: null);
         $issue = $record->kind === 'issue';
         $screen = (string)$record->screen !== '' ? ', «' . $record->screen . '»' : '';
         $where = self::tool_name((string)$record->component) . $screen;
         $extra = '';
         if ($issue) {
-            $browser = array_slice(explode(' · ', (string)$record->browser), 0, 2);
+            // Since 0.80.7 the parts go with a comma; those saved before, with a middle dot.
+            $browser = array_slice(preg_split('/ \x{00B7} |, /u', (string)$record->browser), 0, 2);
             $browser = count($browser) === 2 && $browser[0] !== '' && $browser[1] !== ''
                 ? str_replace(['{browser}', '{system}'], $browser, get_string('proposal:js:browserin', $c))
                 : implode(' ', $browser);
@@ -1400,20 +1549,22 @@ class proposals {
         ];
         if ($record->status === 'new') {
             $remote = in_array((string)$record->remotestate, ['refused', 'failed', 'lost'], true)
-                ? get_string('proposals:remote:' . $record->remotestate, $c) : '';
+                ? self::away_text('proposals:remote:' . $record->remotestate) : '';
             $card['open'] = [
                 'release' => self::release((string)$record->component),
                 'donelabel' => get_string($issue ? 'proposals:done:issue' : 'proposals:done:idea', $c),
                 'whyhint' => get_string('proposals:whyhint', $c, $first),
                 'remote' => $remote,
+                'canforward' => proposal_receiver::on(),
+                'forwardlabel' => self::away_text('proposals:forward'),
             ];
         } else if ($record->status === 'away') {
-            $card['seal'] = ['kindseal' => 'oks', 'isoks' => true,
-                'title' => get_string('proposals:sealoks', $c, userdate(
+            $card['seal'] = ['kindseal' => 'dev', 'isdev' => true,
+                'title' => self::away_text('proposals:sealdev', userdate(
                     (int)$record->timeremote,
                     get_string('strftimedaydate', 'langconfig')
                 )),
-                'tail' => get_string('proposals:sealoks:tail', $c, $first),
+                'tail' => get_string('proposals:sealdev:tail', $c, $first),
                 'undo' => $record->remotestate === 'sending'];
         } else {
             $done = $record->outcome !== 'no';
@@ -1493,10 +1644,16 @@ class proposals {
             $message->contexturl = $url;
             $message->contexturlname = $urlname;
         }
-        if (self::marandu()) {
-            // The mail in the common look of the tools, by the way of the site.
-            $api = self::marandu_ns() . '\\api';
-            $api::mail_notice($message, $pieces);
+        $api = self::marandu_ns() . '\\api';
+        if (self::marandu() && is_callable([$api, 'mail_notice'])) {
+            // The mail in the common look of the tools, by the way of the site (Marandu 0.70 and later). If it fails, the
+            // notice still goes, with the mail Moodle makes from the text.
+            try {
+                $api::mail_notice($message, $pieces);
+            } catch (\Throwable $e) {
+                debugging('The suggestions of ' . self::COMPONENT . ': the mail in the common look failed: ' .
+                    $e->getMessage(), DEBUG_DEVELOPER);
+            }
         }
         try {
             return (bool)message_send($message);
@@ -1507,7 +1664,7 @@ class proposals {
     }
 
     /**
-     * The picture of a suggestion as a JPEG of a width at most and a size at most, for a mail or for Oksigenia.
+     * The picture of a suggestion as a JPEG of a width at most and a size at most, for a mail or for the receiver.
      *
      * @param int $id
      * @param int $width

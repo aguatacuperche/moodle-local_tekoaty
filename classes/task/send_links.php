@@ -23,7 +23,7 @@ use local_tekoaty\local\linksender;
  * Sends the app to a group of people. It looks again at how each one stands, so nobody gets it twice.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class send_links extends \core\task\adhoc_task {

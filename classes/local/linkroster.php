@@ -23,7 +23,7 @@ namespace local_tekoaty\local;
  * their sign-in key of this kind is there; using the key removes it.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class linkroster {

@@ -21,11 +21,11 @@ use local_tekoaty\output\mobile;
 use local_tekofamily\api as family;
 
 /**
- * The account of an adult of a family in the app. Only where Oksigenia Family is installed; its own tests cover the records.
+ * The account of an adult of a family in the app. Only where Family is installed; its own tests cover the records.
  *
  * @package    local_tekoaty
  * @category   test
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_tekoaty\local\familyaccount
  * @covers     \local_tekoaty\external\family_claim
@@ -38,7 +38,7 @@ final class familyaccount_test extends \advanced_testcase {
     protected function setUp(): void {
         parent::setUp();
         if (!class_exists(family::class)) {
-            $this->markTestSkipped('Oksigenia Family is not installed.');
+            $this->markTestSkipped('Family is not installed.');
         }
         global $CFG;
         require_once($CFG->dirroot . '/local/tekoaty/lib.php');
@@ -114,7 +114,7 @@ final class familyaccount_test extends \advanced_testcase {
     public function test_name_they_go_by(): void {
         global $DB;
         if (!method_exists(family::class, 'call_name')) {
-            $this->markTestSkipped('Oksigenia Family before 0.3.48.');
+            $this->markTestSkipped('Family before 0.3.48.');
         }
         [, $adult] = $this->claimed();
         family::update_adult((int) $adult->id, ['usename' => 'Anita']);
@@ -141,7 +141,7 @@ final class familyaccount_test extends \advanced_testcase {
     public function test_shared_account_keeps_its_name(): void {
         global $DB;
         if (!method_exists(family::class, 'call_name')) {
-            $this->markTestSkipped('Oksigenia Family before 0.3.48.');
+            $this->markTestSkipped('Family before 0.3.48.');
         }
         [, $adult] = $this->claimed();
         $userid = familyaccount::ensure((int) $adult->id);
@@ -351,7 +351,7 @@ final class familyaccount_test extends \advanced_testcase {
 
     /**
      * An account made here stays while another record of the family records has it: the same person in a second
-     * household, or the record another one of theirs went into (Oksigenia Family 0.3.54 and later). Only the last one
+     * household, or the record another one of theirs went into (Family 0.3.54 and later). Only the last one
      * takes it.
      */
     public function test_shared_account_stays(): void {
@@ -372,7 +372,7 @@ final class familyaccount_test extends \advanced_testcase {
     }
 
     /**
-     * Two records of one person become one (Oksigenia Family 0.3.54 and later): the account the app made for the record
+     * Two records of one person become one (Family 0.3.54 and later): the account the app made for the record
      * that goes stays, with the one that stays, and takes the name they go by there.
      */
     public function test_merged_keeps_the_account(): void {
@@ -380,7 +380,7 @@ final class familyaccount_test extends \advanced_testcase {
 
         $twins = '\\local_tekofamily\\local\\twins';
         if (!class_exists($twins)) {
-            $this->markTestSkipped('This Oksigenia Family does not merge records.');
+            $this->markTestSkipped('This Family does not merge records.');
         }
         \core\event\manager::phpunit_replace_observers([
             [
@@ -501,7 +501,7 @@ final class familyaccount_test extends \advanced_testcase {
      */
     public function test_child_without_account(): void {
         if (!method_exists(family::class, 'is_guardian_of_key')) {
-            $this->markTestSkipped('Oksigenia Family before 0.3.50.');
+            $this->markTestSkipped('Family before 0.3.50.');
         }
         [, $adult] = $this->claimed();
         family::add_child((int) $adult->familyid, null, 'demo:1');

@@ -20,14 +20,14 @@ namespace local_tekoaty\local;
  * The bell of the app counts what the bell of the web counts and what went to the phone, nothing else.
  *
  * Moodle keeps every notification, also those a person gets only by e-mail (or only by WhatsApp or Telegram, through
- * Oksigenia Marandu). The web's bell lists only those that went to it, but the app lists them all and counts them all as
+ * Marandu). The web's bell lists only those that went to it, but the app lists them all and counts them all as
  * unread. A school's administrator had 68 unread in the app and 39 on the web: 27 of the others were the mails of
  * Moodle's «new sign-in to your account», which are read in the mail (6 December 2026). So a notification that reached
  * neither the web's bell nor the app's notices is marked as read when it is sent, as Moodle itself does when a person
  * turned off every way: it stays in the list of the app, but it does not light the bell.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class bell {

@@ -24,13 +24,13 @@ use stdClass;
 /**
  * «Forgot my PIN»: who is asking, found by what they remember, and how their reset link reaches them.
  *
- * People rarely remember a username. They may give it, their e-mail or, with Oksigenia Family, their mobile number,
+ * People rarely remember a username. They may give it, their e-mail or, with Family, their mobile number,
  * when the centre or WhatsApp vouched for it. The link goes by e-mail to a real mailbox; an account without one, such as
- * an adult who entered with a child's code, gets a notice to the phone (the app, and WhatsApp or Telegram where Oksigenia
+ * an adult who entered with a child's code, gets a notice to the phone (the app, and WhatsApp or Telegram where
  * Marandu is set up) that leads to the link without carrying it.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class pinreset {
@@ -72,7 +72,7 @@ class pinreset {
     }
 
     /**
-     * The accounts of the adults whose mobile number, known to be theirs, is the one typed (Oksigenia Family).
+     * The accounts of the adults whose mobile number, known to be theirs, is the one typed (Family).
      *
      * @param string $typed The number as typed.
      * @return int[] Distinct user ids; none without Family or when it is not a number.
@@ -113,7 +113,7 @@ class pinreset {
     /**
      * Send the way to a new PIN: the reset link by e-mail to a real mailbox; otherwise a notice to the phone.
      *
-     * The notice carries no key. It travels through the push bridge and Firebase and, with Oksigenia Marandu, through
+     * The notice carries no key. It travels through the push bridge and Firebase and, with Marandu, through
      * WhatsApp or Telegram, and a reset key signs in without the PIN. So it only says where to go: newpin.php, which hands
      * the key to the account's own session, in the app or on the web.
      *
@@ -142,7 +142,7 @@ class pinreset {
             ];
             $html = linkmail::html((int) $user->id, $content);
             force_current_language($lang);
-            // In the common look of the organization, by the way of Oksigenia Marandu, when it is there.
+            // In the common look of the organization, by the way of Marandu, when it is there.
             $went = commonmail::send($user, linkmail::pieces((int) $user->id, $subject, $content));
             if ($went === null) {
                 email_to_user($user, core_user::get_support_user(), $subject, $bodytext, $html);

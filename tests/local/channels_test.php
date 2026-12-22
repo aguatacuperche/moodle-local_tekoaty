@@ -22,7 +22,7 @@ use local_tekoaty\output\mobile;
  * "Where to get your notices".
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(channels::class)]
@@ -112,7 +112,7 @@ final class channels_test extends \advanced_testcase {
      */
     public function test_disabled_without_a_channel(): void {
         if (class_exists(\local_oksigeniamarandu\api::class)) {
-            $this->markTestSkipped('This site has Oksigenia Marandu.');
+            $this->markTestSkipped('This site has Marandu.');
         }
         $this->assertTrue(mobile::channels_init([])['disabled']);
     }

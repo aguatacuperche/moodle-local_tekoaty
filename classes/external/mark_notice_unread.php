@@ -26,7 +26,7 @@ use core_external\external_value;
  * marks a notice as read and has no way back.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class mark_notice_unread extends external_api {

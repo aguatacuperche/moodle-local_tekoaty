@@ -34,7 +34,7 @@ namespace local_tekoaty\local;
  * - tile (array): label, icon (fas-*) and where it opens, among the home's shortcuts.
  *
  * And, from `<component>_tekoaty_child_cards()` for the family's app (15 November 2026), and from
- * `<component>_tekoaty_child_key_cards()` for a child known only by their key in Oksigenia Family (5 December 2026):
+ * `<component>_tekoaty_child_key_cards()` for a child known only by their key in Family (5 December 2026):
  * - facet (array): the child's line of today on the family's home: text, icon (fas-*), urgent (bool) and, the canteen,
  *   menu (its letter) and menucolor (#rrggbb). The letter is always there, never the colour alone.
  * - block (array): the plugin's own block on the child's page, which Aty frames with its title and its way to all of it:
@@ -49,7 +49,7 @@ namespace local_tekoaty\local;
  * Where it opens: method and args, a page of the plugin's own in the app, with title for its header; or url.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class homecards {
@@ -123,13 +123,13 @@ class homecards {
     }
 
     /**
-     * What the plugins add to the page of a child known only by their key in Oksigenia Family (a nursery's youngest, who
+     * What the plugins add to the page of a child known only by their key in Family (a nursery's youngest, who
      * have no account: «cifra:123»), through `<component>_tekoaty_child_key_cards(int $adultuserid, string $childkey):
      * array`, with the same cards as for_child() (5 December 2026, for Mitamichi). Whoever calls this has checked that the
-     * adult is family of the child (Oksigenia Family's is_guardian_of_key()).
+     * adult is family of the child (Family's is_guardian_of_key()).
      *
      * @param int $adultuserid The adult.
-     * @param string $childkey The child's key in Oksigenia Family.
+     * @param string $childkey The child's key in Family.
      * @param bool $failed Set to whether a plugin failed, as in for_user().
      * @return array A list of cards with items.
      */

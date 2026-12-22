@@ -19,11 +19,11 @@ namespace local_tekoaty\local;
 use local_tekoaty\api;
 
 /**
- * The mails in the common look of the organization, by the way of Oksigenia Marandu when it is there.
+ * The mails in the common look of the organization, by the way of Marandu when it is there.
  *
  * @package    local_tekoaty
  * @category   test
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_tekoaty\local\commonmail
  * @covers     \local_tekoaty\local\linkmail
@@ -71,11 +71,11 @@ final class commonmail_test extends \advanced_testcase {
     }
 
     /**
-     * With Oksigenia Marandu, «Send the app» goes in the common look, with a text version and the link in both.
+     * With Marandu, «Send the app» goes in the common look, with a text version and the link in both.
      */
     public function test_send_link_in_the_common_look(): void {
         if (!commonmail::available()) {
-            $this->markTestSkipped('Oksigenia Marandu 0.70 or later is not installed.');
+            $this->markTestSkipped('Marandu 0.70 or later is not installed.');
         }
         $this->resetAfterTest();
         $this->setAdminUser();

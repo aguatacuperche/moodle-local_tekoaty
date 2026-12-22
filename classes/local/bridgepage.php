@@ -20,7 +20,7 @@ namespace local_tekoaty\local;
  * The small public pages between a browser and the app: they run before anyone has signed in, so they carry all they need.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class bridgepage {

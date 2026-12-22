@@ -18,7 +18,7 @@
  * Web service functions for local_tekoaty.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -101,7 +101,7 @@ $functions = [
 ];
 
 // The old names (local_oksigeniaaty_…, until 21 December 2026): the app on people's phones calls them, and keeps calling
-// them until it is updated (shared/nombres-teko.md in hq). The migration (local\from_oksigenia) gives the new plugin the
+// them until it is updated (shared/nombres-teko.md in hq). The migration (local\from_old_name) gives the new plugin the
 // rows of the old ones. Remove with the rest of the double names, when no app without the update is left.
 foreach (array_keys($functions) as $name) {
     $functions[preg_replace('/^local_tekoaty_/', 'local_oksigeniaaty_', $name)] = $functions[$name];

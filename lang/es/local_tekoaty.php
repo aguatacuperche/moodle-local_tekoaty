@@ -18,7 +18,7 @@
  * Cadenas de local_tekoaty, idioma 'es'.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -278,11 +278,11 @@ $string['notes:sealed:told'] = 'Ya le ha llegado.';
 $string['notes:seeit'] = 'Verlo en su sitio';
 $string['notes:tell:asked'] = 'Lo que preguntaste';
 $string['notes:tell:line'] = '{$a->by} ha respondido tu duda sobre «{$a->label}»:';
-$string['notes:tell:reason'] = 'Te llega porque preguntaste una duda desde «No entiendo algo».';
+$string['notes:tell:reason'] = 'Te llega porque preguntaste una duda desde No entiendo algo.';
 $string['notes:tell:see'] = 'Verla en su sitio';
 $string['notes:tell:signoff'] = 'Un saludo,';
 $string['notes:tell:subject'] = 'Respuesta a tu duda sobre «{$a}»';
-$string['notes:tooksigenia'] = 'Pasar a Oksigenia';
+$string['notes:todev'] = 'Pasar a desarrollo';
 $string['notes:undo'] = 'Deshacer';
 $string['notes:you'] = 'tú';
 $string['notes:youranswer'] = 'Tu respuesta';
@@ -383,10 +383,12 @@ $string['privacy:metadata:proposal:anchors'] = 'Lo que rodeó cada marca en la p
 $string['privacy:metadata:proposal:body'] = 'Lo que la persona cambiaría';
 $string['privacy:metadata:proposal:browser'] = 'El navegador, el sistema, el tamaño de la ventana y si iba en claro u oscuro.';
 $string['privacy:metadata:proposal:doneby'] = 'Quién la cerró';
+$string['privacy:metadata:proposal:note'] = 'Lo que se contestó al cerrarla.';
 $string['privacy:metadata:proposal:pageurl'] = 'La dirección de la página desde la que se propuso';
+$string['privacy:metadata:proposal:remoteby'] = 'Quién la pasó a quienes hacen la herramienta.';
 $string['privacy:metadata:proposal:timecreated'] = 'Cuándo se propuso';
 $string['privacy:metadata:proposal:userid'] = 'Quién la propuso';
-$string['privacy:metadata:proposalreceiver'] = 'Lo que se pasa a Oksigenia cuando una sugerencia es de la herramienta y no del sitio, sin el nombre ni el correo de la persona.';
+$string['privacy:metadata:proposalreceiver'] = 'Lo que se pasa a quienes hacen la herramienta cuando una sugerencia es de la herramienta y no del sitio, sin el nombre ni el correo de la persona.';
 $string['privacy:metadata:proposalreceiver:body'] = 'Lo que escribió.';
 $string['privacy:metadata:proposalreceiver:browser'] = 'El navegador, en palabras.';
 $string['privacy:metadata:proposalreceiver:image'] = 'La captura de la pantalla, con sus marcas.';
@@ -476,6 +478,7 @@ $string['proposal:js:thanksissue'] = 'Gracias por avisar';
 $string['proposal:js:thanksissuetext'] = 'Ya lo sabe quien coordina las mejoras: le ha llegado ahora mismo.';
 $string['proposal:js:title'] = 'Sugerencias';
 $string['proposal:js:today'] = 'Hoy, a las {time}';
+$string['proposal:js:toomany'] = 'Has enviado muchas en poco tiempo. Prueba otra vez más tarde.';
 $string['proposal:js:whatdunno'] = '¿Qué no entiendes?';
 $string['proposal:js:whatidea'] = '¿Qué cambiarías?';
 $string['proposal:js:whatissue'] = '¿Qué ha pasado?';
@@ -491,7 +494,7 @@ Responde solo con dos líneas, sin nada más:
 Resumen: la propuesta en una línea, de menos de 120 caracteres, en el idioma del sitio.
 Herramienta: el nombre corto de la herramienta de la que trata, de esta lista:
 {$a->tools}';
-$string['proposal:tell:another'] = 'Si se te ocurre otra cosa, «Sugerencias» está arriba en cada pantalla.';
+$string['proposal:tell:another'] = 'Si se te ocurre otra cosa, Sugerencias está arriba en cada pantalla.';
 $string['proposal:tell:dateformat'] = '%e de %B';
 $string['proposal:tell:hello'] = 'Hola, {$a}:';
 $string['proposal:tell:idea:done'] = 'Tu idea ya está hecha';
@@ -521,10 +524,11 @@ $string['proposal:tell:see'] = 'Abrir la página';
 $string['proposal:tell:signoff:idea'] = 'Gracias por proponerlo,';
 $string['proposal:tell:signoff:issue'] = 'Gracias por avisar,';
 $string['proposal:tell:team'] = 'El equipo de {$a}';
+$string['proposal:toomany'] = 'Has enviado muchas en poco tiempo. Prueba otra vez más tarde.';
 $string['proposals:bigger'] = 'Ver la captura en grande';
 $string['proposals:done:idea'] = 'Hecho, en la versión';
 $string['proposals:done:issue'] = 'Arreglado, en la versión';
-$string['proposals:forward'] = 'Pasar a Oksigenia';
+$string['proposals:forward'] = 'Pasar a desarrollo';
 $string['proposals:ideas'] = 'Ideas';
 $string['proposals:issues'] = 'No funciona';
 $string['proposals:late'] = 'Ya le ha llegado: no se puede deshacer.';
@@ -532,15 +536,15 @@ $string['proposals:lead'] = 'Lo que proponen, lo que no les funciona y lo que no
 $string['proposals:marked'] = 'Marcó {$a}';
 $string['proposals:meta'] = '{$a->who}, {$a->when}, en {$a->where}.';
 $string['proposals:no'] = 'Esto no, por esto…';
-$string['proposals:none:away'] = 'Nada en Oksigenia.';
+$string['proposals:none:away'] = 'Nada en desarrollo.';
 $string['proposals:none:done'] = 'Todavía no se ha cerrado ninguna.';
 $string['proposals:none:doubts'] = 'Ninguna duda por responder.';
 $string['proposals:none:new'] = 'Nada por atender.';
 $string['proposals:nopicture'] = 'Sin captura';
 $string['proposals:open'] = 'Abrir la página';
-$string['proposals:remote:failed'] = 'No se pudo pasar a Oksigenia en un día. Pásala otra vez o ciérrala aquí.';
-$string['proposals:remote:lost'] = 'Oksigenia ya no la tiene. Ciérrala aquí o pásala otra vez.';
-$string['proposals:remote:refused'] = 'Oksigenia no la ha aceptado. Ciérrala aquí o pásala otra vez.';
+$string['proposals:remote:failed'] = 'No se pudo pasar a desarrollo en un día. Pásala otra vez o ciérrala aquí.';
+$string['proposals:remote:lost'] = 'Desarrollo ya no la tiene. Ciérrala aquí o pásala otra vez.';
+$string['proposals:remote:refused'] = 'Desarrollo no la ha aceptado. Ciérrala aquí o pásala otra vez.';
 $string['proposals:save'] = 'Guardar';
 $string['proposals:seal:idea'] = 'Hecho.';
 $string['proposals:seal:idea:release'] = 'Hecho, en la versión {$a}.';
@@ -549,9 +553,9 @@ $string['proposals:seal:issue:release'] = 'Arreglado, en la versión {$a}.';
 $string['proposals:seal:no'] = 'Esta vez no: {$a}';
 $string['proposals:seal:telling'] = 'A {$a} le llegan el aviso y el correo dentro de un momento.';
 $string['proposals:seal:told'] = 'A {$a} ya le ha llegado.';
-$string['proposals:sealoks'] = 'En Oksigenia desde el {$a}.';
-$string['proposals:sealoks:tail'] = 'Cuando contesten, a {$a} le llega la respuesta sola.';
-$string['proposals:tab:away'] = 'En Oksigenia';
+$string['proposals:sealdev'] = 'En desarrollo desde el {$a}.';
+$string['proposals:sealdev:tail'] = 'Cuando contesten, a {$a} le llega la respuesta sola.';
+$string['proposals:tab:away'] = 'En desarrollo';
 $string['proposals:tab:done'] = 'Cerradas';
 $string['proposals:tab:doubts'] = 'Dudas';
 $string['proposals:tab:new'] = 'Por atender';
@@ -671,12 +675,14 @@ $string['settings:selfservicecohorts'] = 'Cohortes con acceso de autoservicio';
 $string['settings:selfservicecohorts_desc'] = 'Solo los miembros de las cohortes elegidas pueden obtener su propio enlace o QR de acceso («Abrir en la app Aty»). Déjalo todo sin seleccionar para permitir a todos. No afecta a los enlaces emitidos por el personal.';
 $string['settings:signin'] = 'Acceso a la app';
 $string['settings:signin_desc'] = 'Enlaces y códigos QR que inician la sesión de un usuario en la app sin contraseña. Cada clave sirve una vez: la que cada persona saca en la web caduca en 30 minutos, y la que envía el centro, en 7 días. El token se puede revocar desde Moodle.';
+$string['settings:sitelisturl'] = 'La lista de sitios de la app';
+$string['settings:sitelisturl_desc'] = 'La dirección de la lista de los sitios que abre la app (un JSON con el SHA-256 de cada servidor), para que la comprobación de estado «App Aty» vea que este sitio está en ella. Vacío: no se comprueba.';
 $string['signinfailed'] = 'No se pudo iniciar sesión. El enlace puede haber caducado o haberse usado ya.';
 $string['since'] = 'Así estaba el {$a}. Puede haber cambiado.';
 $string['since:date'] = '%A %e de %B, %H:%M';
 $string['since:refresh'] = 'Actualizar';
 $string['task:h5pinapp'] = 'Hacer que los H5P se jueguen en la app';
-$string['task:proposalround'] = 'Sugerencias: lo que va a Oksigenia y el resumen de las ideas del día';
+$string['task:proposalround'] = 'Sugerencias: lo que va a quienes hacen las herramientas y el resumen de las ideas del día';
 $string['task:settlenotices'] = 'Cerrar los avisos de lo que ya está hecho';
 $string['work:qr'] = 'QR del centro';
 $string['work:status'] = '{$a} personas con la app';

@@ -28,7 +28,7 @@ use local_tekoaty\local\notices;
  * done; how many those are, which is the bell; and every kind the person has, with its service and whether it asks.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class get_notices extends external_api {

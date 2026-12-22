@@ -18,7 +18,7 @@
  * Output for the Moodle app.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -40,7 +40,7 @@ class mobile {
     /** @var int The most courses the home lists when the app has no tab "My courses"; "See all" leads to the rest. */
     private const HOME_COURSES = 8;
 
-    /** @var int The first Oksigenia Family whose name a person goes by can be trusted for the greeting (0.3.49-dev). */
+    /** @var int The first Family whose name a person goes by can be trusted for the greeting (0.3.49-dev). */
     private const FAMILY_NAMES = 2026120504;
 
     /**
@@ -103,7 +103,7 @@ class mobile {
             // Those who came in before 0.6.0: their sign-in did not say it.
             \local_tekoaty\local\familyaccount::came_in($USER);
         }
-        // «Your work»: the panel of the dashboard block of the Oksigenia plugins, for whoever runs something.
+        // «Your work»: the panel of the dashboard block of the teko plugins, for whoever runs something.
         $workfailed = false;
         $work = $familyonly ? null : yourwork::for_user((int) $USER->id, $workfailed);
         // Nothing and not knowing are not the same: when something could not be asked, the home does not say «nothing».
@@ -124,7 +124,7 @@ class mobile {
             'saludo' => [
                 'hello' => $name !== '' ? get_string('home:greeting', 'local_tekoaty', $name)
                     : get_string('home:hello', 'local_tekoaty'),
-                // A touch on the greeting: «What should we call you?», on the family's page (Oksigenia Family 0.3.48).
+                // A touch on the greeting: «What should we call you?», on the family's page (Family 0.3.48).
                 'nameurl' => self::name_page(),
                 'namechange' => get_string('family:namechange', 'local_tekoaty'),
                 'day' => trim(userdate(time(), get_string('family:saludoday', 'local_tekoaty'))),
@@ -338,7 +338,7 @@ class mobile {
     }
 
     /**
-     * What the app runs when it starts: a link to a page of an Oksigenia plugin that the app has no screen for, in a
+     * What the app runs when it starts: a link to a page of a teko plugin that the app has no screen for, in a
      * notice or in a text, opens inside the app with the session started (app/mobile-links.js). Never in a menu.
      *
      * The paths that plugins want in the phone's browser go before the file, so the app needs nothing new to know them.
@@ -431,7 +431,7 @@ class mobile {
 
     /**
      * A child, for an adult of their family: what comes next, their latest grades if the centre shows them, and what other
-     * plugins add. Nothing for anyone else. A child known only by their key in Oksigenia Family (a nursery's youngest,
+     * plugins add. Nothing for anyone else. A child known only by their key in Family (a nursery's youngest,
      * without an account) has no agenda nor grades: only what the plugins add.
      *
      * @param array $args The arguments the app sends: childid, or childkey for a child without an account.
@@ -810,11 +810,11 @@ JS;
     }
 
     /**
-     * The children of an adult known only by their key in Oksigenia Family (a nursery's youngest, who have no account),
+     * The children of an adult known only by their key in Family (a nursery's youngest, who have no account),
      * in every open household of theirs, each once.
      *
      * @param int $adultuserid The adult.
-     * @return array By key, each with sourcekey, firstname, lastname and group, as Oksigenia Family's household() gives it.
+     * @return array By key, each with sourcekey, firstname, lastname and group, as Family's household() gives it.
      */
     private static function keyless_children(int $adultuserid): array {
         $family = '\local_tekofamily\api';
@@ -1156,7 +1156,7 @@ JS;
     }
 
     /**
-     * Whether an account is an adult of a family in Oksigenia Family.
+     * Whether an account is an adult of a family in Family.
      *
      * @param int $userid The account.
      * @return bool
@@ -1184,7 +1184,7 @@ JS;
     }
 
     /**
-     * The name to greet the user by: the one they go by (in Oksigenia Family, or the account's alternate name), or else
+     * The name to greet the user by: the one they go by (in Family, or the account's alternate name), or else
      * the first name; '' when there is none worth saying: an empty one, or a word that stands for a role or a test
      * account ("Student", the site's names of its roles, the username) rather than a person.
      *
@@ -1192,7 +1192,7 @@ JS;
      * @return string
      */
     private static function greeting_name(\stdClass $user): string {
-        // The name they go by, as Oksigenia Family says it: the one they gave as an adult of a family, or the account's
+        // The name they go by, as Family says it: the one they gave as an adult of a family, or the account's
         // alternate name, which the school may fill for its staff («Mavi»), never a student's. Without Family, not the
         // alternate name: students write anything in it on their profile. Family 0.3.48 took it from any account, so
         // only 0.3.49 (2026120504) and later; Aty works without Family, so it is not a dependency.

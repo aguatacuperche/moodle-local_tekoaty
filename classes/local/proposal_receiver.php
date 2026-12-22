@@ -14,24 +14,21 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-// Copied from Oksigenia Marandu by kit/proponer of hq: do not edit it here.
+// Copied from Marandu by kit/proponer: do not edit it here.
 
 namespace local_tekoaty\local;
 
 /**
- * The receiver of Oksigenia for the suggestions that are about a tool and not about the organization: a POST with the
- * suggestion (without the name or the mail of the person) answers its id and a key, 201 when new and 200 when it already
- * had it (the same site and ref); a GET of its id with the key says how it goes (received, done or turned down) and its
- * answer. 400 and 413 are final; 429 and 5xx, to try again.
+ * The receiver for the suggestions that are about a tool and not about the organization, the one the site sets
+ * (proposalreceiver): a POST with the suggestion (without the name or the mail of the person) answers its id and a key,
+ * 201 when new and 200 when it already had it (the same site and ref); a GET of its id with the key says how it goes
+ * (received, done or turned down) and its answer. 400 and 413 are final; 429 and 5xx, to try again.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class proposal_receiver {
-    /** The address of the receiver, unless the site says another (proposalreceiver). */
-    public const URL = 'https://aravo.oksigenia.com/v1/propuestas';
-
     /** @var callable|null What answers instead of the receiver, in the tests. */
     private static $fake = null;
 
@@ -45,13 +42,23 @@ class proposal_receiver {
     }
 
     /**
-     * The address of the receiver.
+     * The address of the receiver: the one the site says (proposalreceiver, https). There is none by default: without
+     * it, or with off, no suggestion goes anywhere.
      *
-     * @return string
+     * @return string Empty if there is none.
      */
     public static function url(): string {
-        $url = trim((string)get_config('local_tekoaty', 'proposalreceiver'));
-        return preg_match('~^https://~i', $url) ? rtrim($url, '/') : self::URL;
+        $said = trim((string)get_config('local_tekoaty', 'proposalreceiver'));
+        return preg_match('~^https://~i', $said) ? rtrim($said, '/') : '';
+    }
+
+    /**
+     * Whether suggestions can go anywhere: without a receiver there is no button, no tab and nothing goes or is asked.
+     *
+     * @return bool
+     */
+    public static function on(): bool {
+        return self::url() !== '';
     }
 
     /**

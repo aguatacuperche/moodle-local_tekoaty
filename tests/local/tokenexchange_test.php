@@ -20,7 +20,7 @@ namespace local_tekoaty\local;
  * What token.php answers the app for a sign-in key: the token, a PIN to ask for, or an error that says nothing inside.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(tokenexchange::class)]

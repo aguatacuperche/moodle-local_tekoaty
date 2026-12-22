@@ -22,7 +22,7 @@
  * last half hour goes on to the sign-in bridge, which opens the app to set a new PIN. Without one, it says so.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 

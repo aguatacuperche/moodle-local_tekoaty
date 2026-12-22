@@ -14,7 +14,7 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * What the Moodle app (and Aty) runs when it starts: a link to a page of an Oksigenia plugin for which the app has no
+ * What the Moodle app (and Aty) runs when it starts: a link to a page of a teko plugin for which the app has no
  * screen of its own opens inside the app, in its own browser and with the session started, as the doors of the home do.
  * That is the button of a notice, which did nothing, and a link in its text, which left for the phone's browser, where
  * the site asked to sign in again (6 December 2026).
@@ -25,7 +25,7 @@
  * - The pages that sign in to the app or lead to it are left alone.
  * - Any other handler for the same page wins: this one has the lowest priority.
  *
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 const that = this;
@@ -65,7 +65,7 @@ const inBrowser = (url) => {
  */
 const whole = (site, url) => /^https?:\/\//i.test(url) ? url : site.getURL().replace(/\/+$/, '') + '/' + url.replace(/^\/+/, '');
 
-class AtyOksigeniaPageLinks extends that.CoreContentLinksHandlerBase {
+class AtyTekoPageLinks extends that.CoreContentLinksHandlerBase {
     constructor() {
         super();
         this.name = 'local_tekoaty_pages';
@@ -107,4 +107,4 @@ class AtyOksigeniaPageLinks extends that.CoreContentLinksHandlerBase {
     }
 }
 
-that.CoreContentLinksDelegate.registerHandler(new AtyOksigeniaPageLinks());
+that.CoreContentLinksDelegate.registerHandler(new AtyTekoPageLinks());

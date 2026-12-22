@@ -20,7 +20,7 @@ namespace local_tekoaty\local;
  * Tests for what other plugins add to the app's home.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \local_tekoaty\local\homecards
  * @covers \local_tekoaty\local\template

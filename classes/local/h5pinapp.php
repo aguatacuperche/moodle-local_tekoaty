@@ -27,7 +27,7 @@ namespace local_tekoaty\local;
  * add a button that the teacher did not choose.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class h5pinapp {

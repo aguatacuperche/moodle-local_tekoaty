@@ -24,7 +24,7 @@ namespace local_tekoaty\local;
  * with a link: a real account of the site never is, since holding a child's code says nothing about that person.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class familyaccount {
@@ -148,7 +148,7 @@ class familyaccount {
             'password' => AUTH_PASSWORD_NOT_CACHED,
             'confirmed' => 1,
             'mnethostid' => $CFG->mnet_localhost_id,
-            // The name they go by, or the first name of the school's data (Oksigenia Family 0.3.48 and later).
+            // The name they go by, or the first name of the school's data (Family 0.3.48 and later).
             'firstname' => self::call_name($adult),
             // Moodle sends an account with no surname or no address to fill in its profile, which this one cannot do.
             'lastname' => (string) $adult->lastname !== ''
@@ -167,7 +167,7 @@ class familyaccount {
     }
 
     /**
-     * What the account made here calls an adult: the name they go by, as Oksigenia Family says it, or the first name.
+     * What the account made here calls an adult: the name they go by, as Family says it, or the first name.
      *
      * @param \stdClass $adult The adult record.
      * @return string
@@ -220,7 +220,7 @@ class familyaccount {
 
     /**
      * An adult is in the app with the account made here: they have come in, so the other plugins may write to them. Those
-     * the school's data brings are quiet in Oksigenia Family until they join or the school welcomes them, and quiet ones
+     * the school's data brings are quiet in Family until they join or the school welcomes them, and quiet ones
      * get no notice, although they see their children. Only being in counts: not the link sent, which somebody may never
      * use, nor the link opened, which a mail scanner opens too.
      *

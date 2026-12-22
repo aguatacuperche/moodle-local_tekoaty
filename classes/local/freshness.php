@@ -27,7 +27,7 @@ namespace local_tekoaty\local;
  * The line names the day and the time, never «today» or «two hours ago»: a page kept for days would say it wrong.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class freshness {

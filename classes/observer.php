@@ -20,7 +20,7 @@ namespace local_tekoaty;
  * Event observers for local_tekoaty.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class observer {
@@ -79,7 +79,7 @@ class observer {
     }
 
     /**
-     * An adult of a family changed: the account the app made for them takes the name they go by (Oksigenia Family 0.3.48
+     * An adult of a family changed: the account the app made for them takes the name they go by (Family 0.3.48
      * and later), so that every notice of the site greets them by it.
      *
      * @param \core\event\base $event The event.

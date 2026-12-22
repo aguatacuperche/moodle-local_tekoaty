@@ -18,15 +18,15 @@
  * Version metadata for local_tekoaty.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_tekoaty';
-$plugin->version   = 2026122201;
-$plugin->release   = '0.6.21-dev';
+$plugin->version   = 2026122202;
+$plugin->release   = '0.6.22-dev';
 $plugin->maturity  = MATURITY_ALPHA;
 $plugin->requires  = 2024100700; // Moodle 4.5, the oldest branch that still gets security fixes.
 $plugin->supported = [405, 503];

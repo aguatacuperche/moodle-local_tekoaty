@@ -19,11 +19,11 @@ namespace local_tekoaty\local;
 /**
  * "Where to get your notices": the places a site can reach someone, and how to connect the ones they do not use yet.
  *
- * WhatsApp and Telegram come from Oksigenia Marandu when the site has it. Which notice goes by which of them stays in
+ * WhatsApp and Telegram come from Marandu when the site has it. Which notice goes by which of them stays in
  * Moodle's notification preferences, which the app already shows.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class channels {

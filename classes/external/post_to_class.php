@@ -31,7 +31,7 @@ require_once($CFG->dirroot . '/mod/forum/externallib.php');
  * Moodle's own rules on who may post, and leave at once rather than after the time for editing, as this has no editing.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class post_to_class extends external_api {

@@ -21,7 +21,7 @@ namespace local_tekoaty\event;
  * to the site's sign-in instead of getting a token.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class app_signin_needs_factor extends \core\event\base {

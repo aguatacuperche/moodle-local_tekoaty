@@ -25,16 +25,14 @@ use core\check\result;
  * the site, links open Moodle's own app, notices never arrive), so the site's administrator, the hosting's weekly round
  * and its monitor read it here. No value of a secret is shown.
  *
- * A site that is not on Oksigenia's list and does not ask for Aty uses Moodle's own app: then there is nothing to check.
+ * A site that is not on the app's list of sites and does not ask for Aty uses Moodle's own app: then there is nothing to
+ * check. The list is looked at only where the site says where it is (sitelisturl).
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class appready extends check {
-    /** The list of the sites the app opens: SHA-256 of each host. */
-    public const LIST_URL = 'https://aravo.oksigenia.com/aty/sitios.json';
-
     /** The app's identifier in the stores, which Moodle and the push bridge key the devices by. */
     public const APPID = 'com.oksigenia.aty';
 
@@ -100,7 +98,7 @@ class appready extends check {
     /**
      * What is missing (the app does not work) and what is not as it should be (something fails quietly).
      *
-     * @param bool|null $listed Whether the site is on Oksigenia's list; null when the list could not be read.
+     * @param bool|null $listed Whether the site is on the app's list; null when the list could not be read.
      * @return array [missing keys, warning keys]
      */
     public static function problems(?bool $listed): array {
@@ -188,13 +186,18 @@ class appready extends check {
     }
 
     /**
-     * Whether this site is on the list of the sites the app opens. Read once an hour at most.
+     * Whether this site is on the list of the sites the app opens (SHA-256 of each host), from the address the site gives
+     * (sitelisturl). Read once an hour at most. Where the site gives none, there is nothing to look at: true.
      *
      * @return bool|null True or false; null when the list could not be read.
      */
     public static function listed(): ?bool {
         global $CFG;
 
+        $url = trim((string) get_config('local_tekoaty', 'sitelisturl'));
+        if (!preg_match('~^https://~i', $url)) {
+            return true;
+        }
         $host = strtolower(rtrim((string) parse_url($CFG->wwwroot, PHP_URL_HOST), '.'));
         if ($host === '') {
             return null;
@@ -204,7 +207,7 @@ class appready extends check {
         if ($sites === false) {
             require_once($CFG->libdir . '/filelib.php');
             $curl = new \curl();
-            $json = $curl->get(self::LIST_URL, [], ['CURLOPT_TIMEOUT' => 5, 'CURLOPT_CONNECTTIMEOUT' => 3]);
+            $json = $curl->get($url, [], ['CURLOPT_TIMEOUT' => 5, 'CURLOPT_CONNECTTIMEOUT' => 3]);
             $list = $curl->get_errno() ? null : json_decode((string) $json, true);
             if (!is_array($list) || !isset($list['sites']) || !is_array($list['sites'])) {
                 return null;

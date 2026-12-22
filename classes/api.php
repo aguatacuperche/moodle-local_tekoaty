@@ -29,7 +29,7 @@ use local_tekoaty\local\loginkey;
  * their own permissions before they send one; each link is logged with who issued it.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class api {
@@ -203,7 +203,7 @@ class api {
         $html = linkmail::html($userid, $content);
         force_current_language($lang);
 
-        // In the common look of the organization, by the way of Oksigenia Marandu, when it is there.
+        // In the common look of the organization, by the way of Marandu, when it is there.
         $went = commonmail::send($user, linkmail::pieces($userid, $subject, $content));
 
         return $went ?? email_to_user($user, linkmail::from($userid), $subject, $body, $html);
@@ -220,7 +220,7 @@ class api {
      * the former owner signs out. The new owner enters the app afresh, with a link of their own, and sets their own PIN.
      *
      * Moodle's own (the password, the web sessions, the profile) is the script's to change. A real account that is an
-     * adult of a family in Oksigenia Family stays in that family: that is Family's to undo.
+     * adult of a family in Family stays in that family: that is Family's to undo.
      *
      * @param int $userid The account.
      * @return void

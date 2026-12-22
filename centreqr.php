@@ -19,7 +19,7 @@
  * site's sign-in; scanned with a phone camera, the site in the browser.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -60,12 +60,12 @@ echo html_writer::div(
         'height' => 280,
     ]),
     'tekoaty-qr my-3',
-    ['data-oks-anchor' => 'centreqr.code']
+    ['data-sg-anchor' => 'centreqr.code']
 );
 echo html_writer::link(
     new moodle_url('/local/tekoaty/centreqr.php', ['download' => 1, 'sesskey' => sesskey()]),
     get_string('centreqr:download', 'local_tekoaty'),
-    ['class' => 'btn btn-primary', 'data-oks-anchor' => 'centreqr.download']
+    ['class' => 'btn btn-primary', 'data-sg-anchor' => 'centreqr.download']
 );
 echo html_writer::tag('p', get_string('centreqr:hint', 'local_tekoaty'), ['class' => 'text-muted mt-3']);
 echo $OUTPUT->footer();

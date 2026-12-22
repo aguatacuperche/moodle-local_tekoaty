@@ -18,7 +18,7 @@
  * Designer QR codes in the site's brand.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -27,7 +27,7 @@ namespace local_tekoaty\local;
 /**
  * Renders a QR code as a self-contained SVG in the site's brand.
  *
- * The format, shared with the oksigenia.com demo so both show the same code: error correction H; round modules (90 %
+ * The format: error correction H; round modules (90 %
  * of a module) in the brand colour on white, darkened when the colour is too light to read well; the three finder
  * patterns ("eyes") and the alignment patterns drawn solid as rounded squares (radius 30 % of their side), because
  * readers miss alignment patterns drawn as loose dots; the logo in the middle, at most 20 % of the width, on a white

@@ -5,6 +5,25 @@ All notable changes to `local_tekoaty` (until 21 December 2026, `local_oksigenia
 
 ## [Unreleased]
 
+### Fixed (0.6.22-dev)
+
+- Signing in to the app where the site asks for a second factor works again with the app on people's phones: since the
+  change of name, the site gave the launch page by its new address, which Aty up to 5.2.7 does not open. Now an app gets
+  the old address (the server sends it on to the new page) unless it says it knows the new one, as Aty 5.2.8 does.
+
+### Changed (0.6.22-dev)
+
+- No company is named any more in the plugin's texts, comments and documents, and the plugin calls no outside address
+  by itself. The copyright holder is Eraorahan; the licence is still the GNU GPL v3 or later.
+- The status check «Aty app» looks at the app's list of sites only where the site gives its address (new setting «The
+  list of the app's sites»); without it, that part is not checked.
+- The App Store address goes without the app's former name in it; a site that kept the old default gets the new one.
+- The repository's development files (GitHub workflows and hooks) stay out of the plugin's package.
+- «Suggestions», copied again from its source (Marandu 0.100.1): no receiver of its own any more, only the one the
+  site sets (`proposalreceiver`), and without it no button to pass a suggestion on; «Pass to development» where it said
+  the company's name.
+- The common names of the pieces of a screen are `data-sg-anchor` and `<plugin>_sg_ayudas()`, as the kit reads them now.
+
 ### Changed (0.6.21-dev)
 
 - The install also passes to the new name the app's settings that named the old plugin (the features turned off for
@@ -38,12 +57,12 @@ All notable changes to `local_tekoaty` (until 21 December 2026, `local_oksigenia
 
 ### Fixed (0.6.18-dev)
 
-- The account the app made for an adult of Oksigenia Family stays while another record of the family records still has
+- The account the app made for an adult of Family stays while another record of the family records still has
   it: the same person in a second household, or the record another one of theirs went into. Until now, any of their
   records leaving took the account away, and with it the app of the person.
-- Two records of one adult that Oksigenia Family makes one (`adult_merged`, Family 0.3.54): the account of the app stays
+- Two records of one adult that Family makes one (`adult_merged`, Family 0.3.54): the account of the app stays
   with the record that stays and takes the name they go by there.
-- The tests of GitHub add Oksigenia Family again, now private, through its read-only deploy key.
+- The tests of GitHub add Family again, now private, through its read-only deploy key.
 
 ### Fixed (0.6.17-dev)
 
@@ -78,7 +97,7 @@ All notable changes to `local_tekoaty` (until 21 December 2026, `local_oksigenia
   how many those are, which is all the app's bell counts; and every kind the person has, with the short name of its
   service («Dining hall», «Library», «Courses») and its plugin's logo. Assignments due soon or overdue ask too, said
   together as «2 overdue assignments», each with its own button. Which kinds ask is said here for Moodle's own and
-  for Oksigenia's plugins, and any plugin may say it of its own with `<component>_oksigeniaaty_notices()` in its lib.php;
+  for the teko plugins, and any plugin may say it of its own with `<component>_oksigeniaaty_notices()` in its lib.php;
   a kind nobody names is only for knowing, and never lights the bell.
 - `local_oksigeniaaty_mark_notice_unread`: «Keep unread» in the app, for a notice of one's own.
 
@@ -94,7 +113,7 @@ All notable changes to `local_tekoaty` (until 21 December 2026, `local_oksigenia
 
 ### Fixed (0.6.12-dev)
 
-- A link to a page of an Oksigenia plugin for which the app has no screen of its own opens inside the app, in its own
+- A link to a page of a teko plugin for which the app has no screen of its own opens inside the app, in its own
   browser and with the session started, as the doors of the home do: the button of a notice did nothing, and a link in
   its text left for the phone's browser, which asked to sign in again (`app/mobile-links.js`, loaded by the `links`
   handler, which never shows in a menu). A page a plugin wants in the phone's browser still goes there; the button of an
@@ -110,15 +129,15 @@ All notable changes to `local_tekoaty` (until 21 December 2026, `local_oksigenia
 
 ### Added (0.6.11-dev)
 
-- A child known only by their key in Oksigenia Family (a nursery's youngest, who have no account) has a card on the
+- A child known only by their key in Family (a nursery's youngest, who have no account) has a card on the
   family's home and a page of their own, with what the plugins add through
   `<component>_oksigeniaaty_child_key_cards(int $adultuserid, string $childkey)`: the same cards as
   `_oksigeniaaty_child_cards()`. The card shows only when a plugin has something of theirs; the page opens only for an
-  adult of their family (Oksigenia Family 0.3.50, `is_guardian_of_key()`). First used by Oksigenia Mitamichi.
+  adult of their family (Family 0.3.50, `is_guardian_of_key()`). First used by Mitamichi.
 
 ### Fixed (0.6.10-dev)
 
-- The home greets by the name a person goes by only with Oksigenia Family 0.3.49 or later: 0.3.48 took any account's
+- The home greets by the name a person goes by only with Family 0.3.49 or later: 0.3.48 took any account's
   alternate name, students' too. Family is still not required: without it, the first name, as before.
 - An account the app made that two adults with different names share (two parents with one e-mail) keeps its name: it
   was renamed for one and then for the other. The same person in two households, with one name in both, still takes it.
@@ -127,14 +146,14 @@ All notable changes to `local_tekoaty` (until 21 December 2026, `local_oksigenia
 
 ### Fixed (0.6.9-dev)
 
-- The home no longer greets a student by what they wrote in their alternate name: it takes it only as Oksigenia Family
+- The home no longer greets a student by what they wrote in their alternate name: it takes it only as Family
   says, for the school's staff, and without Family not at all.
 - An adult of a family with an account of their own, whose home has the band, can also touch the greeting to say how
   they want to be called: until now only the app's accounts of families could (seen on a Pixel 8 with Android 17).
 
 ### Added (0.6.8-dev)
 
-- The home greets by the name the person goes by: the one they gave as an adult of a family (Oksigenia Family 0.3.48),
+- The home greets by the name the person goes by: the one they gave as an adult of a family (Family 0.3.48),
   or the account's alternate name, which the school may fill for its staff («Mavi», «Fran»). A family's greeting opens
   «What should we call you?», to change it.
 - The account the app makes for an adult of a family carries that name, now and whenever it changes, so that every
@@ -143,7 +162,7 @@ All notable changes to `local_tekoaty` (until 21 December 2026, `local_oksigenia
 ### Changed (0.6.7-dev)
 
 - «Your work» on the app's home says how many things are waiting, not that something is: with the dashboard block of
-  the Oksigenia plugins 0.5.0 or later, each door has a number («99+» past 99) instead of a dot, and a touch on it opens
+  the teko plugins 0.5.0 or later, each door has a number («99+» past 99) instead of a dot, and a touch on it opens
   the first thing waiting, the most pressing; the rest of the door still opens the service. A door opened on the home,
   when it is the only one, has its number in its head. With an older block, the dot stays.
 - In «See all», each shortcut says what waits behind it and, for two weeks, that it is new; a long one that then takes
@@ -152,7 +171,7 @@ All notable changes to `local_tekoaty` (until 21 December 2026, `local_oksigenia
 
 ### Fixed (0.6.7-dev)
 
-- A mail that Oksigenia Marandu 0.88.0 or later sends by the relay of the organization is taken as sent: until now,
+- A mail that Marandu 0.88.0 or later sends by the relay of the organization is taken as sent: until now,
   «Send the app» said it had not gone, though it had.
 - A sent course card on «Send the app» lights up on hover only where there is a pointer, not after a touch.
 - The line that says when what the app shows was made, and its button, in tags the check of the templates takes
@@ -162,7 +181,7 @@ All notable changes to `local_tekoaty` (until 21 December 2026, `local_oksigenia
 
 - «Suggestions» of its own, the common kit's copy, on «Send the app» and «QR of the centre»: an idea or something that
   does not work, with a picture of the screen marked on top; the answer goes back to whoever proposed it, and what is
-  about the tool and not about the site can be passed to Oksigenia. It works with or without Oksigenia Marandu, which it
+  about the tool and not about the site can be passed on to development. It works with or without Marandu, which it
   needed before. Its tables, permissions (`propose`, `proposals`), service, hourly task and two notices come with it,
   and the privacy provider covers them.
 - «I don't understand something»: the main pieces of those pages have a name (`sendapp.search`, `sendapp.badge`,
@@ -184,7 +203,7 @@ All notable changes to `local_tekoaty` (until 21 December 2026, `local_oksigenia
 
 ### Changed (0.6.4-dev)
 
-- The mails «Send the app» and «Forgot my PIN» go in the common look of the organization, by the way of Oksigenia Marandu
+- The mails «Send the app» and «Forgot my PIN» go in the common look of the organization, by the way of Marandu
   0.70 or later when it is there: its name, colour and logo inside the mail, one button and a text version. To an
   address of the school they go by the site's mail; to the rest, by Mailjet if the site chose it. On a site with several
   centres, the person's centre is said beside the name. Without Marandu they go as before.
@@ -218,7 +237,7 @@ All notable changes to `local_tekoaty` (until 21 December 2026, `local_oksigenia
 
 ### Fixed (0.6.0-dev)
 
-- An adult of a family whom the school's data brought (quiet in Oksigenia Family) and who comes into the app with the
+- An adult of a family whom the school's data brought (quiet in Family) and who comes into the app with the
   link made for them (`familyaccount::link()`) gets the notices of the other plugins from then on:
   `familyaccount::came_in()`, when the app gets its token and, for those already in, when they open the home. Before,
   they saw their children, but stayed quiet and nobody could write to them. Neither sending nor opening the link wakes
@@ -227,7 +246,7 @@ All notable changes to `local_tekoaty` (until 21 December 2026, `local_oksigenia
 
 ### Added (0.5.99-dev)
 
-- «Propose an improvement» of Oksigenia Marandu (from its 0.61.1) at the top right of «Send the app» and «Centre QR
+- «Propose an improvement» of Marandu (from its 0.61.1) at the top right of «Send the app» and «Centre QR
   code»: the staff mark on a picture of the screen what they would change. Nothing shows on a site without Marandu.
 
 ### Changed (0.5.99-dev)
@@ -238,7 +257,7 @@ All notable changes to `local_tekoaty` (until 21 December 2026, `local_oksigenia
 ### Added (0.5.98-dev)
 
 - `api::app_on()`: whether the site has the app on (web services and the mobile service), for the plugins that invite
-  to install the app, so that none of them keeps its own copy of the check (Oksigenia Meals, from its 0.115.0).
+  to install the app, so that none of them keeps its own copy of the check (Meals, from its 0.115.0).
 
 ### Fixed (0.5.97-dev)
 
@@ -272,7 +291,7 @@ All notable changes to `local_tekoaty` (until 21 December 2026, `local_oksigenia
 
 ### Fixed (0.5.94-dev)
 
-- Oksigenia Family's pages opened from the home (a request for consent) have their style: the home's sheet is served
+- Family's pages opened from the home (a request for consent) have their style: the home's sheet is served
   with Family's own after it (`styles_home.php`, `appcss::family()`), since the app loads a plugin's sheet only with a handler of it that is on for the
   person, and Family's menu entries are off for a family's adults.
 
@@ -312,7 +331,7 @@ All notable changes to `local_tekoaty` (until 21 December 2026, `local_oksigenia
 ### Security (0.5.91-dev)
 
 - «Forgot my PIN» for an account without a mailbox: the notice to the phone no longer carries in its link the reset key,
-  which signs in without the PIN, so the push bridge, Firebase and, with Oksigenia Marandu, WhatsApp or Telegram no
+  which signs in without the PIN, so the push bridge, Firebase and, with Marandu, WhatsApp or Telegram no
   longer see it. The notice leads to a new page, `newpin.php`, which hands the key the account asked for in the last half
   hour to the account's own session, in the app or on the web, and from there to the app, to set a new PIN.
 - «Send the app»: «Clear the PIN» is only for whoever e-mail does not reach, as it said, now checked on the server and
@@ -371,7 +390,7 @@ All notable changes to `local_tekoaty` (until 21 December 2026, `local_oksigenia
 ### Added (0.5.87-dev)
 
 - «Your work» on the app's home, for whoever runs something (the office, the canteen, the library, a families' inbox):
-  the panel of the dashboard block Oksigenia Tembiapo, where it is installed and enabled, with its order and its hidden
+  the panel of the dashboard block Tembiapo, where it is installed and enabled, with its order and its hidden
   services. The first three things waiting to be sorted out, the urgent first and each with its service's logo, open
   where they are sorted out; below, a door into each service, two in a row, with how many things of it are
   waiting. «See all» opens the whole panel with each service's shortcuts, only when it has more than the home. A plugin
@@ -380,7 +399,7 @@ All notable changes to `local_tekoaty` (until 21 December 2026, `local_oksigenia
 
 ### Added (0.5.86-dev)
 
-- «Invite another adult» on a family's home, next to «+», where Oksigenia Family 0.3.27 has it: the other adult of the
+- «Invite another adult» on a family's home, next to «+», where Family 0.3.27 has it: the other adult of the
   household (a partner without an account of the site, a grandparent) scans a QR on this phone and joins the same family,
   with all its children.
 
@@ -392,7 +411,7 @@ All notable changes to `local_tekoaty` (until 21 December 2026, `local_oksigenia
   - A family's home has a card with where the centre's notices reach them (the app, e-mail, WhatsApp, Telegram), with
     «Connect» where they are not yet; it goes once everything is connected. Connecting no longer warns of leaving the
     app.
-  - A teacher who is also a parent goes into the app with their own account once Oksigenia Family says it is proven
+  - A teacher who is also a parent goes into the app with their own account once Family says it is proven
     theirs (signed in, or the link sent to its address), and only if they may have a sign-in link of their own.
   - The sign-in page, on Android, opens the app or, where it is not installed, Google Play, which hands the sign-in on
     to the app it installs (read from Aty 5.2.4). On an iPhone, the steps in their order (install, then open) and
@@ -485,10 +504,10 @@ All notable changes to `local_tekoaty` (until 21 December 2026, `local_oksigenia
 
 ### Added (0.5.72-dev)
 
-- «Forgot my PIN» also finds the account by mobile number, with Oksigenia Family, when the centre or WhatsApp vouched for
+- «Forgot my PIN» also finds the account by mobile number, with Family, when the centre or WhatsApp vouched for
   it; a number shared by two accounts finds nobody, as an e-mail shared by two already did. An account with no real
   mailbox, such as an adult who entered with a child's code, gets the link as a notice to the phone (the app, and
-  WhatsApp or Telegram where Oksigenia Marandu is set up) instead of an e-mail that could not arrive. New notice:
+  WhatsApp or Telegram where Marandu is set up) instead of an e-mail that could not arrive. New notice:
   «pinreset».
 
 ### Changed (0.5.71-dev)
@@ -537,7 +556,7 @@ All notable changes to `local_tekoaty` (until 21 December 2026, `local_oksigenia
   shows its tab «My courses» only with the setting on and a block it can draw on that page (Moodle's course overview),
   and since 0.5.60 the home left the courses to that tab. «My courses» is off by default on a new site since Moodle 5.2. Now the home checks it as the app does («My courses» on, not turned off in the app, a block on the page) and,
   without the tab, lists «Your courses» itself: eight at most, each opening its course in the app, and «See all» to the
-  site's page in the phone's browser. Seen on campus.oksigenia.com.
+  site's page in the phone's browser. Seen on a hosted site.
 - The status check «Aty app» warns of a page without the block (Moodle does not let anyone add one there from the web).
 
 ### Fixed (0.5.64-dev)
@@ -625,7 +644,7 @@ All notable changes to `local_tekoaty` (until 21 December 2026, `local_oksigenia
 
 - A status check «Aty app» (0.5.60-dev), in the site's status checks: what has to be set outside the plugin for the app
   to open the site, sign people in without a password and bring them notices. Missing (the app does not work): not on
-  Oksigenia's list of sites, mobile web services off, the URL scheme or the Android identifier not Aty's, a type of
+  the app's list of sites, mobile web services off, the URL scheme or the Android identifier not Aty's, a type of
   login other than «Via the app», the push bridge unset or set for another app. Quiet failures: more than 10 seconds
   between automatic sign-ins, an app CSS other than this plugin's, the family app on without what it needs, families
   without a parent role. A site that uses Moodle's own app has nothing to check. No secret is shown.
@@ -640,7 +659,7 @@ All notable changes to `local_tekoaty` (until 21 December 2026, `local_oksigenia
   `<component>_oksigeniaaty_browser_pages()`, a page or a folder of its own. The app's in-app browser has no share sheet,
   cannot save a file made on the page, keeps calendar files and WhatsApp or Telegram links inside and has little memory
   for a long video. On those pages the "open in the app" bar does not show, and a row, a tile or a shortcut of the home
-  that leads to one opens it in the phone's browser. Asked by Oksigenia Eguahe for the pages of its families.
+  that leads to one opens it in the phone's browser. Asked by Eguahe for the pages of its families.
 
 - A site status check, «Login form in the app» (0.5.56-dev), also shown at the top of the plugin's settings when it
   fails. The app follows Moodle's «Display manual login form»; Boost Union ignores it and shows the form on the web
@@ -662,23 +681,23 @@ All notable changes to `local_tekoaty` (until 21 December 2026, `local_oksigenia
 
 - When the app cannot save the PIN chosen at the first sign-in, it now says so (0.5.54-dev, string `pinnotsaved`
   sent with the rest of the PIN wording); before, the user believed they had a PIN. Seen on an iPhone, where the app
-  lost the second pad and saved nothing; the app fix is in Oksigenia Aty.
+  lost the second pad and saved nothing; the app fix is in Aty.
 
 - A row or a tile of another plugin on the app's home, and a shortcut to a page of the site that the app cannot open by
   itself, open inside the app with the session signed in (0.5.53-dev). They went to the phone's browser, which asked to
-  sign in again; seen with the canteen of Oksigenia Meals. Pages the app opens by itself (courses, calendar, badges) and
+  sign in again; seen with the canteen of Meals. Pages the app opens by itself (courses, calendar, badges) and
   addresses outside the site stay as they were.
 
 ### Added
 
-- A door in «Your work», the dashboard block of Oksigenia Tembiapo (contract version 2), from
+- A door in «Your work», the dashboard block of Tembiapo (contract version 2), from
   `local_oksigeniaaty_oksigenia_work()` (0.5.52-dev): for whoever may send the app, how many people have the app the
   site has set, with the site's QR code at hand for whoever runs the site; the figure kept for a minute (cache `work`).
   The emblem of Aty in `pix/icon.svg`.
 - A plugin the site turns off in the app (all its handlers among the mobile features disabled under *Site administration ▸
   Mobile app ▸ Mobile features*) shows no cards on the app's home or on a child's page either: one switch hides it from
   the app, say while a library gets ready.
-- "Where to get your notices", in the app's user menu: the app, the email and, where the site has Oksigenia Marandu, WhatsApp
+- "Where to get your notices", in the app's user menu: the app, the email and, where the site has Marandu, WhatsApp
   and Telegram, with a button to connect them.
 - `<component>_oksigeniaaty_user_allowed(int $userid): bool`: another plugin can close Aty to someone, such as a plan of a shared
   site that does not include the app. They get no link, and the home says so in Aty; the official app stays as it is.
@@ -692,7 +711,7 @@ All notable changes to `local_tekoaty` (until 21 December 2026, `local_oksigenia
   accounts already made.
 - Moodle's sticky footer sits above the "Open in the app" bar instead of under it, whatever its height: on an activity page
   the bar hid the buttons to complete it and to go on to the next one.
-- The buttons of Oksigenia Access and of Boost Union, and the ones that open the drawers on a phone, make room for the bar
+- The buttons of Access and of Boost Union, and the ones that open the drawers on a phone, make room for the bar
   and the footer instead of being covered by them, or covering them.
 
 ### Security
@@ -743,7 +762,7 @@ All notable changes to `local_tekoaty` (until 21 December 2026, `local_oksigenia
 - Designer QR codes in the site's brand: round modules in the brand colour (darkened when too light to read on
   white), rounded eyes, solid alignment patterns, and the site's logo in the middle when it covers no alignment
   pattern (an SVG logo is nested, so it prints sharp; one with its own styles or scripts goes as an image). Used on the personal "Open in the Aty app" page (Moodle's plain QR stays as the fallback) and on a new
-  admin page, "Oksigenia Aty: site QR code", with the site's code to download as SVG for posters and letters.
+  admin page, "Aty: site QR code", with the site's code to download as SVG for posters and letters.
 - The home agenda names an activity's dates by the activity ("Case study") and says what the date is next to the
   course ("Customer care · Due"), instead of Moodle's "Case study is due".
 - PHPUnit tests for the QR drawing, and a CI step that reads the sample codes with a real reader (zbar).

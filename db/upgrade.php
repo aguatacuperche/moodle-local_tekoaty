@@ -21,7 +21,7 @@
  * (0.6.19-dev), renamed by db/install.php; their earlier upgrades are in the history of local_oksigeniaaty.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -32,5 +32,13 @@
  * @return bool
  */
 function xmldb_local_tekoaty_upgrade(int $oldversion): bool {
+    if ($oldversion < 2026122202) {
+        // The App Store address without the app's old name in it; a site that set another one keeps it.
+        if (get_config('local_tekoaty', 'iosstoreurl') === 'https://apps.apple.com/app/oksigenia-aty/id6833200207') {
+            set_config('iosstoreurl', 'https://apps.apple.com/app/id6833200207', 'local_tekoaty');
+        }
+        upgrade_plugin_savepoint(true, 2026122202, 'local', 'tekoaty');
+    }
+
     return true;
 }

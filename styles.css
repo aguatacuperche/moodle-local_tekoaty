@@ -54,7 +54,7 @@ body:has(.local-tekoaty-bar) #boost-union-footer-buttons {
     margin-bottom: var(--local-tekoaty-bar-height);
 }
 
-/* The button of Oksigenia Access: above the bar, and above a sticky footer of up to two rows. */
+/* The button of Access: above the bar, and above a sticky footer of up to two rows. */
 /* stylelint-disable-next-line selector-type-no-unknown */
 html body:has(.local-tekoaty-bar) oksigenia-access-panel {
     --oks-bottom-offset: var(--local-tekoaty-bar-height);
@@ -83,7 +83,7 @@ html body.hasstickyfooter:has(.local-tekoaty-bar) oksigenia-access-panel {
     }
 }
 
-/* «Propose an improvement» of Oksigenia Marandu, at the top right of the staff's screens (23 Nov 2026). */
+/* «Propose an improvement» of Marandu, at the top right of the staff's screens (23 Nov 2026). */
 
 .local-tekoaty-propose {
     display: flex;

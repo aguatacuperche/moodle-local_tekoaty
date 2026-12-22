@@ -22,7 +22,7 @@ use local_tekoaty\external\post_to_class;
  * Tests for the app's home.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \local_tekoaty\output\mobile
  */
@@ -577,7 +577,7 @@ final class mobile_test extends \advanced_testcase {
     }
 
     /**
-     * The links of Oksigenia's pages: the app gets the handler, with the pages plugins want in the phone's browser before
+     * The links of the teko plugins' pages: the app gets the handler, with the pages plugins want in the phone's browser before
      * it, and never a menu entry.
      */
     public function test_links_init(): void {

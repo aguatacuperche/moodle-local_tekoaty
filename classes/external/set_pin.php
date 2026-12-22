@@ -28,7 +28,7 @@ use core_external\external_value;
  * second factor for later sign-ins and for renewing an expiring token.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class set_pin extends external_api {

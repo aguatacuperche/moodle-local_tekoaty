@@ -24,7 +24,7 @@ use local_tekoaty\task\send_links;
  *
  * @package    local_tekoaty
  * @category   test
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_tekoaty\local\linkroster
  * @covers     \local_tekoaty\local\linksender
@@ -218,7 +218,7 @@ final class linkroster_test extends \advanced_testcase {
         $raw = quoted_printable_decode($message->body);
         $this->assertStringContainsString('local/tekoaty/open.php', $raw);
         if (commonmail::available()) {
-            // In the common look of the organization, which takes its colour from Oksigenia Marandu (commonmail_test).
+            // In the common look of the organization, which takes its colour from Marandu (commonmail_test).
             $this->assertStringContainsString('Auto-Submitted: auto-generated', $message->header);
         } else {
             $this->assertStringContainsString('#17574c', $raw);

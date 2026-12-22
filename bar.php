@@ -20,7 +20,7 @@
  * Works signed in or not (the bar also shows on the login page), so it needs no login, only the session key.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 

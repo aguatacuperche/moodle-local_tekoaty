@@ -51,7 +51,8 @@ an online or offline event.
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behaviour may
-be reported to `dev@oksigenia.cc`. All complaints will be reviewed and
+be reported privately to the maintainers through
+<https://github.com/aguatacuperche/moodle-local_tekoaty/security/advisories/new>. All complaints will be reviewed and
 investigated promptly and fairly. Maintainers are obligated to respect the
 privacy and security of the reporter of any incident.
 

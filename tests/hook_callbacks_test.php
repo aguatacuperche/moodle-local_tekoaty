@@ -20,7 +20,7 @@ namespace local_tekoaty;
  * Tests for the hook callbacks.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \local_tekoaty\hook_callbacks
  */
@@ -116,7 +116,7 @@ final class hook_callbacks_test extends \advanced_testcase {
 
         \core_useragent::instance(true, $iphone);
         // Out of the box, the site offers the app in the App Store.
-        $this->assertSame('https://apps.apple.com/app/oksigenia-aty/id6833200207', get_config('local_tekoaty', 'iosstoreurl'));
+        $this->assertSame('https://apps.apple.com/app/id6833200207', get_config('local_tekoaty', 'iosstoreurl'));
         $this->assertFalse(local_tekoaty_is_ios_without_app());
 
         set_config('iosstoreurl', '', 'local_tekoaty');

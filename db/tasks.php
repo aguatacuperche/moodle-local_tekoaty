@@ -18,7 +18,7 @@
  * Scheduled tasks of local_tekoaty.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -46,7 +46,7 @@ $tasks = [
         'dayofweek' => '*',
     ],
     [
-        // The suggestions: what waits to go to Oksigenia, what Oksigenia has, and the summary of the ideas from 8:00.
+        // The suggestions: what waits to go to development, what development has, and the summary of the ideas from 8:00.
         'classname' => 'local_tekoaty\task\proposal_round',
         'blocking' => 0,
         'minute' => '20',

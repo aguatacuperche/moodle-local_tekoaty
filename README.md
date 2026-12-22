@@ -1,10 +1,10 @@
 # Aty (local_tekoaty)
 
-Per-site home screen and design for the Oksigenia Aty mobile app.
+Per-site home screen and design for the Aty mobile app.
 
 This Moodle plugin gives each hosted site its own home tab and its own look in the app: a greeting with today's things, the cards of the plugins that work with it, the shortcuts and the brand colour that feeds the app's remote CSS. It is set from the site's own administration, so the design of each site changes without a new app build. It works in the official Moodle app too, which is why it is built and tried before the app itself.
 
-Oksigenia Aty is one app, published by Oksigenia SL, for the learning sites hosted by Oksigenia. The app is a separate project; this plugin is the Moodle side of it.
+Aty is a mobile app for the learning sites that work with it. The app is a separate project; this plugin is the Moodle side of it.
 
 ## Requirements
 
@@ -16,8 +16,7 @@ Copy the plugin into `local/tekoaty` of your Moodle and finish the upgrade from 
 
 ## With the Aty app
 
-The Aty app only opens the sites Oksigenia hosts, from a signed list. On any other Moodle, this plugin works the same
-with Moodle's own app.
+The Aty app only opens the sites it knows. On any other Moodle, this plugin works the same with Moodle's own app.
 
 Aty also needs some settings outside the plugin. The status check **Aty app** (*Site administration ▸ Reports ▸ System
 status*) says which are missing, without showing any secret:
@@ -25,7 +24,7 @@ status*) says which are missing, without showing any secret:
 - in *Mobile app ▸ Mobile settings*, the URL scheme `oksigeniaaty`, the Android identifier `com.oksigenia.aty` and the
   type of login «Via the app»;
 - the minimum time between automatic sign-ins, 10 seconds;
-- the settings of Oksigenia's push bridge (`airnotifier…`, with the mobile app name `com.oksigenia.aty`).
+- the settings of the app's push bridge (`airnotifier…`, with the mobile app name `com.oksigenia.aty`).
 
 To bring your people to the app:
 - **the site's QR code**, on posters and letters;
@@ -38,15 +37,15 @@ Google Play lists Aty for ages 13 and up.
 
 ## Settings
 
-*Site administration ▸ Plugins ▸ Local plugins ▸ Oksigenia Aty*: the brand colour, the home tab (logo and shortcuts), extra app CSS, the store links and which cohorts may sign in to the app without a password.
+*Site administration ▸ Plugins ▸ Local plugins ▸ Aty*: the brand colour, the home tab (logo and shortcuts), extra app CSS, the store links and which cohorts may sign in to the app without a password.
 
-*Site administration ▸ Plugins ▸ Local plugins ▸ Oksigenia Aty: site QR code*: the site's QR code in its brand colour and with its logo, to download as SVG for posters and letters. Each user also finds their own one-time sign-in link and QR under *Open in the Aty app*.
+*Site administration ▸ Plugins ▸ Local plugins ▸ Aty: site QR code*: the site's QR code in its brand colour and with its logo, to download as SVG for posters and letters. Each user also finds their own one-time sign-in link and QR under *Open in the Aty app*.
 
 *H5P content plays in the app* (on by default): allows download for every H5P whose action bar is hidden, so the app can play it on the phone, offline and on iPhones too. Without the bar no download button shows on the site.
 
 ## For other plugins
 
-A plugin can take part in the app's home, in the official Moodle app and in Oksigenia Aty, with functions in its `lib.php`:
+A plugin can take part in the app's home, in the official Moodle app and in Aty, with functions in its `lib.php`:
 
 - `<component>_tekoaty_home_cards(int $userid): array` adds a section of rows and a tile for that user, opening a
   page of the plugin in the app or an address. The fields are described in `classes/local/homecards.php`. A plugin the
@@ -75,7 +74,7 @@ place in a family (for an account the app made), tokens and phones.
 
 «Send the app» needs `local/tekoaty:issuelink`, which no role has by default: give it to the roles you trust.
 
-With Oksigenia Tembiapo («Your work» on the dashboard), whoever may send the app gets a door to it with how many people
+With Tembiapo («Your work» on the dashboard), whoever may send the app gets a door to it with how many people
 have it, and the site's QR code at hand for whoever runs the site.
 
 Where Tembiapo is installed and enabled, the app's home has «Your work» too, for whoever runs something (the office,
@@ -93,4 +92,4 @@ The plugin stores a hash of each user's app PIN (never the PIN itself), with its
 
 GNU GPL v3 or later. See [LICENSE](LICENSE).
 
-Copyright © Oksigenia SL.
+Copyright © Eraorahan.

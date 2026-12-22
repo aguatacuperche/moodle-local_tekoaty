@@ -20,7 +20,7 @@ namespace local_tekoaty\local;
  * The app's password form on a site with a second factor: refused, after the password, only to whoever must give one.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 #[\PHPUnit\Framework\Attributes\CoversClass(mfagate::class)]
@@ -74,10 +74,20 @@ final class mfagate_test extends \advanced_testcase {
         $sink->close();
 
         $this->assertSame('invalidlogin', $answer['errorcode']);
-        $this->assertStringContainsString('/local/tekoaty/launch.php?k=', $answer[mfagate::FIELD]);
+        // An app up to 5.2.7 only opens the launch page by its old name, which the server sends on.
+        $this->assertStringContainsString(mfagate::OLDLAUNCH . '?k=', $answer[mfagate::FIELD]);
         $this->assertNotEmpty($answer['error']);
         $ours = array_filter($events, fn($e) => $e instanceof \local_tekoaty\event\app_signin_needs_factor);
         $this->assertCount(1, $ours);
+
+        // An app that knows the teko name gets the page itself.
+        $_POST[mfagate::KNOWSTEKO] = 'teko';
+        try {
+            $answer = mfagate::decide($user->username, self::PASSWORD);
+        } finally {
+            unset($_POST[mfagate::KNOWSTEKO]);
+        }
+        $this->assertStringContainsString('/local/tekoaty/launch.php?k=', $answer[mfagate::FIELD]);
         $this->assertEquals($user->id, reset($ours)->relateduserid);
     }
 

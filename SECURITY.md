@@ -5,10 +5,8 @@
 If you find a security issue in `local_tekoaty`, **do not open a public GitHub issue**. Use one of these
 instead:
 
-1. **GitHub private vulnerability reporting** (preferred):
-   <https://github.com/aguatacuperche/moodle-local_tekoaty/security/advisories/new>
-2. **Email**: `dev@oksigenia.cc` (PGP key
-   [fingerprint `4D0E 67BD 1935 3CE2 A8E8  267F 8290 9111 546B AD97`](https://oksigenia.com/contacto_publickey.asc)).
+**GitHub private vulnerability reporting**:
+<https://github.com/aguatacuperche/moodle-local_tekoaty/security/advisories/new>
 
 Please include the affected plugin version, Moodle and PHP versions, a minimal proof of concept or reproduction
 steps, and your assessment of impact.
@@ -39,5 +37,5 @@ in scope.
 
 - Configuration choices by the site administrator (e.g. capability overrides that grant the administration of the
   plugin to roles you did not intend).
-- The Oksigenia Aty app itself and its notification bridge: those live in their own repositories.
+- The Aty app itself and its notification bridge: those live in their own repositories.
 - Visual collisions with site-specific themes (file as a bug).

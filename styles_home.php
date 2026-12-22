@@ -20,7 +20,7 @@
  * The official app does not apply the site's mobile CSS but loads this one, so the home reads well in both apps.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 

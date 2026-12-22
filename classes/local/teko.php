@@ -24,7 +24,7 @@ namespace local_tekoaty\local;
  * Remove when no site keeps a plugin with the old name and no app is left without the update.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 final class teko {
@@ -158,7 +158,7 @@ final class teko {
      */
     public static function names(string $component): array {
         $new = self::new($component);
-        if (!in_array(self::old($new), from_oksigenia::TEKO, true)) {
+        if (!in_array(self::old($new), from_old_name::TEKO, true)) {
             return [$component];
         }
 

@@ -18,7 +18,7 @@
  * Callbacks and helpers for local_tekoaty.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -383,7 +383,7 @@ function local_tekoaty_myprofile_navigation(
 }
 
 /**
- * For «Your work», the dashboard block of the Oksigenia plugins: the door of the app, for whoever may send it.
+ * For «Your work», the dashboard block of the teko plugins: the door of the app, for whoever may send it.
  *
  * @param int $userid The person.
  * @return array Its door; none when the person may not send the app.
@@ -459,9 +459,9 @@ function local_tekoaty_pluginfile($course, $cm, $context, $filearea, $args, $for
  * The help of each named piece of this plugin's pages, for «I don't understand something» (the common kit): what a
  * person who rounds that piece reads first, before asking.
  *
- * @return array The name of the piece (its data-oks-anchor) => its help (cadena, a string of this plugin).
+ * @return array The name of the piece (its data-sg-anchor) => its help (cadena, a string of this plugin).
  */
-function local_tekoaty_oks_ayudas(): array {
+function local_tekoaty_sg_ayudas(): array {
     return [
         'sendapp.search' => ['cadena' => 'help:sendapp:search'],
         'sendapp.badge' => ['cadena' => 'help:sendapp:badge'],

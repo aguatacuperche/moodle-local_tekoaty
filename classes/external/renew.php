@@ -31,7 +31,7 @@ use core_external\external_value;
  * the response (so the pad can shake), not thrown.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class renew extends external_api {

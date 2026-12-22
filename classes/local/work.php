@@ -17,13 +17,13 @@
 namespace local_tekoaty\local;
 
 /**
- * The door of the app in «Your work», the dashboard block of the Oksigenia plugins: for whoever may send people their way
+ * The door of the app in «Your work», the dashboard block of the teko plugins: for whoever may send people their way
  * into the app, how many have it, and the site's QR code at hand for whoever runs the site.
  *
  * It runs on every load of the dashboard, so the figure is kept for a minute; it is the same for everybody.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class work {

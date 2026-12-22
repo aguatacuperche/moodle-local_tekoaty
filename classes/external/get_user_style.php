@@ -26,7 +26,7 @@ use core_external\external_value;
  * in a shared site, for instance). Empty when no plugin gives the user a brand: the site's look stays.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class get_user_style extends external_api {

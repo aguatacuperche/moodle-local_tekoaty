@@ -18,12 +18,12 @@ namespace local_tekoaty\local;
 
 /**
  * The mails of the plugin in the common look of the organization (its name, its colour and its logo, the pictures inside
- * the mail and a text version), by the way of Oksigenia Marandu when it is there (0.70 and later), which chooses the way
+ * the mail and a text version), by the way of Marandu when it is there (0.70 and later), which chooses the way
  * out: the mail of the site, Mailjet, or from its 0.88.0 the relay of the organization. Without Marandu the plugin sends
  * them as it always did, so it works in any Moodle.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class commonmail {
@@ -40,7 +40,7 @@ class commonmail {
     private const COMPONENT = 'local_tekoaty';
 
     /**
-     * Whether Oksigenia Marandu sends the mails of the tools.
+     * Whether Marandu sends the mails of the tools.
      *
      * @return bool
      */

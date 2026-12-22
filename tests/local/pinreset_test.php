@@ -18,7 +18,7 @@
  * Tests for «forgot my PIN»: who is asking and how the link reaches them.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -60,13 +60,13 @@ final class pinreset_test extends \advanced_testcase {
     }
 
     /**
-     * With Oksigenia Family, a mobile number known to be the adult's finds their account, however it is typed; a number
+     * With Family, a mobile number known to be the adult's finds their account, however it is typed; a number
      * only typed by someone, or shared by two accounts, finds nobody.
      */
     public function test_find_by_mobile_number(): void {
         global $DB;
         if (!class_exists('\local_tekofamily\api')) {
-            $this->markTestSkipped('Oksigenia Family is not installed.');
+            $this->markTestSkipped('Family is not installed.');
         }
         $this->resetAfterTest();
         set_config('phoneprefix', '+34', 'local_tekofamily');
@@ -92,7 +92,7 @@ final class pinreset_test extends \advanced_testcase {
     }
 
     /**
-     * Without Oksigenia Family, or when it is not a number, a mobile number finds nobody.
+     * Without Family, or when it is not a number, a mobile number finds nobody.
      */
     public function test_phone_needs_family_and_a_number(): void {
         $this->resetAfterTest();

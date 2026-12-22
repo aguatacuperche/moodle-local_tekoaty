@@ -25,7 +25,7 @@ use local_tekoaty\local\sendapp as logic;
  * button for those still waiting, with its question in place, and the people by how they stand.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class sendapp implements \renderable, \templatable {

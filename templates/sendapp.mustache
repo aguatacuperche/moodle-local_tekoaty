@@ -52,7 +52,7 @@
 }}
 <div class="local-tekoaty-send">
     {{^chosen}}
-    <form class="local-tekoaty-send-search" data-oks-anchor="sendapp.search" method="get" action="{{searchurl}}" role="search">
+    <form class="local-tekoaty-send-search" data-sg-anchor="sendapp.search" method="get" action="{{searchurl}}" role="search">
         <label class="local-tekoaty-send-ask" for="local-tekoaty-send-q">{{#str}} sendapp:ask, local_tekoaty {{/str}}</label>
         <p class="local-tekoaty-send-lead" id="local-tekoaty-send-qhint">{{searchhint}}</p>
         <div class="local-tekoaty-send-field">
@@ -68,7 +68,7 @@
     <section class="local-tekoaty-send-block" aria-labelledby="local-tekoaty-send-running">
         <h2 class="local-tekoaty-send-title" id="local-tekoaty-send-running">{{#str}} sendapp:running, local_tekoaty {{/str}}</h2>
         <p class="local-tekoaty-send-lead">{{#str}} sendapp:runninghint, local_tekoaty {{/str}}</p>
-        <ul class="local-tekoaty-send-courses" data-oks-anchor="sendapp.courses">
+        <ul class="local-tekoaty-send-courses" data-sg-anchor="sendapp.courses">
             {{#courses}}<li>{{> local_tekoaty/sendapp_course}}</li>{{/courses}}
         </ul>
     </section>
@@ -132,16 +132,16 @@
             {{/empty}}
             {{^empty}}
             {{#hasphones}}
-            <ul class="local-tekoaty-send-phones" data-oks-anchor="sendapp.bar" aria-hidden="true">{{#phones}}<li data-state="{{state}}"></li>{{/phones}}</ul>
+            <ul class="local-tekoaty-send-phones" data-sg-anchor="sendapp.bar" aria-hidden="true">{{#phones}}<li data-state="{{state}}"></li>{{/phones}}</ul>
             {{/hasphones}}
             {{^hasphones}}
-            <span class="local-tekoaty-send-bar local-tekoaty-send-bar-big" data-oks-anchor="sendapp.bar" aria-hidden="true">{{#bar}}<i data-state="{{state}}" style="flex-grow: {{count}}"></i>{{/bar}}</span>
+            <span class="local-tekoaty-send-bar local-tekoaty-send-bar-big" data-sg-anchor="sendapp.bar" aria-hidden="true">{{#bar}}<i data-state="{{state}}" style="flex-grow: {{count}}"></i>{{/bar}}</span>
             {{/hasphones}}
-            <ul class="local-tekoaty-send-legend" data-oks-anchor="sendapp.legend">
+            <ul class="local-tekoaty-send-legend" data-sg-anchor="sendapp.legend">
                 {{#legend}}<li data-state="{{state}}"><b>{{count}}</b> {{label}}</li>{{/legend}}
             </ul>
             {{#cansendall}}
-            <details class="local-tekoaty-send-all" data-oks-anchor="sendapp.sendall">
+            <details class="local-tekoaty-send-all" data-sg-anchor="sendapp.sendall">
                 <summary class="btn btn-primary btn-lg"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></svg> {{sendalltext}}</summary>
                 <div class="local-tekoaty-send-confirm">
                     <p>{{confirmtext}}</p>

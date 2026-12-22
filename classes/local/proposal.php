@@ -17,17 +17,17 @@
 namespace local_tekoaty\local;
 
 /**
- * «Suggestions» (Oksigenia's common kit) on the screens where the centre's staff work with the app's tools: the
+ * «Suggestions» (the common kit) on the screens where the centre's staff work with the app's tools: the
  * person marks on a picture of what they see what they would change, and the people the site chose hear of it.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class proposal {
     /**
      * The button «Suggestions» for a screen, with what it needs loaded on the page: called before the page's header.
-     * It is the common kit's own copy (proposals), so it works with or without Oksigenia Marandu on the site. Empty for an
+     * It is the common kit's own copy (proposals), so it works with or without Marandu on the site. Empty for an
      * account that may not propose.
      *
      * @param string $screen The screen, as this plugin names it (its title).

@@ -23,7 +23,7 @@ use core_external\external_api;
  *
  * @package    local_tekoaty
  * @category   test
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_tekoaty\external\get_notices
  * @covers     \local_tekoaty\external\mark_notice_unread

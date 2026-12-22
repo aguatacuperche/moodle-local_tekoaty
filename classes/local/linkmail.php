@@ -20,7 +20,7 @@ namespace local_tekoaty\local;
  * The look of the e-mails Aty sends, in the colour and with the name of the person's centre.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class linkmail {
@@ -52,7 +52,7 @@ class linkmail {
     }
 
     /**
-     * The same message as pieces of the common mail of the organization (Oksigenia Marandu's api::mail_html()).
+     * The same message as pieces of the common mail of the organization (Marandu's api::mail_html()).
      *
      * @param int $userid Who it is for.
      * @param string $subject The subject.

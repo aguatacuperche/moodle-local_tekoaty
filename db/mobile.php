@@ -15,13 +15,13 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Mobile app support: the per-site home tab of Oksigenia Aty.
+ * Mobile app support: the per-site home tab of Aty.
  *
  * The handler adds a home tab to the main menu (CoreMainMenuHomeDelegate). It renders a server template, so the home of
  * each site changes from its settings without a new app build, and it works in the official Moodle app too.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -64,7 +64,7 @@ $addons = [
                     'icon' => 'fas-bell',
                 ],
             ],
-            // Never in a menu: its init only teaches the app to open the pages of Oksigenia plugins inside it, with the
+            // Never in a menu: its init only teaches the app to open the pages of teko plugins inside it, with the
             // session started, from a notice or a text (app/mobile-links.js).
             'links' => [
                 'delegate' => 'CoreMainMenuDelegate',

@@ -20,7 +20,7 @@ namespace local_tekoaty\event;
  * A wrong PIN of the app for a user: one try of several in a row may be someone guessing, which the logs now show.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class pin_failed extends \core\event\base {

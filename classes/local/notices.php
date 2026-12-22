@@ -21,7 +21,7 @@ namespace local_tekoaty\local;
  *
  * A notification that asks something (approve, answer, give back a book, hand in a task) is one the person has to act
  * on; the others only tell. The app shows the first as cards, each with the button to the place where it is done, and
- * its bell counts only them. Which kinds ask is said here for Moodle's own and for the plugins of Oksigenia, and any
+ * its bell counts only them. Which kinds ask is said here for Moodle's own and for the teko plugins, and any
  * plugin may say it of its own with a function in its lib.php, <component>_tekoaty_notices(), which returns
  * ['service' => its short name, 'asks' => [eventtype => the words for several, with {$a}, or null]]. A kind nobody
  * names is only for knowing: that is the safe side, it never lights the bell.
@@ -34,11 +34,11 @@ namespace local_tekoaty\local;
  * the thing waits, its card says what the plugin says now («1 sending waits for your approval»), not how many notices
  * came. A notice younger than twenty minutes is left alone, as a plugin may keep its figures for a while, and a plugin
  * that cannot say (no «Your work», a failure, no door of the person's) leaves its notices as they are: not knowing is not
- * the same as nothing waiting. Which kinds close so is said here for Oksigenia's, and a plugin may say it of its own with
+ * the same as nothing waiting. Which kinds close so is said here for the teko plugins', and a plugin may say it of its own with
  * 'settles' => [eventtype, ...] in <component>_tekoaty_notices().
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class notices {
@@ -113,7 +113,7 @@ class notices {
     private static $source = null;
 
     /**
-     * The kinds that ask something, with whether there are words for several: Moodle's and Oksigenia's, and what each
+     * The kinds that ask something, with whether there are words for several: Moodle's and the teko plugins', and what each
      * plugin says of its own.
      *
      * @return array<string, array<string, string|null>> component => [eventtype => the words for several, or null]
@@ -373,7 +373,7 @@ class notices {
 
     /**
      * Whether the notices of a kind close by themselves once their plugin no longer has them waiting: said here for
-     * Oksigenia's, or by the plugin with 'settles' in <component>_tekoaty_notices(). Only for a kind that asks.
+     * the teko plugins', or by the plugin with 'settles' in <component>_tekoaty_notices(). Only for a kind that asks.
      *
      * @param string $component The component that sent it.
      * @param string $eventtype Its name in the component.

@@ -18,7 +18,7 @@
  * Tests for the designer QR codes.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -206,7 +206,7 @@ final class qrdesign_test extends \advanced_testcase {
     public function test_samples(): void {
         $samples = [
             'site-short' => [self::SHORT, '#0a66c2', self::logo()],
-            'site-lightbrand' => ['https://campus.oksigenia.com', '#ffcc00', self::logo()],
+            'site-lightbrand' => ['https://campus.example.org', '#ffcc00', self::logo()],
             'site-tiny' => ['https://ofi.es', '#2d6a4f', self::logo()],
             'site-nologo' => ['https://formacion.example.org', '#b5179e', null],
             'site-pnglogo' => ['https://escuela.example.net', '#c1121f', self::pnglogo()],

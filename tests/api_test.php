@@ -22,7 +22,7 @@ use local_tekoaty\local\loginkey;
  * Tests for the sign-in link a school sends.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers \local_tekoaty\api
  */

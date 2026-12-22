@@ -18,7 +18,7 @@
  * Install hook for local_tekoaty: on a site with local_oksigeniaaty, its data passes to the new name.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -32,7 +32,7 @@ defined('MOODLE_INTERNAL') || die();
  */
 function xmldb_local_tekoaty_install(): bool {
     global $CFG;
-    \local_tekoaty\local\from_oksigenia::run(
+    \local_tekoaty\local\from_old_name::run(
         'local_oksigeniaaty',
         'local_tekoaty',
         __DIR__ . '/install.xml',

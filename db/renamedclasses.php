@@ -22,7 +22,7 @@
  * Remove with the rest of the double names.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -56,7 +56,6 @@ $renamedclasses = [
     'local_oksigeniaaty\\local\\commonmail' => 'local_tekoaty\\local\\commonmail',
     'local_oksigeniaaty\\local\\familyaccount' => 'local_tekoaty\\local\\familyaccount',
     'local_oksigeniaaty\\local\\freshness' => 'local_tekoaty\\local\\freshness',
-    'local_oksigeniaaty\\local\\from_oksigenia' => 'local_tekoaty\\local\\from_oksigenia',
     'local_oksigeniaaty\\local\\h5pinapp' => 'local_tekoaty\\local\\h5pinapp',
     'local_oksigeniaaty\\local\\homecards' => 'local_tekoaty\\local\\homecards',
     'local_oksigeniaaty\\local\\linkmail' => 'local_tekoaty\\local\\linkmail',

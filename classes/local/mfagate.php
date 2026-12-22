@@ -27,7 +27,7 @@ namespace local_tekoaty\local;
  * refusal's words, which say where to go instead.
  *
  * @package    local_tekoaty
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class mfagate {
@@ -39,6 +39,15 @@ class mfagate {
 
     /** The field of token.php's answer that carries the launch address. */
     public const FIELD = 'oksigeniaatylaunch';
+
+    /** The field of token.php's request with which the app says it knows the launch page by its teko name. */
+    public const KNOWSTEKO = 'atylaunch';
+
+    /**
+     * The launch page by the name the apps up to 5.2.7 accept: on a site that came from local_oksigeniaaty, the server
+     * sends it on to the new one, for good (docs of the change to teko).
+     */
+    public const OLDLAUNCH = '/local/oksigeniaaty/launch.php';
 
     /** Aty's URL scheme: the launch address is only offered where the site hands tokens back to Aty. */
     public const APPSCHEME = 'oksigeniaaty';
@@ -136,7 +145,7 @@ class mfagate {
         ];
         // Only Aty reads the address, and launch.php hands the token to the app the site names: elsewhere, the words.
         if (get_config('tool_mobile', 'forcedurlscheme') === self::APPSCHEME) {
-            $answer[self::FIELD] = self::launch_url((int) $user->id)->out(false);
+            $answer[self::FIELD] = self::launch_url((int) $user->id, self::app_knows_teko())->out(false);
         }
 
         return $answer;
@@ -187,14 +196,27 @@ class mfagate {
      * The address the app opens to finish the sign-in on the site: it carries a key that does the password step, for five
      * minutes and once, and only from the same network address.
      *
+     * The apps up to 5.2.7 only open it by its old name, so they get that one, which the server sends on; an app that
+     * says it knows the teko name gets the page itself.
+     *
      * @param int $userid The account.
+     * @param bool $tekoname Whether the app knows the launch page by its teko name.
      * @return \moodle_url
      */
-    public static function launch_url(int $userid): \moodle_url {
+    public static function launch_url(int $userid, bool $tekoname = true): \moodle_url {
         delete_user_key(self::SCRIPT, $userid);
         $key = create_user_key(self::SCRIPT, $userid, null, getremoteaddr(), time() + self::KEYLIFE);
 
-        return new \moodle_url('/local/tekoaty/launch.php', ['k' => $key]);
+        return new \moodle_url($tekoname ? '/local/tekoaty/launch.php' : self::OLDLAUNCH, ['k' => $key]);
+    }
+
+    /**
+     * Whether the app that asks for the token says it knows the launch page by its teko name (Aty 5.2.8 and later).
+     *
+     * @return bool
+     */
+    public static function app_knows_teko(): bool {
+        return ($_POST[self::KNOWSTEKO] ?? '') === 'teko';
     }
 
     /**

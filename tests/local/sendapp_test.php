@@ -24,7 +24,7 @@ use local_tekoaty\output;
  *
  * @package    local_tekoaty
  * @category   test
- * @copyright  2026 Oksigenia SL <dev@oksigenia.cc>
+ * @copyright  2026 Eraorahan
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @covers     \local_tekoaty\local\sendapp
  * @covers     \local_tekoaty\output\sendapp
@@ -421,7 +421,7 @@ final class sendapp_test extends \advanced_testcase {
         $html = $output->render_from_template('local_tekoaty/sendapp', $page);
         $this->assertStringContainsString('name="resetpin"', $html);
         $this->assertStringContainsString('name="confirm"', $html);
-        $this->assertStringContainsString('<details class="local-tekoaty-send-all" data-oks-anchor="sendapp.sendall">', $html);
+        $this->assertStringContainsString('<details class="local-tekoaty-send-all" data-sg-anchor="sendapp.sendall">', $html);
         $this->assertStringNotContainsString('name="mode"', $html);
 
         $whole = (new \local_tekoaty\output\sendapp($view, $rows, $here, linkroster::WAITING))->export_for_template($output);
