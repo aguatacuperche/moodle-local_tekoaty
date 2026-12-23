@@ -84,7 +84,10 @@ class hook_callbacks {
             return;
         }
         require_once($CFG->dirroot . '/local/tekoaty/lib.php');
-        if (!local_tekoaty_user_can_selfservice((int) $USER->id) || local_tekoaty_is_ios_without_app()) {
+        if (
+            !local_tekoaty_offers_app() || !local_tekoaty_user_can_selfservice((int) $USER->id)
+            || local_tekoaty_is_ios_without_app()
+        ) {
             return;
         }
 
@@ -130,7 +133,7 @@ class hook_callbacks {
 
         if (
             during_initial_install() || empty($CFG->enablemobilewebservice)
-            || !get_config('local_tekoaty', 'openinappbar')
+            || !get_config('local_tekoaty', 'openinappbar') || get_config('local_tekoaty', 'offerapp') === '0'
         ) {
             return '';
         }

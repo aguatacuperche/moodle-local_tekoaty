@@ -5,6 +5,14 @@ All notable changes to `local_tekoaty` (until 21 December 2026, `local_oksigenia
 
 ## [Unreleased]
 
+### Added (0.6.24-dev)
+
+- A setting, «Offer the app» (on by default). Off, the site no longer invites anyone to the app: no entry «Open in the
+  Aty app» in the user menu or the profile, no bar on Android phones, no button after claiming a child's code for an
+  adult without an account in the app, no door in «Your work», no link «Send the app» in the profile, and Family leaves
+  the app out of its letters, and «Send the app» and the site's QR code leave the administration menu (the pages stay).
+  Whoever already has the app goes on getting in as before.
+
 ### Changed (0.6.23-dev)
 
 - Classtools is `local_tekoclasstools` (until 22 December 2026, `local_oksigeniaclasstools`): its notices of suggestions

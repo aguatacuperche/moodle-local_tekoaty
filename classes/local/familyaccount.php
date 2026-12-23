@@ -61,6 +61,16 @@ class familyaccount {
     }
 
     /**
+     * Whether the site offers the app to the families that do not have it yet: available, and not turned off (offerapp).
+     * Family asks it before putting the app in its letters and in the steps of joining.
+     *
+     * @return bool
+     */
+    public static function offered(): bool {
+        return self::available() && get_config('local_tekoaty', 'offerapp') !== '0';
+    }
+
+    /**
      * The address that takes an adult into the app. It says who in a way only this site can read, and it makes nothing yet.
      *
      * @param int $adultid The adult of the family.

@@ -39,7 +39,7 @@ class work {
      */
     public static function for_user(int $userid, bool $keep = true): array {
         $system = \context_system::instance();
-        if (!has_capability('local/tekoaty:issuelink', $system, $userid)) {
+        if (!has_capability('local/tekoaty:issuelink', $system, $userid) || get_config(self::COMPONENT, 'offerapp') === '0') {
             return [];
         }
 

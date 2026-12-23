@@ -173,6 +173,19 @@ function local_tekoaty_user_allowed(int $userid): bool {
 }
 
 /**
+ * Whether the site offers the app to whoever does not have it yet (setting offerapp, on unless turned off): its entry in
+ * the user menu and the profile, the bar on Android phones, the button after claiming a child's code to someone without
+ * an account in the app, the door in «Your work» and the app in the families' letters. Off, nobody is invited, and
+ * whoever already has the app goes on getting in as before: sessions and their renewal, the PIN, the links already
+ * given, «Forgot my PIN», the second factor and the families' accounts.
+ *
+ * @return bool
+ */
+function local_tekoaty_offers_app(): bool {
+    return get_config('local_tekoaty', 'offerapp') !== '0';
+}
+
+/**
  * Whether a user may use passwordless self-service sign-in (get their own link or QR).
  *
  * Gated by the selfservicecohorts setting: empty means everyone, otherwise only members of the listed cohorts. This
@@ -245,7 +258,7 @@ function local_tekoaty_tekofamily_links(stdClass $adult, int $childuserid, bool 
             // link of their own. Holding a child's code alone never leads into it.
             $signedin = isloggedin() && !isguestuser() && (int) $USER->id === (int) $user->id;
             $allowed = $proven && $signedin && !local_tekoaty_is_admin_account((int) $user->id)
-                && local_tekoaty_user_can_selfservice((int) $user->id);
+                && local_tekoaty_user_can_selfservice((int) $user->id) && local_tekoaty_offers_app();
             if (!$allowed) {
                 return [];
             }
@@ -258,6 +271,11 @@ function local_tekoaty_tekofamily_links(stdClass $adult, int $childuserid, bool 
                 'note' => get_string('family:openappyours', 'local_tekoaty', format_string(get_site()->shortname)),
             ]];
         }
+    }
+
+    if (!$adult->userid && !local_tekoaty_offers_app()) {
+        // Not offered: an adult who has no account in the app yet is not invited into it.
+        return [];
     }
 
     return [[
@@ -350,7 +368,7 @@ function local_tekoaty_myprofile_navigation(
     $userid = (int) $user->id;
 
     // Whoever may send the app to others finds it here too: the site's administration is far for a secretary.
-    if (has_capability('local/tekoaty:issuelink', context_system::instance())) {
+    if (has_capability('local/tekoaty:issuelink', context_system::instance()) && local_tekoaty_offers_app()) {
         $tree->add_node(new \core_user\output\myprofile\node(
             'miscellaneous',
             'tekoatysendapp',
@@ -360,7 +378,7 @@ function local_tekoaty_myprofile_navigation(
         ));
     }
 
-    if (local_tekoaty_user_can_selfservice($userid) && !local_tekoaty_is_ios_without_app()) {
+    if (local_tekoaty_user_can_selfservice($userid) && !local_tekoaty_is_ios_without_app() && local_tekoaty_offers_app()) {
         $tree->add_node(new \core_user\output\myprofile\node(
             'miscellaneous',
             'tekoatylink',

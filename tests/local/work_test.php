@@ -69,5 +69,9 @@ final class work_test extends \advanced_testcase {
         $this->setAdminUser();
         $doors = work::for_user(2, false);
         $this->assertSame('Site QR code', $doors[0]['actions'][0]['label']);
+
+        // Where the site does not offer the app, nobody gets the door.
+        set_config('offerapp', 0, 'local_tekoaty');
+        $this->assertSame([], work::for_user((int) $sender->id, false));
     }
 }

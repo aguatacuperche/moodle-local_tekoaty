@@ -311,6 +311,28 @@ final class familyaccount_test extends \advanced_testcase {
     }
 
     /**
+     * Where the site does not offer the app, an adult without an account in it is not invited, and the letters leave it
+     * out; whoever already has their account in the app keeps their way in.
+     */
+    public function test_app_not_offered(): void {
+        global $DB;
+        [$student, $adult] = $this->claimed();
+        $this->assertTrue(familyaccount::offered());
+
+        set_config('offerapp', 0, 'local_tekoaty');
+        $this->assertFalse(familyaccount::offered());
+        $this->assertTrue(familyaccount::available());
+        $this->assertSame([], \local_tekoaty_tekofamily_links($adult, (int) $student->id));
+
+        $userid = familyaccount::ensure((int) $adult->id);
+        $adult = $DB->get_record('local_tekofamily_adult', ['id' => $adult->id]);
+        $this->assertSame($userid, (int) $adult->userid);
+        $links = \local_tekoaty_tekofamily_links($adult, (int) $student->id);
+        $this->assertCount(1, $links);
+        $this->assertStringContainsString('/local/tekoaty/family.php?k=', $links[0]['url']);
+    }
+
+    /**
      * An account made here keeps, of the home's ways in, what leads outside the site and the pages in the app: not the
      * site's web pages, whether a shortcut of the site or a plugin's tile.
      */

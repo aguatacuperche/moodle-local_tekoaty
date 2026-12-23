@@ -338,7 +338,8 @@ class mfagate {
             'site' => format_string(get_site()->fullname, true, ['context' => \context_system::instance(), 'escape' => false]),
             'menu' => get_string('mylink:nav', 'local_tekoaty'),
         ];
-        $id = local_tekoaty_user_can_selfservice((int) $user->id) ? 'mfagate:refused' : 'mfagate:refusednolink';
+        $id = local_tekoaty_offers_app() && local_tekoaty_user_can_selfservice((int) $user->id)
+            ? 'mfagate:refused' : 'mfagate:refusednolink';
 
         return get_string($id, 'local_tekoaty', $a);
     }

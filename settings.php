@@ -29,12 +29,15 @@ defined('MOODLE_INTERNAL') || die();
 
 require_once($CFG->dirroot . '/local/tekoaty/lib.php');
 
-// Send people their way into the app: for whoever the centre allows, who is not usually an administrator.
+// Send people their way into the app: for whoever the centre allows, who is not usually an administrator. Where the site
+// does not offer the app (offerapp), the page stays but out of the menu.
+$hidden = get_config('local_tekoaty', 'offerapp') === '0';
 $ADMIN->add('localplugins', new admin_externalpage(
     'local_tekoaty_sendapp',
     new lang_string('sendapp:menu', 'local_tekoaty'),
     new moodle_url('/local/tekoaty/sendapp.php'),
-    'local/tekoaty:issuelink'
+    'local/tekoaty:issuelink',
+    $hidden
 ));
 
 if ($hassiteconfig) {
@@ -49,7 +52,8 @@ if ($hassiteconfig) {
         'local_tekoaty_centreqr',
         new lang_string('centreqr:menu', 'local_tekoaty'),
         new moodle_url('/local/tekoaty/centreqr.php'),
-        'moodle/site:config'
+        'moodle/site:config',
+        $hidden
     ));
 
     if ($ADMIN->fulltree) {
@@ -168,6 +172,14 @@ if ($hassiteconfig) {
             new lang_string('settings:androidstoreurl_desc', 'local_tekoaty'),
             'https://play.google.com/store/apps/details?id=com.oksigenia.aty',
             PARAM_URL
+        ));
+
+        // Whether the site invites to the app whoever does not have it; whoever has it goes on getting in, either way.
+        $settings->add(new admin_setting_configcheckbox(
+            'local_tekoaty/offerapp',
+            new lang_string('settings:offerapp', 'local_tekoaty'),
+            new lang_string('settings:offerapp_desc', 'local_tekoaty'),
+            1
         ));
 
         // On Android phones, a bar on every page offers to open that page in the app. Off until the app is announced.
